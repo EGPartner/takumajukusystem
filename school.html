@@ -37,6 +37,14 @@
   .tab-btn.active{color:var(--accent-dark);border-bottom-color:var(--accent);}
   /* スタッフ(閲覧のみ)のときは、編集用のボタン・フォームをまとめて隠す */
   body.is-readonly .edit-only{display:none !important;}
+  /* 「この日だけの予定を編集」は、押した場所の上に重ねて開く(下までスクロールしなくてよい) */
+  .occ-modal{display:none;position:fixed;inset:0;background:rgba(18,24,26,0.45);z-index:100;align-items:flex-start;justify-content:center;padding:20px 12px;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+  .occ-modal.open{display:flex;}
+  .occ-modal>.card{width:100%;max-width:640px;margin:auto 0;}
+  .occ-modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .occ-modal-head h2{margin:0;}
+  .occ-close{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:#fff;font-size:20px;line-height:1;cursor:pointer;color:var(--text-secondary);}
+  body.occ-modal-lock{overflow:hidden;}
   .readonly-banner{display:none;background:#EEF6F7;border:1px solid var(--border-strong);border-radius:10px;padding:11px 14px;margin-bottom:14px;font-size:13px;color:var(--text-secondary);}
   body.is-readonly .readonly-banner{display:block;}
   .staff-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;}
@@ -551,9 +559,10 @@
       <div id="company-notices-list"><div class="empty">読み込み中…</div></div>
     </div>
 
-    <div class="card edit-only">
-      <h2>この日だけの予定を編集</h2>
-      <p class="note" id="occ-editor-hint" style="margin-top:0;">上の一覧またはカレンダーから「編集」を押すと、ここに内容が表示されます。</p>
+    <div class="occ-modal edit-only" id="occ-modal" role="dialog" aria-modal="true" aria-labelledby="occ-modal-title">
+    <div class="card">
+      <div class="occ-modal-head"><h2 id="occ-modal-title">この日だけの予定を編集</h2><button type="button" class="occ-close" id="btn-close-occ" aria-label="閉じる">×</button></div>
+      <p class="note" id="occ-editor-hint" style="display:none;"></p>
       <div id="occ-editor" style="display:none;">
         <div class="row">
           <div class="field"><label>日付</label><input type="text" id="occ-date" disabled></div>
@@ -579,6 +588,7 @@
         </div>
         <p id="occ-status" class="note"></p>
       </div>
+    </div>
     </div>
 
     <div class="card edit-only">
@@ -1805,6 +1815,14 @@ function openOccurrenceEditor(key){
   document.getElementById('btn-reset-occ').style.display = (patternId && eventId) ? 'inline-block' : 'none';
   document.getElementById('btn-delete-occ').style.display = (!patternId && eventId) ? 'inline-block' : 'none';
   document.getElementById('occ-status').textContent = '';
+  document.getElementById('occ-modal').classList.add('open');
+  document.body.classList.add('occ-modal-lock');
+  document.getElementById('occ-modal').scrollTop = 0;
+}
+
+function closeOccurrenceEditor(){
+  document.getElementById('occ-modal').classList.remove('open');
+  document.body.classList.remove('occ-modal-lock');
 }
 
 async function handleSaveOccurrence(){
@@ -1836,6 +1854,7 @@ async function handleSaveOccurrence(){
     }
     statusEl.style.color = 'var(--accent-dark)';
     statusEl.textContent = '✓ 保存しました。';
+    setTimeout(closeOccurrenceEditor, 700);
   } catch(err){
     console.error(err);
     statusEl.style.color = 'var(--danger)';
@@ -1849,7 +1868,7 @@ async function handleResetOccurrence(){
   const patternId = editor.dataset.patternId;
   if (!patternId) return;
   if (!confirm('この日だけの変更を取り消し、通常のパターン通りに戻します。よろしいですか？')) return;
-  try { await eventsRef.doc(patternId + '_' + dateStr).delete(); document.getElementById('occ-editor').style.display = 'none'; document.getElementById('occ-editor-hint').style.display = 'block'; }
+  try { await eventsRef.doc(patternId + '_' + dateStr).delete(); closeOccurrenceEditor(); }
   catch(err){ console.error(err); alert('失敗しました: ' + err.message); }
 }
 
@@ -1858,7 +1877,7 @@ async function handleDeleteOccurrence(){
   const eventId = editor.dataset.eventId;
   if (!eventId) return;
   if (!confirm('この単発予定を削除しますか？')) return;
-  try { await eventsRef.doc(eventId).delete(); document.getElementById('occ-editor').style.display = 'none'; document.getElementById('occ-editor-hint').style.display = 'block'; }
+  try { await eventsRef.doc(eventId).delete(); closeOccurrenceEditor(); }
   catch(err){ console.error(err); alert('失敗しました: ' + err.message); }
 }
 
@@ -3323,6 +3342,9 @@ function initUI(){
     else if (delKey) handleDeleteOccurrenceFromList(delKey);
   });
   document.getElementById('btn-save-occ').addEventListener('click', handleSaveOccurrence);
+  document.getElementById('btn-close-occ').addEventListener('click', closeOccurrenceEditor);
+  document.getElementById('occ-modal').addEventListener('click', (e) => { if (e.target.id === 'occ-modal') closeOccurrenceEditor(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.getElementById('occ-modal').classList.contains('open')) closeOccurrenceEditor(); });
   document.getElementById('btn-reset-occ').addEventListener('click', handleResetOccurrence);
   document.getElementById('btn-delete-occ').addEventListener('click', handleDeleteOccurrence);
   document.getElementById('btn-add-occ').addEventListener('click', handleAddStandaloneOccurrence);
