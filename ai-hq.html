@@ -765,6 +765,11 @@
   .tag.plan-human,.tag.plan-ask{background:var(--warn-soft);color:var(--warn)} .tag.plan-send_staff{background:var(--accent-soft);color:var(--accent-ink)} .tag.plan-ai,.tag.plan-research{background:var(--ok-soft);color:var(--ok)}
   .share-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0 4px}
   .share-row .btn{padding:4px 10px;font-size:12px;border-color:var(--line-strong)}
+  .share-all{flex-direction:column;align-items:stretch;gap:8px;background:var(--surface-2);border-radius:14px;padding:10px 12px;margin:4px 0 10px}
+  .share-grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .share-lbl{font-size:12px;font-weight:700;color:var(--ink-3);min-width:6.5em}
+  .share-all .btn{padding:6px 12px;font-size:12.5px;min-height:34px;background:var(--surface,#fff)}
+  @media (max-width:560px){.share-lbl{min-width:0;width:100%}.share-all .btn{flex:1 1 auto}}
   /* 処理中の表示: タクマ塾のロゴが回る(押した操作が終わると消え、下に完了のメッセージが出る) */
   .busy{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(246,250,250,.45);backdrop-filter:blur(1px);cursor:progress}
   .busy[hidden]{display:none}
@@ -3183,13 +3188,22 @@ function goDecide(orderId) {
 /* ---------- 成果物ビューア ---------- */
 let viewing = null;
 const safeUrl = u => /^https?:\/\//.test(String(u)) ? String(u) : null;
+/** 成果物の共有ボタン一式(コピー・LINEアプリ・各グループへ直接・PDF・印刷)。2026-11-30 */
+function shareRowHTML(o) {
+  const id = esc(o.id), b = (attr, label, title) => `<button type="button" class="btn ghost" ${attr} title="${esc(title)}">${label}</button>`;
+  return `<div class="share-row share-all" role="group" aria-label="共有・送信">
+    <div class="share-grp"><span class="share-lbl">コピー</span>${b(`data-shr="copy" data-oid="${id}"`, '全文をコピー', 'LINEやメールに貼れる文章でコピー')}${b(`data-shr="copyshort" data-oid="${id}"`, '要点だけコピー', 'タイトル・要約・次にやることだけ')}</div>
+    <div class="share-grp"><span class="share-lbl">LINEで送る</span>${b(`data-shr="lineapp" data-oid="${id}"`, 'LINEアプリで送る', '自分のLINEで、送り先(個人・グループ)を選んで送る')}${b(`data-lsh="o:${id}" data-lsh-init="staff"`, 'スタッフLINEへ', 'スタッフ用LINEグループに直接送る(本体アカウントから)')}${b(`data-lsh="o:${id}" data-lsh-init="tokatsu"`, '統括LINEへ', '統括LINEグループに直接送る(本体アカウントから)')}${b(`data-lsh="o:${id}" data-lsh-init="report"`, '社長LINEへ', '社長用LINEグループに直接送る')}</div>
+    <div class="share-grp"><span class="share-lbl">PDF</span>${b(`data-shr="pdflink" data-oid="${id}"`, 'PDFのリンクをコピー', 'PDFを開けるリンクをコピー')}${b(`data-shr="pdfline" data-oid="${id}"`, 'PDFをLINEで送る', 'PDFのリンクを、自分のLINEで送る')}${b(`data-shr="print" data-oid="${id}"`, '印刷・PDFに保存', 'この画面の内容を印刷、またはPDFとして保存')}</div>
+  </div>`;
+}
 /** 成果物の中身(窓と決裁カードの両方で使う)。表は幅が狭いと「項目名: 値」の縦並びになる */
 function deliverableHTML(o, inline) {
   const d = o.deliverable; if (!d) return '';
   const isReq = c => /要確認/.test(String(c));
   const cols = (d.table && d.table.columns) || [];
   return `
-    ${o.id ? `<div class="share-row"><button type="button" class="btn ghost" data-lsh="o:${esc(o.id)}">LINEで共有</button></div>` : ''}
+    ${o.id ? (inline ? `<div class="share-row"><button type="button" class="btn ghost" data-lsh="o:${esc(o.id)}">LINEで共有</button></div>` : shareRowHTML(o)) : ''}
     <p class="v-sum">${esc(d.summary)}</p>
     ${cols.length ? `<div class="v-table"><table><thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${(d.table.rows || []).map(r => `<tr>${(r.cells || r).map((c, k) => `<td data-label="${esc(cols[k] || '')}" class="${isReq(c) ? 'req' : ''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
     ${(d.sections || []).map((s, i) => `<section><h4>${esc(s.heading)}</h4><p>${esc(s.body).replace(/\n/g, '<br>')}</p></section>`).join('')}
@@ -3257,6 +3271,41 @@ function deliverableText(o) {
   return L.join('\n');
 }
 function closeViewer() { $('#viewer').hidden = true; viewing = null; }
+/** 共有用の文章。full=全文(表・名簿の全件も) / short=要点だけ */
+function shareText(o, mode) {
+  const d = o.deliverable;
+  if (mode === 'short') return [`【指示#${o.no || ''}】${d.title}`, d.summary, (d.next || []).length ? '■ 次にやること\n' + d.next.map(x => '・' + x).join('\n') : ''].filter(Boolean).join('\n\n');
+  const att = (o.attachments || []).length ? attText(o, 'text') : '';
+  return deliverableText(o) + (att ? '\n\n' + att : '');
+}
+/** PDFを開くリンク(無ければ空) */
+async function pdfUrlOf(o) {
+  if (!o || !o.file || !o.file.path) return '';
+  if (!fileUrls.has(o.file.path)) fileUrls.set(o.file.path, await firebase.storage().ref(o.file.path).getDownloadURL());
+  return fileUrls.get(o.file.path);
+}
+const copyText = t => navigator.clipboard.writeText(t).then(() => true, () => false);
+const lineShare = t => { const a = document.createElement('a'); a.href = 'https://line.me/R/share?text=' + encodeURIComponent(t); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); };
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-shr]'); if (!b) return;
+  const o = orders.find(x => x.id === b.dataset.oid) || viewing; if (!o || !o.deliverable) return;
+  const k = b.dataset.shr;
+  if (k === 'copy' || k === 'copyshort') { toast(await copyText(shareText(o, k === 'copy' ? 'full' : 'short')) ? (k === 'copy' ? '全文をコピーしました' : '要点をコピーしました') : 'コピーできませんでした'); return; }
+  if (k === 'lineapp') {
+    const t = shareText(o, 'full');
+    if (t.length <= 2500) { lineShare(t); return; }
+    // 長い文はLINEのリンクに入りきらないため、全文をコピーして、LINEには要点を渡す(送り先で貼り付けて続けて送れる)
+    const ok = await copyText(t); lineShare(shareText(o, 'short')); toast(ok ? '長いので、LINEには要点を入れました。全文はコピー済みなので、同じ送り先に貼り付けて送れます' : '長い文のため、要点だけをLINEに入れました');
+    return;
+  }
+  if (k === 'pdflink' || k === 'pdfline') {
+    if (!o.file || !o.file.path) { toast('PDFがまだありません。「PDFを作る」を押してから、もう一度押してください'); return; }
+    let url = ''; try { url = await pdfUrlOf(o); } catch (err) { toast('PDFのリンクを取れませんでした: ' + (err.message || err)); return; }
+    if (k === 'pdflink') { toast(await copyText(url) ? 'PDFのリンクをコピーしました' : 'コピーできませんでした'); return; }
+    lineShare(`【指示#${o.no || ''}】${o.deliverable.title}\n${o.deliverable.summary || ''}\n\nPDF${o.file.rows ? `(全${o.file.rows}件)` : ''}: ${url}`); return;
+  }
+  if (k === 'print') { if (!viewing || viewing.id !== o.id) openViewer(o); $('#v-pdf').click(); }
+});
 
 /* ---------- AI秘書への業務命令 ---------- */
 let draft = null, draftTimer = null;
@@ -3868,7 +3917,7 @@ const lsh = { open: false, kind: '', id: '', to: 'staff', text: '', busy: '', er
 const LSH_TO = [['staff', 'スタッフ', 'スタッフ用LINEグループ'], ['tokatsu', '統括グループ', '統括LINEグループ'], ['report', '社長', '社長用LINEグループ']];
 function lshBuild(kind, id) {
   const hq = 'https://egpartner.github.io/takumajukusystem/ai-hq.html';
-  if (kind === 'o') { const o = orders.find(x => x.id === id), d = o && o.deliverable; if (!d) return ''; return [`【指示#${o.no || ''}】${(o.text || '').slice(0, 60)}`, d.summary, ...(d.sections || []).map(x => `■${x.heading}\n${x.body}`)].filter(Boolean).join('\n\n'); }
+  if (kind === 'o') { const o = orders.find(x => x.id === id); if (!o || !o.deliverable) return ''; const pdf = o.file && o.file.path && fileUrls.get(o.file.path); return shareText(o, 'full') + (pdf ? `\n\n■ PDF${o.file.rows ? `(全${o.file.rows}件)` : ''}\n${pdf}` : ''); }
   if (kind === 'd') {
     const d = decisions.find(x => x.id === id); if (!d) return '';
     const cut = (v, n) => { const x = String(v || '').replace(/\s+/g, ' ').trim(); return x.length > n ? x.slice(0, n) + '…' : x; };
@@ -3891,8 +3940,8 @@ function lshRender() {
     ${lsh.err ? `<p class="lsh-err">${esc(lsh.err)}</p>` : ''}
     <div class="lsh-a"><button type="button" class="btn primary" id="lsh-send"${busy || !lsh.text.trim() ? ' disabled' : ''}>${lsh.busy === 'send' ? '送っています…' : esc(to[1]) + 'に送る'}</button><button type="button" class="btn ghost" data-lsh-close="1">やめる</button></div></div>`;
 }
-async function lshOpen(kind, id) {
-  Object.assign(lsh, { open: true, kind, id, to: kind === 'd' ? 'report' : kind === 't' ? 'tokatsu' : 'staff', text: lshBuild(kind, id), busy: '', err: '' });
+async function lshOpen(kind, id, init) {
+  Object.assign(lsh, { open: true, kind, id, to: LSH_TO.some(x => x[0] === init) ? init : kind === 'd' ? 'report' : kind === 't' ? 'tokatsu' : 'staff', text: lshBuild(kind, id), busy: '', err: '' });
   lshRender();
   if (kind === 't') { // やること: 統括グループに送る文案はAIが作る
     lsh.busy = 'draft'; lshRender();
@@ -3904,7 +3953,7 @@ async function lshOpen(kind, id) {
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-lsh],[data-lsh-to],[data-lsh-close],#lsh-send'); 
   if (!b) { if (lsh.open && e.target.id === 'lsh') { lsh.open = false; lshRender(); } return; }
-  if (b.dataset.lsh) { const [k, ...r] = b.dataset.lsh.split(':'); lshOpen(k, r.join(':')); return; }
+  if (b.dataset.lsh) { const [k, ...r] = b.dataset.lsh.split(':'); if (k === 'o') { const o = orders.find(x => x.id === r.join(':')); if (o) await pdfUrlOf(o).catch(() => ''); } lshOpen(k, r.join(':'), b.dataset.lshInit); return; }
   if (b.dataset.lshClose) { lsh.open = false; lshRender(); return; }
   if (b.dataset.lshTo) { const t = document.getElementById('lsh-text'); if (t) lsh.text = t.value; lsh.to = b.dataset.lshTo; lsh.err = ''; lshRender(); return; }
   if (b.id === 'lsh-send') {
