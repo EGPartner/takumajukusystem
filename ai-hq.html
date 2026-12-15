@@ -429,6 +429,18 @@
   .ib-m{min-width:0;display:grid;gap:3px}.ib-t{display:flex;gap:6px;align-items:center;min-width:0}.ib-t b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ib-s{font-size:.82rem;color:var(--ink-2,#4D6264);display:flex;gap:4px;flex-wrap:wrap;align-items:center}
   .tk-chip.kind{background:var(--accent-soft);color:var(--accent-ink);border-color:transparent}
   .tk-chip.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+  .ea-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .ea-list li{border:1px solid var(--line);border-radius:10px;padding:9px 10px;display:grid;gap:6px;background:var(--surface)}
+  .ea-list li.wait{background:var(--ok-soft);border-color:transparent}
+  .ea-h{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+  .ea-h b{font-size:14px}
+  .ea-warn{color:var(--bad);font-size:12px;font-weight:700}
+  .ea-b{display:flex;flex-wrap:wrap;gap:6px}
+  .ea-b .btn{padding:7px 12px;font-size:12.5px;min-height:36px}
+  .ea-b .btn.primary{flex:none}
+  .ea-b .btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+  .ea-b .btn:disabled{opacity:.5}
+  .ea-sync{font-size:11.5px;color:var(--ink-2)}
   .tk-chip.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
   .tk-quote{font-size:12px;color:var(--ink-3);overflow-wrap:anywhere;margin:0}
   .tk-hist summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--accent-ink)}
@@ -2774,7 +2786,7 @@ function roStairHTML(m) {
 const roF = { rows: null, roster: null, busy: false, err: '', loadedAt: 0 };
 const RF_TYPES = [['入塾', 'ok'], ['体験', 'accent'], ['退塾', 'bad'], ['休塾', 'warn']];
 async function roFLoad(force) {
-  if (roF.busy || (!force && roF.loadedAt && Date.now() - roF.loadedAt < 120000)) return;
+  if (roF.busy || (!force && roF.loadedAt && Date.now() - roF.loadedAt < 50000)) return;
   roF.busy = true; roF.err = ''; if (panelTab === 'roster') renderPanel();
   try { const r = await call('aiEnrollStats')({}); roF.rows = r.data.rows || []; roF.roster = r.data.roster || []; roF.loadedAt = Date.now(); }
   catch (e) { console.error(e); roF.err = /not-found|NOT_FOUND|internal/i.test(String(e.code || e.message)) ? 'バックエンドの更新(デプロイ)が必要です' : String(e.message || e); }
@@ -2811,12 +2823,53 @@ function roFormHTML(m) {
   // 種別ごと(入塾・休塾・体験・退塾)に分けて、それぞれ日付の新しい順に並べる
   const ORDER = ['入塾', '休塾', '体験', '退塾'];
   const groups = ORDER.map(t => { const c = (RF_TYPES.find(x => x[0] === t) || [t, 'accent'])[1], l = list.filter(r => r.type === t).sort((a, b) => String(b.at).localeCompare(String(a.at))); return l.length ? `<div class="rf-g"><h5><span class="rf-dot" style="background:${tone[c]}"></span>${t} <span class="pk">${l.length}件</span></h5><ul class="rf-list">${l.map(rowHTML).join('')}</ul></div>` : ''; }).join('');
-  return `<div class="ro-kpis rf-kpis">${kpis}</div>
+  return `${roActHTML(f)}<div class="ro-kpis rf-kpis">${kpis}</div>
     <div class="ro-card"><h4>${esc(roMJa(k))}の申し込み(${list.length}件)${roF.busy ? ' <span class="pk">更新中…</span>' : ''}</h4>${groups || '<p class="pk">この月の申し込みはありません</p>'}
       <p class="pk tip">日付の新しい順に並べています。同じ人の同じ月の同じ申し込みは、1人として数えます。「未反映」は、フォームの回答が塾生リストに反映されていないもの(体験は反映の対象外です)。電話番号・メールアドレスは、ここには出しません。</p></div>
     <div class="ro-card"><h4>月ごとの申し込み数${f.sel ? '(' + esc(f.sel.name) + ')' : '(全校)'}</h4>${trend}</div>
     <div class="ro-card"><h4>校舎ごとの申し込み数</h4>${bySch}</div>`;
 }
+/* ---------- 申し込みの承認(シートを開かずに、ここで反映・記録する。2026-12-16) ---------- */
+const EA_BUSY = new Set();
+function roActHTML(f) {
+  const rows = f.rows, md = iso => { const d = new Date(Date.parse(iso) + 9 * 3600e3); return (d.getUTCMonth() + 1) + '/' + d.getUTCDate(); };
+  const closed = r => ['重複', '見送り'].includes(r.st);
+  const approve = rows.filter(r => r.type !== '体験' && !r.reflected && !closed(r)).sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  const trial = rows.filter(r => r.type === '体験' && !r.tr && !closed(r) && ['', '未連絡', '体験日決定', '体験済'].includes(r.st)).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  const dis = r => EA_BUSY.has(r.row) ? ' disabled' : '';
+  const head = r => `<div class="ea-h"><b>${esc(r.name)}</b><span class="tk-chip kind">${esc(r.type)}</span><span class="pk">${esc(r.school)}${r.grade ? ' ・ ' + esc(r.grade) : ''} ・ 申し込み ${esc(md(r.at))}</span></div>`;
+  const aRow = r => {
+    const detail = r.type === '退塾' ? r.last : r.type === '休塾' ? r.pause : r.team;
+    const warn = r.warn ? `<div class="ea-warn">${esc(r.status)}</div>` : '';
+    if (r.wantsReflect) return `<li class="wait">${head(r)}${detail ? `<span class="pk">${esc(detail)}</span>` : ''}${warn}<div class="ea-b"><span class="tk-chip">${r.warn ? '反映できませんでした' : '承認済み・10分以内に塾生リストへ入ります'}</span><button type="button" class="btn" data-ea="unreflect" data-row="${r.row}"${dis(r)}>取り消す</button></div></li>`;
+    return `<li>${head(r)}${detail ? `<span class="pk">${esc(detail)}</span>` : ''}${warn}<div class="ea-b"><button type="button" class="btn primary" data-ea="reflect" data-row="${r.row}"${dis(r)}>承認して反映</button><button type="button" class="btn" data-ea="status" data-v="見送り" data-row="${r.row}"${dis(r)}>見送り</button></div></li>`;
+  };
+  const tRow = r => `<li>${head(r)}<div class="ea-b">${['体験日決定', '体験済'].map(v => `<button type="button" class="btn${r.st === v ? ' on' : ''}" data-ea="status" data-v="${v}" data-row="${r.row}"${dis(r)}>${v}</button>`).join('')}${['検討中', '入らない'].map(v => `<button type="button" class="btn" data-ea="trial" data-v="${v}" data-row="${r.row}"${dis(r)}>${v}</button>`).join('')}</div></li>`;
+  const ago = roF.loadedAt ? Math.max(0, Math.round((Date.now() - roF.loadedAt) / 1000)) : null;
+  const sync = `<span class="ea-sync">シートと自動で同期(1分ごと)${ago !== null ? ` ・ ${ago < 60 ? 'たった今' : Math.round(ago / 60) + '分前'}に更新` : ''}</span>`;
+  const empty = '<p class="pk">ありません</p>';
+  return `<div class="ro-card"><h4>承認待ち ${approve.length ? `<span class="tk-chip warn">${approve.length}件</span>` : ''} ${sync}</h4>
+      ${approve.length ? `<ul class="ea-list">${approve.map(aRow).join('')}</ul>` : empty}
+      <p class="pk tip">入塾・退塾・休塾の申し込みです。「承認して反映」を押すと、10分以内に塾生リストへ入ります(シートの「塾生リストへ反映」を選んだのと同じ)。</p></div>
+    <div class="ro-card"><h4>体験の結果の記録待ち ${trial.length ? `<span class="tk-chip warn">${trial.length}件</span>` : ''}</h4>
+      ${trial.length ? `<ul class="ea-list">${trial.slice(0, 40).map(tRow).join('')}</ul>${trial.length > 40 ? `<p class="pk">ほか${trial.length - 40}件</p>` : ''}` : empty}
+      <p class="pk tip">体験に来た子が入塾したら、入塾フォームが届いた時点で自動で消えます。「検討中」「入らない」を押すと、この一覧から外れます。</p></div>`;
+}
+async function eaAct(btn) {
+  const row = Number(btn.dataset.row), r = (roF.rows || []).find(x => x.row === row); if (!r || EA_BUSY.has(row)) return;
+  const action = btn.dataset.ea, value = btn.dataset.v || '';
+  if (action === 'reflect' && !confirm(`${r.name}さん(${r.school})の${r.type}を承認して、塾生リストへ反映しますか？`)) return;
+  EA_BUSY.add(row); renderPanel();
+  try {
+    const res = await call('aiEnrollAct')({ row, ts: r.ts, name: r.name, action, value });
+    if (action === 'reflect') r.wantsReflect = true; else if (action === 'unreflect') r.wantsReflect = false; else if (action === 'status') r.st = value; else if (action === 'trial') r.tr = value;
+    toast('✓ ' + (res.data.label || '更新しました'));
+  } catch (e) { toast('できませんでした: ' + (e.message || e)); }
+  EA_BUSY.delete(row); renderPanel(); setTimeout(() => roFLoad(true), 1500);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-ea]'); if (b) eaAct(b); });
+setInterval(() => { if (panelTab === 'roster' && ro.view === 'form' && document.visibilityState === 'visible' && !EA_BUSY.size) roFLoad(true); }, 60000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && panelTab === 'roster' && ro.view === 'form') roFLoad(); });
 function rosterHTML() {
   if (!ro.schools && !ro.busy && !ro.err) roLoad();
   if (!ro.schools) return `<div class="ro-top"><div class="ro-title"><h3>名簿・階段図</h3></div></div>${ro.err ? `<div class="alertbox"><b>塾生リストを読み込めませんでした</b>${esc(ro.err)}<br><button type="button" class="btn" data-ro="reload">もう一度</button></div>` : '<div class="empty"><b>塾生リストを読み込んでいます…</b></div>'}`;
