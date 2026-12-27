@@ -179,6 +179,7 @@ function renderConfirm(){
     try {
       var res = await (await fetch(API_URL, {method:'POST', body: JSON.stringify({idToken:idToken, answers:out})})).json();
       if (!res.ok) throw new Error(res.error);
+      await noticeToChat(name);
       show([el('div',{class:'card done'},[el('h2',{text:'受け付けました'}), el('p',{text:'担当スタッフからご連絡します。'})]),
         window.liff && liff.isInClient() ? el('button',{text:'閉じる',onclick:function(){ liff.closeWindow(); }}) : null]);
     } catch (e) {
@@ -187,6 +188,15 @@ function renderConfirm(){
     }
   };
   show([el('h2',{text:'内容の確認'}), el('div',{class:'card'},[dl]), msg, el('div',{class:'nav'},[back, send])]);
+}
+
+// 保護者のトークに1通残す(スタッフがそこから返信できる)。送れなくても受付は完了している
+async function noticeToChat(name){
+  if (!window.liff || !liff.isInClient()) return;
+  var kind = '';
+  form.pages[0].items.forEach(function(q){ if (q.title === 'お申し込み種別') kind = String(answers[q.id] || '').replace('を希望する',''); });
+  try { await liff.sendMessages([{type:'text', text:'【' + kind + 'の申し込みを送りました】\n選手名:' + name}]); }
+  catch (e) { console.warn(e); }
 }
 
 // URLに ?type=休塾 などを付けると、その種別を選んだ状態で開く
