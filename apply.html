@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>タクマ塾 お申し込み</title>
+<style>
+  :root{--teal:#0FB8C4;--ink:#12292B;--sub:#586E70;--line:#D5E2E2;--bg:#F2F6F6;--err:#C24B41}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans",sans-serif;line-height:1.6}
+  header{background:var(--ink);color:#fff;padding:18px 20px;text-align:center}
+  header img{height:34px}
+  header h1{font-size:16px;margin:6px 0 0}
+  main{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+  .card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+  h2{font-size:18px;margin:4px 0 10px}
+  .label{font-weight:800;font-size:15px}
+  .req{color:#fff;background:var(--err);border-radius:6px;font-size:11px;padding:1px 6px;margin-left:6px}
+  .help{color:var(--sub);font-size:13px;margin:4px 0 0;white-space:pre-wrap}
+  input[type=text],input[type=tel],input[type=email],input[type=date],textarea,select{width:100%;margin-top:10px;padding:13px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+  .opt{display:flex;gap:10px;align-items:center;margin-top:8px;padding:13px;border:1.5px solid var(--line);border-radius:12px;font-size:15px}
+  .opt:has(input:checked){border-color:var(--teal);background:#E9F9FA;font-weight:800}
+  .opt input{accent-color:var(--teal);width:18px;height:18px;flex:none}
+  .card.bad{outline:2px solid var(--err)}
+  img.pic{width:100%;border-radius:10px;margin-top:10px}
+  .nav{display:flex;gap:10px;margin-top:6px}
+  button{flex:1;border:0;border-radius:14px;padding:16px;font-size:16px;font-weight:800;font-family:inherit;background:var(--teal);color:#fff}
+  button.back{flex:0 0 96px;background:#fff;color:var(--sub);border:1.5px solid var(--line)}
+  button:disabled{opacity:.55}
+  #msg{color:var(--err);text-align:center;font-size:14px;min-height:20px;margin:8px 0}
+  dl{margin:0}dt{color:var(--sub);font-size:12.5px;margin-top:10px}dd{margin:0;font-weight:700;white-space:pre-wrap}
+  .done{text-align:center;padding:40px 16px}
+</style>
+</head>
+<body>
+<header><img src="takuma-logo-white.png" alt="タクマ塾"><h1>お申し込み・お手続き</h1></header>
+<main id="app"><div class="card done">読み込んでいます…</div></main>
+
+<script>
+// ▼ 公開前にこの2つを入れる
+var API_URL = 'https://script.google.com/macros/s/AKfycbyfwC8jU4UionzRPunLbjoHVq3-IF6yyAUarvgTSjhHTgQprCQpqE4xaovPA6tkZtUL/exec'; // 名簿スケジュール同期のウェブアプリURL(…/exec)
+var LIFF_ID = '';   // LINE Developers の LIFF ID(1234567890-xxxxxxxx)
+// ▲
+
+var params = new URLSearchParams(location.search);
+var DEMO = params.has('demo') || !API_URL;
+var PREVIEW = params.has('preview'); // 画面の確認用。送信はできない
+var app = document.getElementById('app');
+var form, answers = {}, stack = [0], idToken = '';
+
+function el(tag, attrs, children){
+  var e = document.createElement(tag);
+  Object.keys(attrs || {}).forEach(function(k){
+    if (k === 'text') e.textContent = attrs[k];
+    else if (k.slice(0,2) === 'on') e[k] = attrs[k];
+    else e.setAttribute(k, attrs[k]);
+  });
+  (children || []).forEach(function(c){ if (c) e.appendChild(c); });
+  return e;
+}
+function show(nodes){ app.textContent = ''; nodes.forEach(function(n){ if (n) app.appendChild(n); }); window.scrollTo(0,0); }
+function message(text){ show([el('div',{class:'card done',text:text})]); }
+
+// 次に表示するページの番号。null なら確認画面へ
+function nextIndex(i){
+  var page = form.pages[i], go = '';
+  page.items.forEach(function(q){
+    if (!q.choices || q.type === 'CHECKBOX') return;
+    q.choices.forEach(function(c){ if (c.value === answers[q.id] && c.go) go = c.go; });
+  });
+  go = go || page.after;
+  if (go === 'submit') return null;
+  var n = (go && go !== 'next') ? form.pages.findIndex(function(p){ return p.id === go; }) : i + 1;
+  return (n > 0 && n < form.pages.length) ? n : null;
+}
+
+function inputFor(q){
+  var box = el('div',{class:'card', 'data-q': q.id});
+  var label = el('div',{class:'label',text:q.title},[]);
+  if (q.required) label.appendChild(el('span',{class:'req',text:'必須'}));
+  box.appendChild(label);
+  if (q.help) box.appendChild(el('p',{class:'help',text:q.help}));
+
+  if (q.type === 'MULTIPLE_CHOICE' || q.type === 'CHECKBOX') {
+    var multi = q.type === 'CHECKBOX';
+    var values = q.choices.map(function(c){ return c.value; });
+    var current = [].concat(answers[q.id] || []);
+    var free = current.filter(function(v){ return values.indexOf(v) === -1; })[0] || '';
+    var otherInput = q.other ? el('input',{type:'text',placeholder:'その他(入力してください)'}) : null;
+    var read = function(){
+      var picked = [].slice.call(box.querySelectorAll('input:checked')).map(function(i){ return i.value; });
+      var text = otherInput ? otherInput.value.trim() : '';
+      if (multi) answers[q.id] = text ? picked.concat(text) : picked;
+      else answers[q.id] = text || picked[0] || '';
+    };
+    values.forEach(function(v){
+      var i = el('input',{type: multi ? 'checkbox' : 'radio', name:'q'+q.id, value:v, onchange:function(){ if (!multi && otherInput) otherInput.value = ''; read(); }});
+      i.checked = current.indexOf(v) !== -1;
+      box.appendChild(el('label',{class:'opt'},[i, el('span',{text:v})]));
+    });
+    if (otherInput) {
+      otherInput.value = free;
+      otherInput.oninput = function(){
+        if (!multi) [].forEach.call(box.querySelectorAll('input:checked'), function(i){ i.checked = false; });
+        read();
+      };
+      box.appendChild(otherInput);
+    }
+    return box;
+  }
+
+  var field;
+  if (q.type === 'LIST') {
+    field = el('select',{},[el('option',{value:'',text:'選んでください'})].concat(q.choices.map(function(c){ return el('option',{value:c.value,text:c.value}); })));
+  } else if (q.type === 'PARAGRAPH_TEXT') {
+    field = el('textarea',{rows:'4'});
+  } else {
+    var type = q.type === 'DATE' ? 'date' : /電話/.test(q.title) ? 'tel' : /メール/.test(q.title) ? 'email' : 'text';
+    field = el('input',{type:type});
+  }
+  field.value = answers[q.id] || '';
+  field.oninput = field.onchange = function(){ answers[q.id] = field.value.trim(); };
+  box.appendChild(field);
+  return box;
+}
+
+function renderPage(){
+  var i = stack[stack.length-1], page = form.pages[i];
+  var nodes = [];
+  if (page.title) nodes.push(el('h2',{text:page.title}));
+  if (page.help) nodes.push(el('p',{class:'help',text:page.help}));
+  page.items.forEach(function(q){
+    if (q.type === 'note') nodes.push(el('div',{class:'card'},[el('div',{class:'label',text:q.title}), el('p',{class:'help',text:q.help})]));
+    else if (q.type === 'image') nodes.push(el('div',{class:'card'},[el('div',{class:'label',text:q.title}), el('img',{class:'pic',src:q.src,alt:q.title})]));
+    else nodes.push(inputFor(q));
+  });
+  var msg = el('div',{id:'msg'});
+  var nav = el('div',{class:'nav'},[
+    stack.length > 1 ? el('button',{class:'back',text:'戻る',onclick:function(){ stack.pop(); renderPage(); }}) : null,
+    el('button',{text:'次へ',onclick:function(){
+      var missing = page.items.filter(function(q){
+        var v = answers[q.id];
+        return q.id && q.required && (!v || (Array.isArray(v) && !v.length));
+      });
+      [].forEach.call(app.querySelectorAll('.bad'), function(n){ n.classList.remove('bad'); });
+      if (missing.length) {
+        missing.forEach(function(q){ app.querySelector('[data-q="'+q.id+'"]').classList.add('bad'); });
+        msg.textContent = '「必須」の項目を入力してください。';
+        app.querySelector('.bad').scrollIntoView({behavior:'smooth',block:'center'});
+        return;
+      }
+      var n = nextIndex(i);
+      if (n === null) renderConfirm(); else { stack.push(n); renderPage(); }
+    }})
+  ]);
+  show(nodes.concat([msg, nav]));
+}
+
+function renderConfirm(){
+  var dl = el('dl'), name = '';
+  stack.forEach(function(i){
+    form.pages[i].items.forEach(function(q){
+      var v = answers[q.id];
+      if (!q.id || !v || !v.length) return;
+      if (q.title === '選手の氏名') name = v;
+      dl.appendChild(el('dt',{text:q.title}));
+      dl.appendChild(el('dd',{text:[].concat(v).join('、')}));
+    });
+  });
+  var msg = el('div',{id:'msg'});
+  var back = el('button',{class:'back',text:'直す',onclick:renderPage});
+  var send = el('button',{text:'この内容で送る'});
+  send.onclick = async function(){
+    if (DEMO || PREVIEW) { msg.textContent = 'これは確認用の画面です。送信はされません。'; return; }
+    send.disabled = back.disabled = true; send.textContent = '送信しています…'; msg.textContent = '';
+    // 通ったページの回答だけを送る
+    var out = {__name: name};
+    stack.forEach(function(i){ form.pages[i].items.forEach(function(q){ if (q.id && answers[q.id] != null) out[q.id] = answers[q.id]; }); });
+    try {
+      var res = await (await fetch(API_URL, {method:'POST', body: JSON.stringify({idToken:idToken, answers:out})})).json();
+      if (!res.ok) throw new Error(res.error);
+      show([el('div',{class:'card done'},[el('h2',{text:'受け付けました'}), el('p',{text:'担当スタッフからご連絡します。'})]),
+        window.liff && liff.isInClient() ? el('button',{text:'閉じる',onclick:function(){ liff.closeWindow(); }}) : null]);
+    } catch (e) {
+      msg.textContent = e.message && e.message !== 'Failed to fetch' ? e.message : '通信できませんでした。電波の良い場所で、もう一度お試しください。';
+      send.disabled = back.disabled = false; send.textContent = 'この内容で送る';
+    }
+  };
+  show([el('h2',{text:'内容の確認'}), el('div',{class:'card'},[dl]), msg, el('div',{class:'nav'},[back, send])]);
+}
+
+// URLに ?type=休塾 などを付けると、その種別を選んだ状態で開く
+function preselect(){
+  var want = params.get('type');
+  if (!want) return;
+  form.pages[0].items.forEach(function(q){
+    if (q.title !== 'お申し込み種別') return;
+    q.choices.forEach(function(c){ if (c.value.indexOf(want) !== -1) answers[q.id] = c.value; });
+  });
+}
+
+function loadScript(src){
+  return new Promise(function(ok, ng){ document.head.appendChild(el('script',{src:src,onload:ok,onerror:ng})); });
+}
+
+// 見本(質問の文言や選択肢は仮。本番は今のフォームから読み込む)
+function demoForm(){
+  var q = function(id,title,type,required,choices){ return {id:id,title:title,type:type,required:required,help:'',choices:choices && choices.map(function(c){ return Array.isArray(c) ? {value:c[0],go:c[1]} : {value:c,go:''}; })}; };
+  return {pages:[
+    {id:'start',after:'',items:[
+      q('kind','お申し込み種別','MULTIPLE_CHOICE',true,[['体験を希望する','trial'],['入塾を希望する','join'],['休塾を希望する','pause']]),
+      q('name','選手の氏名','TEXT',true), q('kana','選手のフリガナ','TEXT',true), q('parent','保護者様のお名前','TEXT',true), q('tel','保護者様のご連絡先(電話番号)','TEXT',true)]},
+    {id:'trial',title:'体験する校舎と日程',after:'detail',items:[q('site','体験する校舎','LIST',true,['岩国','名古屋','鶴見']), q('date','体験希望日','MULTIPLE_CHOICE',true,['1月9日(土)','1月16日(土)','日程は公式LINEでご相談します'])]},
+    {id:'join',title:'入塾する校舎',after:'detail',items:[q('jsite','希望校舎','LIST',true,['岩国','名古屋','鶴見'])]},
+    {id:'pause',title:'休塾のお手続き',after:'submit',items:[q('len','休塾期間','MULTIPLE_CHOICE',true,['1か月(翌月のみ休塾)','2か月(翌月から2か月休塾)']), q('why','休塾の理由・ご相談(任意)','PARAGRAPH_TEXT',false)]},
+    {id:'detail',title:'体験・入塾のお申し込み内容',after:'',items:[q('grade','学年','LIST',true,['小1','小2','小3','小4','小5','小6']), q('team','所属チーム','TEXT',false), q('note','ご質問・ご要望(任意)','PARAGRAPH_TEXT',false)]}
+  ]};
+}
+
+(async function(){
+  try {
+    if (DEMO) { form = demoForm(); }
+    else {
+      if (!PREVIEW) {
+        if (!LIFF_ID) return message('準備中です。');
+        await loadScript('https://static.line-scdn.net/liff/edge/2/sdk.js');
+        await liff.init({liffId: LIFF_ID});
+        if (!liff.isLoggedIn()) { liff.login({redirectUri: location.href}); return; }
+        idToken = liff.getIDToken();
+      }
+      var res = await (await fetch(API_URL)).json();
+      if (!res.ok) throw new Error(res.error);
+      form = res.form;
+    }
+    preselect();
+    renderPage();
+  } catch (e) {
+    message('読み込めませんでした。画面を閉じて、もう一度開いてください。');
+  }
+})();
+</script>
+</body>
+</html>
