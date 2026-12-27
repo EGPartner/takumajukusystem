@@ -23,11 +23,14 @@ pre{white-space:pre-wrap;word-break:break-all;background:#fff;border-radius:12px
 <button id="copy" type="button">文面をコピー</button>
 </main>
 <script>
-// 宛先は # の後ろで受け取る(サーバーに送られない)。文面を変えるときは line-notify.gs の TRIAL_SMS_TEXT も同じに直す
-const TEXT = 'タクマ塾です。体験のお申し込みありがとうございます。\n'
-  + '日時や持ち物のご連絡は公式LINEで行います。下のURLから友だち追加して、選手のお名前を送ってください。\n\n'
+// 宛先は # の後ろで受け取る(サーバーに送られない)。文面を変えるときは line-notify.gs の TRIAL_SMS_TEXT / JOIN_SMS_TEXT も同じに直す
+const [num, kind] = decodeURIComponent(location.hash.slice(1)).split(',');
+const TEXT = (kind === 'join'
+    ? 'タクマ塾です。入塾のお申し込みありがとうございます。\n今後のご連絡は公式LINEで行います。'
+    : 'タクマ塾です。体験のお申し込みありがとうございます。\n日時や持ち物のご連絡は公式LINEで行います。')
+  + '下のURLから友だち追加して、選手のお名前を送ってください。\n\n'
   + '▼タクマ塾公式LINE\nhttps://lin.ee/wJBTYVy';
-const to = decodeURIComponent(location.hash.slice(1)).replace(/[^0-9+]/g, '');
+const to = (num || '').replace(/[^0-9+]/g, '');
 const ios = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
 document.getElementById('text').textContent = TEXT;
 document.getElementById('to').textContent = to ? '宛先: ' + to : '宛先の番号がありません';
