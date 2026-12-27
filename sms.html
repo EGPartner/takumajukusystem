@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>SMSを送る</title>
+<style>
+body{font-family:-apple-system,sans-serif;margin:0;padding:24px;background:#f4f7f7;color:#0F1C1E}
+main{max-width:420px;margin:0 auto}
+a,button{display:block;box-sizing:border-box;width:100%;padding:16px;margin:12px 0;border-radius:12px;font-size:17px;font-weight:bold;text-align:center;text-decoration:none;border:0}
+a{background:#0FB8C4;color:#fff}
+button{background:#fff;color:#0F1C1E;border:1px solid #cdd9da}
+pre{white-space:pre-wrap;word-break:break-all;background:#fff;border-radius:12px;padding:14px;font-family:inherit;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<p id="to"></p>
+<a id="send" href="#">SMSを開く</a>
+<pre id="text"></pre>
+<button id="copy" type="button">文面をコピー</button>
+</main>
+<script>
+// 宛先は # の後ろで受け取る(サーバーに送られない)。文面を変えるときは line-notify.gs の TRIAL_SMS_TEXT も同じに直す
+const TEXT = 'タクマ塾です。体験のお申し込みありがとうございます。\n'
+  + '日時や持ち物のご連絡は公式LINEで行います。下のURLから友だち追加して、選手のお名前を送ってください。\n\n'
+  + '▼タクマ塾公式LINE\nhttps://lin.ee/wJBTYVy';
+const to = decodeURIComponent(location.hash.slice(1)).replace(/[^0-9+]/g, '');
+const ios = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+document.getElementById('text').textContent = TEXT;
+document.getElementById('to').textContent = to ? '宛先: ' + to : '宛先の番号がありません';
+document.getElementById('send').href = 'sms:' + to + (ios ? '&' : '?') + 'body=' + encodeURIComponent(TEXT);
+document.getElementById('copy').onclick = e => navigator.clipboard.writeText(TEXT).then(() => e.target.textContent = 'コピーしました');
+</script>
+</body>
+</html>
