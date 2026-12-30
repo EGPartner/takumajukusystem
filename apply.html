@@ -39,7 +39,7 @@
 <script>
 // ▼ 公開前にこの2つを入れる
 var API_URL = 'https://script.google.com/macros/s/AKfycbyfwC8jU4UionzRPunLbjoHVq3-IF6yyAUarvgTSjhHTgQprCQpqE4xaovPA6tkZtUL/exec'; // 名簿スケジュール同期のウェブアプリURL(…/exec)
-var LIFF_ID = '';   // LINE Developers の LIFF ID(1234567890-xxxxxxxx)
+var LIFF_ID = '2011469206-NAKZ1tg2';   // LINE Developers の LIFF ID(1234567890-xxxxxxxx)
 // ▲
 
 var params = new URLSearchParams(location.search);
@@ -179,7 +179,7 @@ function renderConfirm(){
     try {
       var res = await (await fetch(API_URL, {method:'POST', body: JSON.stringify({idToken:idToken, answers:out})})).json();
       if (!res.ok) throw new Error(res.error);
-      await noticeToChat(name);
+      await noticeToChat(name, res.code);
       show([el('div',{class:'card done'},[el('h2',{text:'受け付けました'}), el('p',{text:'担当スタッフからご連絡します。'})]),
         window.liff && liff.isInClient() ? el('button',{text:'閉じる',onclick:function(){ liff.closeWindow(); }}) : null]);
     } catch (e) {
@@ -191,11 +191,11 @@ function renderConfirm(){
 }
 
 // 保護者のトークに1通残す(スタッフがそこから返信できる)。送れなくても受付は完了している
-async function noticeToChat(name){
+async function noticeToChat(name, code){
   if (!window.liff || !liff.isInClient()) return;
   var kind = '';
   form.pages[0].items.forEach(function(q){ if (q.title === 'お申し込み種別') kind = String(answers[q.id] || '').replace('を希望する',''); });
-  try { await liff.sendMessages([{type:'text', text:'【' + kind + 'の申し込みを送りました】\n選手名:' + name}]); }
+  try { await liff.sendMessages([{type:'text', text:'【' + kind + 'の申し込みを送りました】\n選手名:' + name + (code ? '\n受付番号:' + code : '')}]); }
   catch (e) { console.warn(e); }
 }
 
