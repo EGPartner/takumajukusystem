@@ -43,7 +43,6 @@ var LIFF_ID = '2011469206-NAKZ1tg2';   // LINE Developers の LIFF ID(1234567890
 // ▲
 
 var params = new URLSearchParams(location.search);
-var DEMO = params.has('demo') || !API_URL;
 var PREVIEW = params.has('preview'); // 画面の確認用。送信はできない
 var app = document.getElementById('app');
 var form, answers = {}, stack = [0], idToken = '';
@@ -171,7 +170,7 @@ function renderConfirm(){
   var back = el('button',{class:'back',text:'直す',onclick:renderPage});
   var send = el('button',{text:'この内容で送る'});
   send.onclick = async function(){
-    if (DEMO || PREVIEW) { msg.textContent = 'これは確認用の画面です。送信はされません。'; return; }
+    if (PREVIEW) { msg.textContent = 'これは確認用の画面です。送信はされません。'; return; }
     send.disabled = back.disabled = true; send.textContent = '送信しています…'; msg.textContent = '';
     // 通ったページの回答だけを送る
     var out = {__name: name};
@@ -213,35 +212,18 @@ function loadScript(src){
   return new Promise(function(ok, ng){ document.head.appendChild(el('script',{src:src,onload:ok,onerror:ng})); });
 }
 
-// 見本(質問の文言や選択肢は仮。本番は今のフォームから読み込む)
-function demoForm(){
-  var q = function(id,title,type,required,choices){ return {id:id,title:title,type:type,required:required,help:'',choices:choices && choices.map(function(c){ return Array.isArray(c) ? {value:c[0],go:c[1]} : {value:c,go:''}; })}; };
-  return {pages:[
-    {id:'start',after:'',items:[
-      q('kind','お申し込み種別','MULTIPLE_CHOICE',true,[['体験を希望する','trial'],['入塾を希望する','join'],['休塾を希望する','pause']]),
-      q('name','選手の氏名','TEXT',true), q('kana','選手のフリガナ','TEXT',true), q('parent','保護者様のお名前','TEXT',true), q('tel','保護者様のご連絡先(電話番号)','TEXT',true)]},
-    {id:'trial',title:'体験する校舎と日程',after:'detail',items:[q('site','体験する校舎','LIST',true,['岩国','名古屋','鶴見']), q('date','体験希望日','MULTIPLE_CHOICE',true,['1月9日(土)','1月16日(土)','日程は公式LINEでご相談します'])]},
-    {id:'join',title:'入塾する校舎',after:'detail',items:[q('jsite','希望校舎','LIST',true,['岩国','名古屋','鶴見'])]},
-    {id:'pause',title:'休塾のお手続き',after:'submit',items:[q('len','休塾期間','MULTIPLE_CHOICE',true,['1か月(翌月のみ休塾)','2か月(翌月から2か月休塾)']), q('why','休塾の理由・ご相談(任意)','PARAGRAPH_TEXT',false)]},
-    {id:'detail',title:'体験・入塾のお申し込み内容',after:'',items:[q('grade','学年','LIST',true,['小1','小2','小3','小4','小5','小6']), q('team','所属チーム','TEXT',false), q('note','ご質問・ご要望(任意)','PARAGRAPH_TEXT',false)]}
-  ]};
-}
-
 (async function(){
   try {
-    if (DEMO) { form = demoForm(); }
-    else {
-      if (!PREVIEW) {
-        if (!LIFF_ID) return message('準備中です。');
-        await loadScript('https://static.line-scdn.net/liff/edge/2/sdk.js');
-        await liff.init({liffId: LIFF_ID});
-        if (!liff.isLoggedIn()) { liff.login({redirectUri: location.href}); return; }
-        idToken = liff.getIDToken();
-      }
-      var res = await (await fetch(API_URL)).json();
-      if (!res.ok) throw new Error(res.error);
-      form = res.form;
+    if (!PREVIEW) {
+      if (!LIFF_ID) return message('準備中です。');
+      await loadScript('https://static.line-scdn.net/liff/edge/2/sdk.js');
+      await liff.init({liffId: LIFF_ID});
+      if (!liff.isLoggedIn()) { liff.login({redirectUri: location.href}); return; }
+      idToken = liff.getIDToken();
     }
+    var res = await (await fetch(API_URL)).json();
+    if (!res.ok) throw new Error(res.error);
+    form = res.form;
     preselect();
     renderPage();
   } catch (e) {
