@@ -86,7 +86,7 @@
     .zoom .zl{font-size:11px;padding:1px 7px}
     .hint{font-size:10px;bottom:6px}
     .foot{font-size:11px}
-    .mnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+    .mnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
     .mnav button{border:0;background:none;padding:6px 0;font-size:11px;color:var(--ink-2);display:grid;justify-items:center;gap:2px;cursor:pointer;position:relative}
     .mnav svg{width:22px;height:22px}
     .mnav .on{color:var(--accent-ink);font-weight:700}
@@ -1294,6 +1294,35 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none;box-sh
   .tb-p{font-size:12px;border-radius:999px;padding:1px 9px;border:1px solid var(--line-strong);white-space:nowrap;justify-self:start}.tb-p.doing{border-color:var(--accent);color:var(--accent-ink)}.tb-p.done{color:var(--ok)}.tb-d.over{color:var(--bad);font-weight:600}
   .tb-empty{padding:28px 14px;text-align:center;color:var(--ink-3)}
   @media (max-width:719px){.tb-r{grid-template-columns:1fr auto;gap:4px 10px}.tb-r.hd{display:none}.tb-r .c-at,.tb-r .c-ow{font-size:12px;color:var(--ink-3)}.tb-r .a{grid-column:1/-1;order:-1;font-size:14.5px}.tb-r .c-g{order:0}.tb-r .c-p{order:1;justify-self:end}}
+
+  /* ===== 2026-12-31 シンプル化(Apple風): 上の定義を上書きする ===== */
+  :root{--bg:#F2F2F7;--surface:#FFF;--surface-2:#F2F2F7;--line:#E5E5EA;--line-strong:#D1D1D6;--ink:#1C1C1E;--ink-2:#55555A;--ink-3:#8E8E93;
+    --accent:#007AFF;--accent-ink:#0066D6;--accent-soft:#E5F1FF;--bad:#FF3B30;--bad-soft:#FFECEA;--ok:#248A3D;--shadow:0 1px 3px rgba(0,0,0,.06);
+    --f-display:-apple-system,BlinkMacSystemFont,'Hiragino Sans',sans-serif;--f-body:-apple-system,BlinkMacSystemFont,'Hiragino Sans',sans-serif;--f-num:-apple-system,BlinkMacSystemFont,sans-serif}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--bg:#000;--surface:#1C1C1E;--surface-2:#2C2C2E;--line:#38383A;--line-strong:#48484A;--ink:#FFF;--ink-2:#C7C7CC;--ink-3:#8E8E93;--accent:#0A84FF;--accent-ink:#64ACFF;--accent-soft:#0B2A4A;--bad:#FF453A;--bad-soft:#3D1A17;--ok:#30D158} }
+  :root[data-theme="dark"]{--bg:#000;--surface:#1C1C1E;--surface-2:#2C2C2E;--line:#38383A;--line-strong:#48484A;--ink:#FFF;--ink-2:#C7C7CC;--ink-3:#8E8E93;--accent:#0A84FF;--accent-ink:#64ACFF;--accent-soft:#0B2A4A;--bad:#FF453A;--bad-soft:#3D1A17;--ok:#30D158}
+  body{font-size:16px}
+  .stage-wrap>.scroller,.stage-wrap>.zoom-btn,.ticker,.foot,.bar .chip,.bar #clock,.bar .spacer,.bar .live,.panel .tabs .close{display:none!important}
+  .stage-wrap{border:0!important;box-shadow:none!important;background:none!important;overflow:visible!important}
+  .panel,.panel .pbody{background:var(--bg)}
+  .panel .tabs{background:var(--surface);border-bottom:1px solid var(--line);justify-content:center}
+  .tabs button[aria-selected="true"]{color:var(--accent)}
+  .hm-k,.hm-card{border:0!important;border-radius:16px!important;box-shadow:var(--shadow)}
+  .hm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .hm-li{min-height:56px}
+  .subnav{display:flex;gap:6px;overflow-x:auto;flex-wrap:nowrap}
+  .subnav button{white-space:nowrap;min-height:36px;border-radius:999px}
+  .ui-link{display:inline-block;padding:10px 0;color:var(--accent);font-weight:600;text-decoration:none}
+  .mnav{grid-template-columns:repeat(4,1fr)!important}
+  .mnav button{font-size:11px;min-height:48px}
+  .mnav .on{color:var(--accent)}
+  .fab{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:60;width:56px;height:56px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:30px;line-height:1;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+  #app[hidden] ~ .fab{display:none}
+  body.kb .fab{display:none}
+  .cmdwrap{display:none}
+  body.cmd-open .cmdwrap{display:grid;position:fixed;left:0;right:0;margin:0 auto;max-width:720px;z-index:55;padding:10px;bottom:calc(142px + env(safe-area-inset-bottom,0px))}
+  body.kb.cmd-open .cmdwrap{bottom:var(--kb,0px)}
+  @media (min-width:720px){.fab{bottom:24px;right:24px}body.cmd-open .cmdwrap{bottom:92px}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -1333,10 +1362,9 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none;box-sh
     <aside class="panel" id="panel" aria-label="今日・保護者と代表・塾生・仕事・記録">
       <div class="tabs" role="tablist">
         <button type="button" role="tab" data-pgroup="sum" aria-selected="true">今日</button>
-        <button type="button" role="tab" data-pgroup="people" aria-selected="false">保護者・代表 <span class="n" id="g-people-n" hidden>0</span></button>
+        <button type="button" role="tab" data-pgroup="people" aria-selected="false">連絡 <span class="n" id="g-people-n" hidden>0</span></button>
         <button type="button" role="tab" data-pgroup="players" aria-selected="false">塾生</button>
-        <button type="button" role="tab" data-pgroup="work" aria-selected="false">仕事 <span class="n" id="g-work-n" hidden>0</span></button>
-        <button type="button" role="tab" data-pgroup="log" aria-selected="false">記録</button>
+        <button type="button" role="tab" data-pgroup="work" aria-selected="false">その他 <span class="n" id="g-work-n" hidden>0</span></button>
         <button type="button" class="close" id="panel-close">オフィス</button>
       </div>
       <div class="pbody" id="pbody"></div>
@@ -1356,12 +1384,12 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none;box-sh
   <div class="ticker"><span class="lb">最近の動き</span><div class="track"><div class="run" id="ticker"></div></div></div>
   <div class="foot"><span>異常があれば赤で知らせ、直れば消えます。何もなければ表示しません。</span><span>表示はすべて実際の指示・決裁・記録です(管理システムのデータ)。</span></div>
 </div>
+<button type="button" class="fab" id="fab" aria-label="AIに指示・相談する" aria-expanded="false">＋</button>
 <nav class="mnav" aria-label="画面の切り替え">
   <button type="button" data-mg="sum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>今日<span class="badge" id="m-alarm" hidden>!</span></button>
-  <button type="button" data-mg="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8L3.5 9.2l5.9-.9z"/></svg>保護者・代表<span class="badge" id="m-people" hidden>0</span></button>
-  <button type="button" data-mg="players"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h4v-5h4v-5h4V5h4"/></svg>塾生</button>
-  <button type="button" data-mg="work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>仕事<span class="badge" id="m-work" hidden>0</span></button>
-  <button type="button" data-mg="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>記録</button>
+  <button type="button" data-mg="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>連絡<span class="badge" id="m-people" hidden>0</span></button>
+  <button type="button" data-mg="players"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>塾生</button>
+  <button type="button" data-mg="work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>その他<span class="badge" id="m-work" hidden>0</span></button>
 </nav>
 <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="v-title">
   <div class="vbox">
@@ -1915,13 +1943,12 @@ let panelTab = 'sum';
 const pcov = { open: false, data: null }; // 保護者のログイン状況(サマリの中)
 let isSysAdmin = false; // システム管理者か(AI本部を使える人を増やせるのは、この人だけ)
 const ga = { open: false, email: '', name: '', msg: '' };
-/* ---------- 画面の入口は5つ(今日 / 保護者・代表 / 塾生 / 仕事 / 記録)。中身の画面は、これまでの8つをそのまま使う ---------- */
+/* ---------- 画面の入口は4つ(今日 / 連絡 / 塾生 / その他)。中身の画面は、これまでの8つをそのまま使う ---------- */
 const GROUPS = [
   { id: 'sum', label: '今日', subs: [{ tab: 'sum' }] },
-  { id: 'people', label: '保護者・代表', subs: [{ tab: 'tasks', view: 'parent', label: '保護者LINE' }, { tab: 'voices', label: '代表' }] },
+  { id: 'people', label: '連絡', subs: [{ tab: 'tasks', view: 'parent', label: '保護者LINE' }, { tab: 'voices', label: '代表' }] },
   { id: 'players', label: '塾生', subs: [{ tab: 'roster' }] },
-  { id: 'work', label: '仕事', subs: [{ tab: 'tasks', view: 'board', label: 'タスク管理' }, { tab: 'tasks', view: 'tk', label: 'やること' }, { tab: 'decide', label: '決裁' }, { tab: 'orders', label: '指示' }, { tab: 'forms', label: 'アンケート' }, { tab: 'sched', label: '予定' }] },
-  { id: 'log', label: '記録', subs: [{ tab: 'log' }] }
+  { id: 'work', label: 'その他', subs: [{ tab: 'tasks', view: 'tk', label: 'やること' }, { tab: 'decide', label: '決裁' }, { tab: 'orders', label: '指示' }, { tab: 'forms', label: 'アンケート' }, { tab: 'sched', label: '予定' }, { tab: 'log', label: '記録・設定' }] }
 ];
 const subOn = sb => sb.tab === panelTab && (!sb.view || sb.view === tasksView);
 const groupOf = () => GROUPS.find(g => g.subs.some(subOn)) || GROUPS[0];
@@ -1998,6 +2025,8 @@ function renderPanelInner() {
 /** 設定(月に1回も使わないもの。「記録」の一番下にまとめる) */
 function settingsHTML() {
   return `<div class="sec-h">設定</div>
+    <p><a class="ui-link" href="hq.html">本部の管理画面を開く ›</a></p><p class="pk">今日のAI費用 ¥${costYen().toLocaleString('ja-JP')}(上限 ¥300)</p>
+    ${lineUsage ? `<div class="hm-usage"><div class="hm-ub"><i style="width:${lineUsage.limit ? Math.min(100, Math.round(lineUsage.used / lineUsage.limit * 100)) : 0}%"></i></div><span>LINE送信枠(秘書室): 今月 <b>${lineUsage.used}</b>${lineUsage.limit ? ' / ' + lineUsage.limit : ''}通 ・ ${new Date(lineUsage.at).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}時点</span></div>` : ''}
   <p class="sumfoot">進行中の指示 ${orders.filter(o => ACTIVE.includes(o.stage)).length}件 ・ 今日のAI費用 ${costYen().toLocaleString('ja-JP')}円 ・ <a href="hq.html?goto=revenue">売上・在籍数(本部画面)</a></p>
       <details class="vrules"><summary>LINEで操作する人の登録</summary>
     <span class="pk">番号を出して、その人のLINEから公式アカウント(1対1)に「登録 番号」と送ってもらいます(番号は10分有効)。登録すると、LINEからスタッフへの連絡などができます。</span>
@@ -2610,7 +2639,7 @@ function todoTableHTML() {
   const owners2 = `<option value="">全員</option>${TD_MEMBERS.map(m => `<option${tdWho === m ? ' selected' : ''}>${esc(m)}</option>`).join('')}`;
   const tools = tdTools ? `<div class="vboard gx-toolbox"><label class="pk">担当で絞る <select id="td-who">${owners2}</select></label><button type="button" class="btn ghost" id="tk-run" title="統括グループの会話から、候補を拾い直します(前回: ${esc(when)})">今すぐ分析</button>${notifyBoxHTML()}${hidden ? `<button type="button" class="btn ghost" id="tk-purge">終わった古い${hidden}件を削除</button>` : ''}</div>` : '';
   const top = `<div class="gx-top"><div class="gx-title"><h3>${tdView === 'mission' ? '案件' : 'やること'} <span class="ib-n">${tdView === 'mission' ? nAct : open.length}</span></h3>${nOver && tdView !== 'mission' ? `<span class="gx-sub"><em class="bad">期限切れ ${nOver}</em></span>` : ''}${nLate && tdView === 'mission' ? `<span class="gx-sub"><em class="bad">遅れ ${nLate}</em></span>` : ''}</div>
-    <div class="gx-tools"><div class="gx-seg"><button type="button" data-tdview="week" aria-pressed="${tdView !== 'mission'}">今週</button><button type="button" data-tdview="mission" aria-pressed="${tdView === 'mission'}">案件</button></div>
+    <div class="gx-tools">
       ${tdView === 'mission' ? `<div class="gx-nav mx-g"><button type="button" data-tdnav="-14" aria-label="2週間前">‹</button><button type="button" data-tdnav="0">今日</button><button type="button" data-tdnav="14" aria-label="2週間後">›</button></div>` : ''}
       <span class="gx-flex"></span>${tdView === 'mission' ? mform : form}<button type="button" class="btn ghost" data-tdtools="1" aria-pressed="${tdTools}" aria-label="絞り込み・分析・通知">⋯</button></div></div>${tools}`;
   const help = `<p class="pk tip"><b>今週</b>: 1回で終わるタスクも、案件のタスクも、期限ごとに1本のリストで見ます。左の丸を押すと完了です。<b>案件</b>: 複数のタスクを抱えた1つのミッションだけを、ガントで見ます(進み具合は、タスクの完了数と期限から自動で出ます)。タスクを案件に入れるには、タスクをタップして「案件」を選びます。LINEのトーク画面には、何も出ません。</p>`;
@@ -2687,8 +2716,8 @@ function roHeadHTML(m) {
   const chip = (id, label, n) => `<button type="button" data-ro="school" data-v="${esc(id)}" aria-pressed="${ro.school === id}">${esc(label)} ${n}</button>`;
   const now = k => m.every.filter(r => roAct(r.st, k)).length;
   const bySid = {}; m.every.forEach(r => { if (roAct(r.st, m.base)) bySid[r.sid] = (bySid[r.sid] || 0) + 1; });
-  return `<div class="ro-top"><div class="ro-title"><h3>名簿・階段図</h3><span class="ro-sub">${ro.view === 'form' ? 'タクマ塾CRMの「入塾フォーム回答」を集計' : 'タクマ塾CRMの塾生リストをもとに、10分ごとに更新'}</span></div>
-    <div class="ro-tools"><div class="gx-seg"><button type="button" data-ro="view" data-v="sum" aria-pressed="${ro.view === 'sum'}">サマリ</button><button type="button" data-ro="view" data-v="stair" aria-pressed="${ro.view === 'stair'}">階段図(名簿)</button><button type="button" data-ro="view" data-v="form" aria-pressed="${ro.view === 'form'}">申し込み</button></div>
+  return `<div class="ro-top"><div class="ro-title"><h3>塾生</h3><span class="ro-sub">${ro.view === 'form' ? 'タクマ塾CRMの「入塾フォーム回答」を集計' : 'タクマ塾CRMの塾生リストをもとに、10分ごとに更新'}</span></div>
+    <div class="ro-tools"><a class="ui-link" href="taiou.html">入塾・体験・休塾・退塾の対応ページ ›</a>
       <div class="gx-nav"><button type="button" data-ro="nav" data-v="-1" aria-label="前の月">‹</button><span class="ro-mon">${esc(roMJa(m.base))}</span><button type="button" data-ro="nav" data-v="1" aria-label="次の月">›</button><button type="button" data-ro="nav" data-v="0">今月</button></div>
       <label class="pk">表示 <select id="ro-span"><option value="6"${ro.span === 6 ? ' selected' : ''}>6か月</option><option value="12"${ro.span === 12 ? ' selected' : ''}>12か月</option><option value="24"${ro.span === 24 ? ' selected' : ''}>24か月</option><option value="fy"${ro.span === 'fy' ? ' selected' : ''}>年度(4月〜3月)</option></select></label>
       <span class="gx-flex"></span><button type="button" class="btn ghost" data-ro="reload">${ro.busy ? '更新中…' : '最新に更新'}</button><button type="button" class="btn ghost" data-ro="print">印刷・PDF</button></div>
@@ -2872,7 +2901,7 @@ setInterval(() => { if (panelTab === 'roster' && ro.view === 'form' && document.
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && panelTab === 'roster' && ro.view === 'form') roFLoad(); });
 function rosterHTML() {
   if (!ro.schools && !ro.busy && !ro.err) roLoad();
-  if (!ro.schools) return `<div class="ro-top"><div class="ro-title"><h3>名簿・階段図</h3></div></div>${ro.err ? `<div class="alertbox"><b>塾生リストを読み込めませんでした</b>${esc(ro.err)}<br><button type="button" class="btn" data-ro="reload">もう一度</button></div>` : '<div class="empty"><b>塾生リストを読み込んでいます…</b></div>'}`;
+  if (!ro.schools) return `<div class="ro-top"><div class="ro-title"><h3>塾生</h3></div></div>${ro.err ? `<div class="alertbox"><b>塾生リストを読み込めませんでした</b>${esc(ro.err)}<br><button type="button" class="btn" data-ro="reload">もう一度</button></div>` : '<div class="empty"><b>塾生リストを読み込んでいます…</b></div>'}`;
   const m = roModel();
   return `${roHeadHTML(m)}${ro.err ? `<div class="alertbox"><b>最新に更新できませんでした</b>${esc(ro.err)}</div>` : ''}${ro.view === 'sum' ? roSumHTML(m) : ro.view === 'stair' ? roStairHTML(m) : roFormHTML(m)}<div class="gx-pad"></div>`;
 }
@@ -3198,7 +3227,7 @@ function setMobileView(tab) {
   renderPanel();
   window.scrollTo({ top: 0 });
 }
-mq.addEventListener('change', () => { if (isMobile()) setMobileView(panelTab); else { delete document.body.dataset.mview; $('#panel').hidden = true; } });
+mq.addEventListener('change', () => { if (isMobile()) setMobileView(panelTab); else { delete document.body.dataset.mview; openPanel(panelTab); } });
 // 入力欄の高さに合わせて、画面の下の余白を変える
 new ResizeObserver(([e]) => document.documentElement.style.setProperty('--composer-h', Math.ceil(e.target.getBoundingClientRect().height) + 'px')).observe(document.querySelector('.cmdwrap'));
 // キーボードが出たら、入力欄をキーボードのすぐ上に出す(下のタブは隠す)
@@ -3215,9 +3244,11 @@ if (window.visualViewport) {
 function openPanel(tab) {
   if (isMobile()) return setMobileView(tab || panelTab); $('#panel').hidden = false; panelTab = tab || panelTab; renderPanel(); $('#pbody').scrollTop = 0; $('#panel-close').focus({ preventScroll: true }); }
 function closePanel() {
-  if (isMobile()) return setMobileView('sum'); $('#panel').hidden = true; }
+  if (isMobile()) return setMobileView('sum'); goGroup('sum'); }
 // PCではパネルが全画面を覆うため、パネルの中から入力欄へ移るときは先に閉じる
-function revealCmd() { /* 入力欄は画面の下に浮かんでいるので、パネルを閉じる必要はない */ }
+function setCmd(on) { document.body.classList.toggle('cmd-open', on); const f = $('#fab'); f.setAttribute('aria-expanded', String(on)); f.textContent = on ? '×' : '＋'; }
+function revealCmd() { setCmd(true); }
+$('#fab').addEventListener('click', () => { const on = !document.body.classList.contains('cmd-open'); setCmd(on); if (on) $('#cmd-text').focus(); });
 
 
 /* 説明文(p.tip)は、普段は「?」だけ出し、押したときだけ開く(内容は消さない) */
@@ -3964,7 +3995,7 @@ function hidePop() { const p = document.getElementById('pop'); if (p) p.remove()
 function setZoom(on) { document.querySelector('.stage-wrap').classList.toggle('zoom', on); $('#m-zoom-l').textContent = on ? '全体' : '拡大'; try { localStorage.setItem('aihq-zoom', on ? '1' : '0'); } catch (e) {} }
 $('#m-zoom').addEventListener('click', () => setZoom(!document.querySelector('.stage-wrap').classList.contains('zoom')));
 document.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { const t = b.dataset.m; if (isMobile()) return setMobileView(t); if (!$('#panel').hidden && panelTab === t) closePanel(); else openPanel(t); }));
-document.querySelectorAll('[data-mg]').forEach(b => b.addEventListener('click', () => { if (!isMobile() && !$('#panel').hidden && groupOf().id === b.dataset.mg) return closePanel(); goGroup(b.dataset.mg); }));
+document.querySelectorAll('[data-mg]').forEach(b => b.addEventListener('click', () => { goGroup(b.dataset.mg); }));
 /* ---------- LINEで共有(窓口は1つ): 送り先を選んで、文面を直して、送る ---------- */
 const lsh = { open: false, kind: '', id: '', to: 'staff', text: '', busy: '', err: '' };
 const LSH_TO = [['staff', 'スタッフ', 'スタッフ用LINEグループ'], ['tokatsu', '統括グループ', '統括LINEグループ'], ['report', '社長', '社長用LINEグループ']];
@@ -4081,7 +4112,7 @@ auth.onAuthStateChanged(async user => {
   db.doc('aiMeta/backlogReview').onSnapshot(sn => { backlog = sn.exists ? sn.data() : null; if (panelTab === 'decide') renderPanel(); }, e => console.error(e));
   db.doc('aiMeta/knowledgeState').onSnapshot(sn => { knState = sn.exists ? sn.data() : null; if (panelTab === 'log') renderPanel(); }, e => console.error(e));
   db.doc('aiMeta/apiKey').onSnapshot(s => { apiKeyMeta = s.exists ? s.data() : null; if (panelTab === 'sum') renderAll(); });
-  if (isMobile()) setMobileView('sum'); // PCは全画面のパネルを自動では開かない(オフィスの画面から始める)
+  if (isMobile()) setMobileView('sum'); else openPanel('sum');
   try { if (localStorage.getItem('aihq-zoom') === '1') setZoom(true); } catch (e) {}
   renderAll();
 });
@@ -4141,16 +4172,13 @@ function homeHTML() {
     <h1>${homeGreeting()}</h1><p class="hm-lead">${lead}${late ? `保護者LINEで、24時間以上そのままの連絡が${late}件あります。` : ''}</p>
     ${bad.length ? `<div class="hm-alert">${plSvg('help')}<div><b>要対応 ${bad.length}件</b> ${bad.map(o => `指示#${o.no}: ${esc(pauseText(o))}`).join(' / ')}</div></div>` : ''}
     ${days != null && days <= 7 ? `<div class="hm-alert">${plSvg('help')}<div><b>APIキーの更新時期です</b> 期限まであと${days}日</div></div>` : ''}
-    <div class="hm-kpis">${kpi('決裁待ち', nDec, nDec ? '統括の判断が必要' : 'ありません', 'decide', nDec ? 'bad' : '')}${kpi('保護者LINE', need, late ? `要確認(24時間超 ${late})` : '要確認', 'parent')}${kpi('今日のAI費用', '¥' + costYen().toLocaleString('ja-JP'), '上限 ¥300', '')}</div>
+    <div class="hm-kpis">${kpi('決裁待ち', nDec, nDec ? '統括の判断が必要' : 'ありません', 'decide', nDec ? 'bad' : '')}${kpi('保護者LINE', need, late ? `要確認(24時間超 ${late})` : '要確認', 'parent')}</div>
     ${act ? `<div class="hm-live"><span class="hm-pulse"></span><span>AI本部が、${act}件の指示を実行しています</span></div>` : ''}
     ${decHTML}
     ${covHTML()}
     <h2>今日やること${total - nDec > 0 ? `<span class="hm-n">${total - nDec}</span>` : ''}</h2>
     ${cats.length ? cats.map(catHTML).join('') : `<div class="hm-empty">${plSvg('check')}<b>やることは、ありません</b><span>新しい連絡や決裁が届くと、ここに出ます。</span></div>`}
-    ${lineUsage ? `<div class="hm-usage"><div class="hm-ub"><i style="width:${lineUsage.limit ? Math.min(100, Math.round(lineUsage.used / lineUsage.limit * 100)) : 0}%"></i></div><span>LINE送信枠(秘書室): 今月 <b>${lineUsage.used}</b>${lineUsage.limit ? ' / ' + lineUsage.limit : ''}通 ・ ${new Date(lineUsage.at).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}時点</span></div>` : ''}
-    ${zeroN ? `<button type="button" class="hm-zero" data-hmgo="zero">${plSvg('undo')}今日やることを、いったんゼロにする…</button>` : ''}
-    <button type="button" class="hm-office" data-hmgo="office">${officeOn ? 'オフィスを隠す' : 'オフィス(AI本部の様子)を見る'}</button>
-    <div class="hm-slot" id="hm-office-slot"></div></div>`;
+    </div>`;
 }
 /* ---------- 保護者LINE(新UI): ドロワー / ボトムシート / モーダル ---------- */
 let plDrawerOn = false, plModalOn = false, plKeepUid = null;
