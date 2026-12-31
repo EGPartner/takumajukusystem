@@ -1459,6 +1459,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none;box-sh
     .pbody ul.crm-list{max-height:none}.crm-segs{grid-template-columns:repeat(3,minmax(0,1fr))}.crm-top select{width:0!important;flex:1;min-width:0;font-size:12px}.crm-top .pl-search{flex-basis:100%}
   }
   .bar,.mnav,.scrolled .bar{background:var(--surface)!important;border-color:var(--line)!important}
+  .crm-rule{margin:0;font-size:12px;color:var(--ink-3)}.crm-rule b{color:var(--ink)}
   .ui-link{display:inline-block;padding:10px 0;color:var(--accent);font-weight:600;text-decoration:none}
   .mnav{grid-template-columns:repeat(4,1fr)!important}
   .mnav button{font-size:11px;min-height:48px}
@@ -2287,7 +2288,7 @@ const paOpenCount = () => paCount('new') + paCount('need');
 const paIns = p => ((p.thread && p.thread.length) ? p.thread.filter(e => e.k === 'in').map(e => ({ at: e.at, text: e.t })) : (p.recent || [])); // 保護者の発言(古い順)
 const paActAt = p => Math.max(paMs(p.handledAt), paMs(p.review && p.review.at), paMs(p.workingAt)); // 人が最後に選んだ時刻
 const paUnanswered = p => paIns(p).filter(m => paMs(m.at) > paActAt(p));
-const paSince = p => { const u = paUnanswered(p); return u.length ? paMs(u[0].at) : paMs(p.lastInAt); };
+const paSince = p => { const i = paImp(p); if (i.length) return paMs(i[0].at); const u = paUnanswered(p); return u.length ? paMs(u[0].at) : paMs(p.lastInAt); };
 const paDayKey = ms => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10);
 const paDayLabel = key => { const t = todayJst(); return key === t ? '今日 ' + tkMd(key) : key === addDaysYmd(t, -1) ? '昨日 ' + tkMd(key) : tkMd(key); };
 const paHm = at => new Date(at).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' });
@@ -2395,24 +2396,38 @@ const paAgo = ms => { const m = Math.floor((Date.now() - ms) / 60000); return m 
 let plAll = false, plFam = null; // 全保護者: 塾生リストの、まだLINEに結びつかない家庭も出す
 let paFiltSt = 'todo', paQuery = '', paSel = new Set(), paTools = false; // todo=要確認(やることが残っている・見落とし疑い・人が要対応にした人)
 /** 要確認: 返信などの対応がまだの人のうち、AIが拾った「やること」が残っている・AIが拾っていない発言がある・人が要対応/対応中にした人 */
-const paNeeds = p => { const st = paStatus(p); return (st === 'need' || st === 'working') || ((st === 'new') && (paOpenTodos(p).length > 0 || paMissed(p).length > 0)); };
+/* 2027-01-01の指示: 要確認に数えるのは「入塾・休塾/退塾・お金」だけ。7日たつと自動で外れる(たまらない)。元のやり取りは消さない */
+const PA_RESET = Date.parse('2027-01-01T00:00:00+09:00'), PA_KEEP = 7 * 864e5, PA_IMP = ['money', 'rest', 'join'];
+const PA_ACK = /^(ありがとう|有難う|承知|了解|わかりました|分かりました|かしこまりました)/; // 返事をもらった後の言葉
+/** まだ対応していない、お金・休塾退塾・入塾の発言(直近7日)。30分以上あとに保護者からお礼・了解が来ていれば、返信済みとみなす */
+function paImp(p, now = Date.now()) {
+  const st = paStatus(p); if (st === 'done' || st === 'skip' || st === 'none') return [];
+  const from = Math.max(now - PA_KEEP, paMs(p.lastOutAt), st === 'new' ? paActAt(p) : 0), ins = paIns(p);
+  const hit = ins.filter(m => paMs(m.at) > from && PA_IMP.includes(plCat(m.text)));
+  if (!hit.length) return [];
+  const last = paMs(hit[hit.length - 1].at);
+  return ins.some(m => paMs(m.at) - last >= 30 * 60e3 && PA_ACK.test(String(m.text || '').trim())) ? [] : hit;
+}
+/** 今日より後に、人が「要対応・対応中」にしたもの(これも7日で外れる) */
+const paFlag = p => { const st = paStatus(p), at = paMs(p.review && p.review.at); return (st === 'need' || st === 'working') && at >= PA_RESET && Date.now() - at <= PA_KEEP; };
+const paNeeds = p => paImp(p).length > 0 || paFlag(p);
 /* ---------- 保護者CRM(2027-01-01): 1人1行。区分・期限・経過で並べる。状態を変えるのは人だけ ---------- */
 let paSeg = 'now', paCat = '', paSchool = '', paSort = 'pri';
-const PA_LV = { A: ['最優先', 24], B: ['返信', 48], C: ['軽い', 72] };
+const PA_LV = { A: ['最優先'], B: ['返信'] };
 const paAsk = t => /[?？]|でしょうか|ますか|ませんか|教えて|確認|振込|振り込|入金|支払|キャンセル|休塾|退塾|退会|変更|いつ|どこ|いくら|可能|できま|したい|いただきたい|ください|下さい/.test(t);
 /** 1人の保護者を、一覧の1行分の値にする */
 function paRec(p) {
-  const st = paStatus(p), ins = paIns(p), open = paOpenTodos(p), un = paUnanswered(p), texts = (un.length ? un : ins.slice(-1)).map(m => String(m.text || ''));
-  const cats = texts.map(plCat), cat = st === 'none' ? 'etc' : ['rest', 'money', 'att', 'join', 'ask', 'uni'].find(c => cats.includes(c)) || cats[cats.length - 1] || 'etc';
-  const lv = cat === 'rest' || cat === 'money' ? 'A' : open.length || texts.some(paAsk) || cat === 'join' || cat === 'att' ? 'B' : 'C';
-  const need = paNeeds(p), hours = need ? Math.max(0, (Date.now() - paSince(p)) / 3600e3) : 0, over = need && hours >= PA_LV[lv][1];
-  const seg = !need ? (st === 'done' || st === 'skip' ? 'done' : 'other') : lv === 'A' ? 'now' : hours > 24 * 7 ? 'old' : lv === 'C' ? 'light' : over ? 'now' : 'wait';
+  const st = paStatus(p), ins = paIns(p), imp = paImp(p), need = imp.length > 0 || paFlag(p);
+  const texts = (imp.length ? imp : ins.slice(-1)).map(m => String(m.text || '')), cats = texts.map(plCat);
+  const cat = st === 'none' ? 'etc' : ['rest', 'money', 'join'].find(c => cats.includes(c)) || cats[cats.length - 1] || 'etc';
+  const lv = cat === 'rest' || cat === 'money' ? 'A' : 'B', hours = need ? Math.max(0, (Date.now() - paSince(p)) / 3600e3) : 0, over = need && hours >= 24;
+  const seg = need ? 'now' : st === 'done' || st === 'skip' ? 'done' : 'other';
   const kids = plKids(p), school = [...new Set((p.children || []).map(c => String(c.school || '').replace(/^タクマ塾\s*/, '')).filter(Boolean))].join('・');
   const last = ins.length ? String(ins[ins.length - 1].text || '') : '';
-  return { p, st, lv, need, hours, over, seg, cat, kids, school, name: p.name || p.lineName || '名前未設定', last, sum: open.length ? open[0].text : last, more: Math.max(0, open.length - 1), at: paMs(p.lastInAt) };
+  return { p, st, lv, need, hours, over, seg, cat, kids, school, name: p.name || p.lineName || '名前未設定', last, sum: imp.length ? imp[imp.length - 1].text : last, more: Math.max(0, imp.length - 1), at: paMs(p.lastInAt) };
 }
-const PA_SEG = [['now', '今日対応'], ['wait', '返信まち'], ['light', '軽い(お礼など)'], ['old', '7日より前'], ['done', '済み'], ['all', '全員']];
-const paInSeg = (r, id) => id === 'all' || r.seg === id;
+const PA_SEG = [['now', '要確認'], ['money', 'お金'], ['rest', '休塾・退塾'], ['join', '入塾・体験'], ['done', '済み'], ['all', '全員']];
+const paInSeg = (r, id) => id === 'all' || (PA_IMP.includes(id) ? r.need && r.cat === id : r.seg === id);
 function paRecs() {
   const q = paQuery.trim().toLowerCase();
   return paList.map(paRec).filter(r => (!q || (paName(r.p) + ' ' + paIns(r.p).slice(-3).map(m => m.text).join(' ')).toLowerCase().includes(q)) && (!paCat || r.cat === paCat) && (!paSchool || r.school.includes(paSchool)));
@@ -2436,14 +2451,14 @@ const plSvg = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${PL_I[n] || ''}
 let plPage = 1, plHide = false, plQ0 = '', rosterChecks = {};
 const rcKey = (r, k) => (r.st.id || String(r.st.name || '').replace(/\s/g, '')) + '|' + k;
 const PL_PER = 30, PL_COL = ['#0f8f8f', '#6b7fd7', '#c0679a', '#d9822b', '#3d9970', '#8a6bd7', '#2f80c7'];
-const PL_CAT = { att: ['cal', '出欠', ''], money: ['yen', 'お金', 'money'], uni: ['shirt', 'ユニフォーム', ''], join: ['user', '入塾・体験', ''], rest: ['pause', '休会・退会', 'rest'], ask: ['help', '質問', ''], etc: ['chat', 'その他', ''], tap: ['menu', 'メニュー', ''] };
+const PL_CAT = { att: ['cal', '出欠', ''], money: ['yen', 'お金', 'money'], uni: ['shirt', 'ユニフォーム', ''], join: ['user', '入塾・体験', ''], rest: ['pause', '休塾・退塾', 'rest'], ask: ['help', '質問', ''], etc: ['chat', 'その他', ''], tap: ['menu', 'メニュー', ''] };
 function plCat(text) {
   const x = String(text || '').trim();
   if (x === '緊急連絡') return 'tap'; // LINEのメニューのボタンを押しただけ(本文なし)
-  if (/振込|振り込|入金|会費|代金|金額|円/.test(x)) return 'money';
+  if (/振込|振り込|入金|会費|代金|金額|円|月謝|支払|引き落と|引落|領収|請求/.test(x)) return 'money';
   if (/ユニフォーム|ウェア/.test(x)) return 'uni';
   if (/休塾|休部|退塾|辞め|やめ/.test(x)) return 'rest';
-  if (/体験|入りたい|兄弟割/.test(x)) return 'join';
+  if (/体験|入りたい|兄弟割|入塾|入会|申し込|申込/.test(x)) return 'join';
   if (/参加|欠席|遅れ|観戦|観覧|出席|不参加|行けま|宿泊/.test(x)) return 'att';
   if (/[?？]/.test(x)) return 'ask';
   return 'etc';
@@ -2469,7 +2484,7 @@ function paTableInner() {
   const bulk = `<div class="crm-bulk">${sel ? `<b>${sel}人を選択中</b><button type="button" class="ok" data-pbulk="対応済み">対応済みにする</button><button type="button" data-pbulk="対応不要">対応不要にする</button><button type="button" data-pselnone="1">選択を外す</button>` : `<button type="button" data-pselall="1">この一覧を全部選ぶ(${list.length})</button><span>行を押すと、やり取りと返信案が開きます</span>`}</div>`;
   const q = paQuery.trim().toLowerCase(), fams = plAll && plFam ? plFam.filter(f => !q || (f.label + ' ' + f.school + ' ' + f.lines.join(' ')).toLowerCase().includes(q)) : [];
   const famHTML = !plAll ? '' : plFam === null ? '<p class="pk">読み込んでいます…</p>' : plFam === false ? '<p class="pk">読み込めませんでした</p>' : `<div class="pl-total">LINE未連携の保護者 ${fams.length}家庭</div><ul class="pl-fam">${fams.map(f => `<li><span><b>${esc(f.label)}</b><br><small>${esc([f.school, f.grade, f.lines.length ? 'LINE名: ' + f.lines.join('・') : ''].filter(Boolean).join(' ・ '))}</small></span></li>`).join('')}</ul>`;
-  return `${segs}${bulk}<div class="crm-box"><div class="crm-r crm-head"><span></span><span>優先</span><span class="crm-main"><span>保護者</span><span>選手・校舎</span><span>区分</span><span>内容</span></span><span>経過</span><span>操作</span></div>
+  return `<p class="crm-rule">要確認は<b>入塾・休塾/退塾・お金</b>だけです。7日たつと自動で外れます(やり取りは「全員」に残ります)。</p>${segs}${bulk}<div class="crm-box"><div class="crm-r crm-head"><span></span><span>優先</span><span class="crm-main"><span>保護者</span><span>選手・校舎</span><span>区分</span><span>内容</span></span><span>経過</span><span>操作</span></div>
     <ul class="pl-list crm-list">${list.map(paRow).join('') || '<li class="pl-empty"><b>ここには誰もいません</b></li>'}</ul></div>
     <div class="crm-foot"><button type="button" data-pl="${plAll ? 'allno' : 'allyes'}">${plAll ? 'LINE未連携の家庭を閉じる' : 'LINE未連携の家庭を見る'}</button></div>${famHTML}`;
 }
@@ -2510,23 +2525,10 @@ function inboxItems() {
   decisions.forEach(d => items.push({ key: 'd:' + d.id, src: 'decision', kind: '決裁', title: d.title || '決裁', sub: `指示#${d.orderNo || ''}`, since: Date.parse(d.createdAt) || 0, go: { type: 'decide', id: d.orderId } }));
   pendingB().forEach(o => items.push({ key: 'r:' + o.id, src: 'report', kind: '完了報告', title: (o.deliverable && o.deliverable.title) || o.text || '完了報告', sub: `指示#${o.no || ''}`, since: Date.parse(o.doneAt || o.createdAt) || 0, go: { type: 'decide', id: o.id } }));
   // 1人ずつ出すのは「やること(AIが拾った)が残っている人」と「人が要対応にした人」だけ。AIが対応不要と見た未確認は、1行にまとめる(53人が並んで、大事なものが埋もれないように)
-  let quiet = 0, quietSince = 0;
-  const missed = new Map(paList.map(p => [p.id, paMissed(p)]).filter(([, r]) => r.length));
-  paList.filter(p => ['new', 'need'].includes(paStatus(p))).forEach(p => {
-    const todos = paOpenTodos(p);
-    if (!todos.length && paStatus(p) !== 'need') { if (!missed.has(p.id)) { quiet++; quietSince = Math.max(quietSince, paSince(p)); } return; } // 見落とし疑いのある人は、下で専用の行を作る
-    const top = todos.find(t => t.needsHuman) || todos[0], dues = todos.map(t => t.due).filter(Boolean).sort();
-    const n = paUnanswered(p).length;
-    items.push({ key: 'p:' + p.id, src: 'parent', kind: top ? top.kind : '保護者LINE', urgent: todos.some(t => t.urgent), due: dues[0] || '', since: paSince(p),
-      title: paName(p), sub: top ? top.text : `未確認のメッセージ ${n}通`, go: { type: 'parent', id: p.id }, dis: { src: 'parent', id: p.id } });
+  paList.filter(paNeeds).forEach(p => {
+    const r = paRec(p);
+    items.push({ key: 'p:' + p.id, src: 'parent', kind: PL_CAT[r.cat][1], urgent: false, due: '', since: paSince(p), title: paName(p), sub: String(r.sum || '').slice(0, 60), go: { type: 'parent', id: p.id }, dis: { src: 'parent', id: p.id } });
   });
-  missed.forEach((r, id) => {
-    const p = paList.find(q => q.id === id), n = r.length - 1, more = n > 0 ? ` ほか${n}件` : '', line = `「${r[0].text.slice(0, 40)}」${more}`;
-    const ex = items.find(i => i.key === 'p:' + id);
-    if (ex) { ex.sub += ' / ' + line; return; }
-    items.push({ key: 'p:' + id, src: 'parent', kind: '見落とし確認', title: paName(p), sub: line, fixed: 40, fixedWhy: [], go: { type: 'parent', id }, dis: { src: 'parent', id }, disLabel: '確認した' });
-  });
-  if (quiet) items.push({ key: 'q:parents', src: 'report', kind: '保護者LINE', title: `AIが「対応不要」と見た未確認 ${quiet}人`, sub: '念のため、一覧で目を通せます', since: quietSince, go: { type: 'parent', id: '' } });
   // やること: 「いま動くべきもの」だけ。期限が今日〜3日前のもの、または、作って3日以内の急ぎ。4日以上前に期限が過ぎたものは、1行にまとめて「整理してください」と出す(古いものが並んで、大事なものが埋もれないように)
   const today = todayJst(), fresh = addDaysYmd(today, -3), nowMs = Date.now();
   let stale = 0;
@@ -4525,7 +4527,7 @@ let hmMore = {}, lineUsage = null, coverage = null;
 function homeGreeting() { const h = (new Date(Date.now() + 9 * 3600e3)).getUTCHours(); return h < 11 ? 'おはようございます。' : h < 18 ? 'こんにちは。' : 'お疲れさまです。'; }
 function homeHTML() {
   const items = inboxItems(), used = new Set(items.filter(x => x.src === 'decision').map(x => x.key)), cats = HM_CATS.map(c => ({ ...c, list: items.filter(x => !used.has(x.key) && c.pick(x)).map(x => (used.add(x.key), x)) })).filter(c => c.list.length);
-  const nDec = decisions.length, need = paList.filter(paNeeds).length, late = paList.filter(p => ['new', 'need'].includes(paStatus(p)) && paNeeds(p) && Date.now() - paSince(p) >= 24 * 3600e3).length;
+  const nDec = decisions.length, need = paList.filter(paNeeds).length, late = paList.filter(p => paNeeds(p) && Date.now() - paSince(p) >= 24 * 3600e3).length;
   const bad = orders.filter(o => o.stage === 'error' || o.stage === 'paused_quota'), act = orders.filter(o => ACTIVE.includes(o.stage)).length, total = items.length;
   const days = apiKeyMeta && apiKeyMeta.daysLeft, officeOn = document.body.classList.contains('office-open');
   const lead = nDec === 1 ? `決めてほしいことが1件あります。「${esc(decisions[0].title || '決裁')}」です。` : nDec ? `決めてほしいことが${nDec}件あります。下の「決めてほしいこと」から開けます。` : total ? `今日やることが${total}件あります。` : '今日やることは、ありません。';
