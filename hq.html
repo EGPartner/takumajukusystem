@@ -1623,7 +1623,7 @@ function calRowHTML(o){
     : `<button class="link-danger" data-cancel-occ="${escAttr(key)}">この日を消す</button>`;
   return `<div class="cal-row" style="border-left:4px solid ${color};padding-left:10px;">
     <div class="cr-date">${dateLabel}</div>
-    <div class="cr-time">${escAttr(o.startTime||'')}${o.endTime ? '〜'+escAttr(o.endTime) : ''}</div>
+    <div class="cr-time">${o.startTime ? escAttr(o.startTime)+(o.endTime ? '〜'+escAttr(o.endTime) : '') : '時間未定'}</div>
     <div class="cr-body">
       <div class="cr-school" style="color:${color};">${escAttr(schoolNameFor(o.academyId))}</div>
       <div>${escAttr(o.type||'')}</div>
