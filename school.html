@@ -1334,7 +1334,7 @@ function wlRowHTML(o){
   const key = [o.date, o.patternId || '', o.eventId || ''].join('|');
   return `<div class="calendar-row">
     <div class="cr-date">${label}</div>
-    <div class="cr-time">${escAttr(o.startTime||'')}${o.endTime ? '〜'+escAttr(o.endTime) : ''}</div>
+    <div class="cr-time">${o.startTime ? escAttr(o.startTime)+(o.endTime ? '〜'+escAttr(o.endTime) : '') : '時間未定'}</div>
     <div class="cr-body">
       <div class="cr-type">${escAttr(o.type||'')} ${mine}</div>
       <div class="cr-loc">📍 ${escAttr(locationLabelOf(o))}</div>
@@ -1679,7 +1679,7 @@ function calendarRowHTML(o){
     : '';
   return `<div class="calendar-row ${o.cancelled ? 'cancelled' : ''}">
     <div class="cr-date">${dateLabel}</div>
-    <div class="cr-time">${escAttr(o.startTime||'')}${o.endTime ? '〜'+escAttr(o.endTime) : ''}</div>
+    <div class="cr-time">${o.startTime ? escAttr(o.startTime)+(o.endTime ? '〜'+escAttr(o.endTime) : '') : '時間未定'}</div>
     <div class="cr-body">
       <div class="cr-type">${escAttr(o.type||'')}${cancelledTag}</div>
       <div class="cr-loc">📍 ${escAttr(locationLabelOf(o))}</div>
