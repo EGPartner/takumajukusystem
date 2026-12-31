@@ -2410,7 +2410,10 @@ function paImp(p, now = Date.now()) {
 }
 /** 今日より後に、人が「要対応・対応中」にしたもの(これも7日で外れる) */
 const paFlag = p => { const st = paStatus(p), at = paMs(p.review && p.review.at); return (st === 'need' || st === 'working') && at >= PA_RESET && Date.now() - at <= PA_KEEP; };
-const paNeeds = p => paImp(p).length > 0 || paFlag(p);
+/* 公式LINEを共同管理している3人(2027-01-01の指示)は、要確認にしない。保護者と取り違えないよう、名前が丸ごと一致する場合だけ */
+const PA_OWN = ['山口康弘', 'yasuhiroyamaguchi', 'yamaguchiyasuhiro', '北川幸也', '北川ユキヤ', 'ユキヤ', 'ゆきや', '幸也', 'yukiya', 'yukiyakitagawa', 'kkk'];
+const paOwn = p => [p.name, p.lineName].some(n => PA_OWN.includes(String(n || '').replace(/[\s\u3000]/g, '').replace(/(さん|様)$/, '').toLowerCase()));
+const paNeeds = p => !paOwn(p) && (paImp(p).length > 0 || paFlag(p));
 /* ---------- 保護者CRM(2027-01-01): 1人1行。区分・期限・経過で並べる。状態を変えるのは人だけ ---------- */
 let paSeg = 'now', paCat = '', paSchool = '', paSort = 'pri';
 const PA_LV = { A: ['最優先'], B: ['返信'] };
@@ -2424,7 +2427,7 @@ function paRec(p) {
   const seg = need ? 'now' : st === 'done' || st === 'skip' ? 'done' : 'other';
   const kids = plKids(p), school = [...new Set((p.children || []).map(c => String(c.school || '').replace(/^タクマ塾\s*/, '')).filter(Boolean))].join('・');
   const last = ins.length ? String(ins[ins.length - 1].text || '') : '';
-  return { p, st, lv, need, hours, over, seg, cat, kids, school, name: p.name || p.lineName || '名前未設定', last, sum: imp.length ? imp[imp.length - 1].text : last, more: Math.max(0, imp.length - 1), at: paMs(p.lastInAt) };
+  return { p, own: paOwn(p), st, lv, need, hours, over, seg, cat, kids, school, name: p.name || p.lineName || '名前未設定', last, sum: imp.length ? imp[imp.length - 1].text : last, more: Math.max(0, imp.length - 1), at: paMs(p.lastInAt) };
 }
 const PA_SEG = [['now', '要確認'], ['money', 'お金'], ['rest', '休塾・退塾'], ['join', '入塾・体験'], ['done', '済み'], ['all', '全員']];
 const paInSeg = (r, id) => id === 'all' || (PA_IMP.includes(id) ? r.need && r.cat === id : r.seg === id);
@@ -2472,7 +2475,7 @@ function paRow(p) {
   const acts = r.st === 'none' ? '' : fin ? btn('未確認', '要確認に戻す', 'undo', 'ok') : btn('対応済み', '対応済み', 'check', 'ok') + btn('対応不要', '不要', 'x', 'no');
   return `<li class="pl-item ${fin ? 'fin' : 'todo'}${paOpen === p.id ? ' on' : ''}"><div class="pl-r crm-r">
     <input type="checkbox" data-psel="${uid}"${paSel.has(p.id) ? ' checked' : ''} aria-label="${esc(r.name)}を選ぶ">
-    <span class="crm-lv ${r.need ? r.lv : ''}">${r.need ? PA_LV[r.lv][0] : esc(PA_ST[r.st])}</span>
+    <span class="crm-lv ${r.need ? r.lv : ''}">${r.own ? '運営' : r.need ? PA_LV[r.lv][0] : esc(PA_ST[r.st])}</span>
     <button type="button" class="crm-main" data-pact="open" data-uid="${uid}"><span class="crm-nm"><b>${esc(r.name)}</b></span><span class="crm-kid">${r.kids ? esc(r.kids) : '<i>選手未登録</i>'}${r.school ? `<small>${esc(r.school)}</small>` : ''}</span>
       <span class="crm-cat ${r.cat}">${plSvg(c[0])}<em>${c[1]}</em></span><span class="crm-txt">${esc(r.sum || '(メッセージなし)')}${r.more ? `<small> ほか${r.more}件</small>` : ''}</span></button>
     <time class="${r.over ? 'over' : ''}">${age}</time><span class="crm-act">${acts}</span></div></li>`;
