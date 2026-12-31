@@ -1439,6 +1439,26 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none;box-sh
     body:has(.d-dash) .mnav{background:var(--surface)!important;border-top:1px solid var(--line)}
     body:has(.d-dash) .fab{top:2px;right:6px;bottom:auto;width:36px;height:36px;font-size:20px}
   }
+  .crm-top{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.crm-top .pl-search{flex:1;min-width:180px;margin:0}.crm-top select{width:auto!important;font:inherit;font-size:13px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);padding:6px 8px;min-height:36px}
+  #pa-tbl{display:grid;gap:8px;min-width:0}
+  .crm-segs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.crm-segs button{border:0;border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;padding:5px 2px;cursor:pointer;display:grid;line-height:1.3}.crm-segs b{font-size:21px}.crm-segs span{font-size:11px;color:var(--ink-3)}.crm-segs .s-now b{color:var(--bad)}.crm-segs button[aria-pressed="true"]{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
+  .crm-bulk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3);min-height:32px}.crm-bulk b{color:var(--ink)}.crm-bulk button,.crm-foot button{border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:12.5px;padding:4px 12px;cursor:pointer}.crm-bulk button.ok{background:var(--accent);border-color:var(--accent);color:#fff}
+  .crm-box{background:var(--surface);border-radius:14px;overflow:hidden}.pbody ul.crm-list{margin:0;padding:0;gap:0;display:block;max-height:calc(100vh - 340px);min-height:200px;overflow:auto;background:none;border:0}
+  .crm-list>li.pl-item{margin:0;border:0;border-radius:0;border-top:1px solid var(--line);background:none;box-shadow:none;padding:0}.crm-list>li.on{background:var(--accent-soft)}.crm-list>li:hover{background:var(--surface-2)}
+  .pbody .crm-r{display:grid;grid-template-columns:22px 60px minmax(0,1fr) 46px 76px;gap:8px;align-items:center;padding:0 10px;min-height:40px;font-size:13px;border-radius:0}.crm-list .crm-r{background:var(--surface)}.crm-list li.on .crm-r{background:var(--accent-soft)}
+  .crm-head{font-size:10.5px;color:var(--ink-3);min-height:26px!important}
+  .crm-main{all:unset;box-sizing:border-box;display:grid;grid-template-columns:150px 150px 90px minmax(0,1fr);gap:8px;align-items:center;cursor:pointer;min-width:0;align-self:stretch}.crm-head .crm-main{cursor:default;align-self:center}.crm-main:focus-visible{outline:2px solid var(--accent)}
+  .crm-main>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.crm-kid small{margin-left:5px;color:var(--ink-3)}.crm-kid i{color:var(--warn);font-style:normal;font-size:11.5px}.crm-txt small{color:var(--ink-3)}
+  .crm-cat{display:flex;gap:4px;align-items:center;font-size:11.5px;color:var(--ink-2)}.crm-cat svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}.crm-cat em{font-style:normal}.crm-cat.rest{color:#FFB340}.crm-cat.money{color:var(--bad)}
+  .crm-lv{font-size:11px;font-weight:700;text-align:center;border-radius:6px;padding:2px 0;background:var(--surface-2);color:var(--ink-3);white-space:nowrap}.crm-lv.A{background:var(--bad);color:#fff}.crm-lv.B{background:color-mix(in srgb,#FF9500 28%,transparent);color:var(--ink)}
+  .crm-r time{font-size:12px;text-align:right;color:var(--ink-3)}.crm-r time.over{color:var(--bad);font-weight:700}
+  .crm-act{display:flex;gap:4px;justify-content:flex-end}.crm-act button{width:34px;height:32px;border:1px solid var(--line-strong);border-radius:8px;background:none;color:var(--ink-2);cursor:pointer;display:grid;place-items:center}.crm-act button.ok{color:var(--ok)}.crm-act svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2}
+  @media (max-width:999px){
+    .pbody .crm-r{grid-template-columns:20px 44px minmax(0,1fr) 38px 36px;gap:6px;padding:0 6px;min-height:44px}.crm-head{display:none!important}
+    .crm-main{grid-template-columns:auto auto minmax(0,1fr);column-gap:6px}.crm-nm{max-width:96px}.crm-kid,.crm-cat em{display:none!important}.crm-lv{font-size:10px}.crm-act button.no{display:none}
+    .pbody ul.crm-list{max-height:none}.crm-segs{grid-template-columns:repeat(3,minmax(0,1fr))}.crm-top select{width:0!important;flex:1;min-width:0;font-size:12px}.crm-top .pl-search{flex-basis:100%}
+  }
+  .bar,.mnav,.scrolled .bar{background:var(--surface)!important;border-color:var(--line)!important}
   .ui-link{display:inline-block;padding:10px 0;color:var(--accent);font-weight:600;text-decoration:none}
   .mnav{grid-template-columns:repeat(4,1fr)!important}
   .mnav button{font-size:11px;min-height:48px}
@@ -2376,13 +2396,29 @@ let plAll = false, plFam = null; // 全保護者: 塾生リストの、まだLIN
 let paFiltSt = 'todo', paQuery = '', paSel = new Set(), paTools = false; // todo=要確認(やることが残っている・見落とし疑い・人が要対応にした人)
 /** 要確認: 返信などの対応がまだの人のうち、AIが拾った「やること」が残っている・AIが拾っていない発言がある・人が要対応/対応中にした人 */
 const paNeeds = p => { const st = paStatus(p); return (st === 'need' || st === 'working') || ((st === 'new') && (paOpenTodos(p).length > 0 || paMissed(p).length > 0)); };
-function paVisible() {
-  const q = paQuery.trim().toLowerCase();
-  const pick = p => !plHide || !['done', 'skip'].includes(paStatus(p)); // 全員を、届いた順の1本の一覧に。絞り込みは「済みを隠す」だけ
-  const list = paList.filter(p => pick(p) && (!q || (paName(p) + ' ' + paIns(p).slice(-3).map(m => m.text).join(' ')).toLowerCase().includes(q)));
-  // 並びは、最後にLINEが届いた順(新しいものが上)。要確認は、paTableInner で「24時間以上お待たせ」とカテゴリに分ける
-  return list.sort((a, b) => (paMs(b.lastInAt) - paMs(a.lastInAt)) || paName(a).localeCompare(paName(b), 'ja'));
+/* ---------- 保護者CRM(2027-01-01): 1人1行。区分・期限・経過で並べる。状態を変えるのは人だけ ---------- */
+let paSeg = 'now', paCat = '', paSchool = '', paSort = 'pri';
+const PA_LV = { A: ['最優先', 24], B: ['返信', 48], C: ['軽い', 72] };
+const paAsk = t => /[?？]|でしょうか|ますか|ませんか|教えて|確認|振込|振り込|入金|支払|キャンセル|休塾|退塾|退会|変更|いつ|どこ|いくら|可能|できま|したい|いただきたい|ください|下さい/.test(t);
+/** 1人の保護者を、一覧の1行分の値にする */
+function paRec(p) {
+  const st = paStatus(p), ins = paIns(p), open = paOpenTodos(p), un = paUnanswered(p), texts = (un.length ? un : ins.slice(-1)).map(m => String(m.text || ''));
+  const cats = texts.map(plCat), cat = st === 'none' ? 'etc' : ['rest', 'money', 'att', 'join', 'ask', 'uni'].find(c => cats.includes(c)) || cats[cats.length - 1] || 'etc';
+  const lv = cat === 'rest' || cat === 'money' ? 'A' : open.length || texts.some(paAsk) || cat === 'join' || cat === 'att' ? 'B' : 'C';
+  const need = paNeeds(p), hours = need ? Math.max(0, (Date.now() - paSince(p)) / 3600e3) : 0, over = need && hours >= PA_LV[lv][1];
+  const seg = !need ? (st === 'done' || st === 'skip' ? 'done' : 'other') : lv === 'A' ? 'now' : hours > 24 * 7 ? 'old' : lv === 'C' ? 'light' : over ? 'now' : 'wait';
+  const kids = plKids(p), school = [...new Set((p.children || []).map(c => String(c.school || '').replace(/^タクマ塾\s*/, '')).filter(Boolean))].join('・');
+  const last = ins.length ? String(ins[ins.length - 1].text || '') : '';
+  return { p, st, lv, need, hours, over, seg, cat, kids, school, name: p.name || p.lineName || '名前未設定', last, sum: open.length ? open[0].text : last, more: Math.max(0, open.length - 1), at: paMs(p.lastInAt) };
 }
+const PA_SEG = [['now', '今日対応'], ['wait', '返信まち'], ['light', '軽い(お礼など)'], ['old', '7日より前'], ['done', '済み'], ['all', '全員']];
+const paInSeg = (r, id) => id === 'all' || r.seg === id;
+function paRecs() {
+  const q = paQuery.trim().toLowerCase();
+  return paList.map(paRec).filter(r => (!q || (paName(r.p) + ' ' + paIns(r.p).slice(-3).map(m => m.text).join(' ')).toLowerCase().includes(q)) && (!paCat || r.cat === paCat) && (!paSchool || r.school.includes(paSchool)));
+}
+const PA_SORT = { pri: (a, b) => a.lv.localeCompare(b.lv) || b.over - a.over || b.hours - a.hours || b.at - a.at, new: (a, b) => b.at - a.at, old: (a, b) => b.hours - a.hours || a.at - b.at, name: (a, b) => a.name.localeCompare(b.name, 'ja') };
+function paVisible() { return paRecs().filter(r => paInSeg(r, paSeg)).sort(PA_SORT[paSort]).map(r => r.p); }
 const LINE_LINK = `<a class="btn ghost" href="${LINE_CHAT_BASE}" target="_blank" rel="noopener" title="公式アカウントのManager(チャット一覧)を開く">LINE↗</a>`;
 function paBtn(p, st, label, cls) { return `<button type="button" class="btn${cls ? ' ' + cls : ''}" data-pact="review" data-st="${st}" data-uid="${esc(p.id)}" data-seen="${esc(p.lastInAt || '')}">${label}</button>`; }
 /* ---------- 保護者LINE(新UI): アイコン・分類 ---------- */
@@ -2415,31 +2451,27 @@ function plCat(text) {
 const plKids = p => (p.children || []).map(c => c.name).filter(Boolean).join('・');
 const plClip = (t, n) => { const x = String(t || '').replace(/\s+/g, ' ').trim(); return x.length > n ? x.slice(0, n) + '…' : x; };
 function paRow(p) {
-  const st = paStatus(p), uid = esc(p.id), ins = paIns(p), lastTxt = ins.length ? String(ins[ins.length - 1].text || '') : '';
-  const open = paOpenTodos(p), cat = st === 'none' ? 'etc' : plCat(lastTxt), tap = cat === 'tap', fin = st === 'done' || st === 'skip' || tap;
-  const lastMs = paMs(p.lastInAt), late = !fin && (st === 'new' || st === 'need') && Date.now() - paSince(p) >= 24 * 3600e3, c = PL_CAT[cat];
-  const sum = tap ? 'メニューのボタンを押しました(本文なし)' : open.length ? open[0].text : lastTxt ? plClip(lastTxt, 60) : '(まだメッセージはありません)';
-  const kids = plKids(p), name = p.name || p.lineName || '名前未設定';
-  const kid = kids ? `<em>${esc(kids)}</em>` : `<i class="pl-unl" role="button" tabindex="0" data-reg="${uid}">選手未登録</i>`;
-  const hm = lastMs ? paHm(lastMs) : '';
-  const btn = (stt, label, icon, cls) => `<button type="button" class="${cls}" data-pact="review" data-st="${stt}" data-nonote="1" data-uid="${uid}" data-seen="${esc(p.lastInAt || '')}" data-pltip="${label}" aria-label="${label}">${plSvg(icon)}</button>`;
-  const acts = st === 'none' ? '' : fin ? btn('未確認', '要確認に戻す', 'check', 'ok') : btn('対応済み', '対応済み', 'check', 'ok') + btn('対応不要', '不要', 'x', 'no');
-  return `<li class="pl-item ${fin ? 'fin' : 'todo'}${late ? ' late' : ''}"><div class="pl-r"><span class="pl-av" style="background:${PL_COL[Math.abs([...String(p.id)].reduce((a, ch) => a + ch.charCodeAt(0), 0)) % PL_COL.length]}">${esc((kids || name).charAt(0))}</span>
-    <button type="button" class="pl-main" data-pact="open" data-uid="${uid}"><span class="pl-l1"><b>${esc(name)}</b>${kid}<time>${esc(hm)}</time></span><span class="pl-l2 ${c[2]}">${plSvg(c[0])}<span class="t">${esc(sum)}</span>${open.length > 1 ? `<span class="pk">ほか${open.length - 1}件</span>` : ''}</span></button>
-    <span class="pl-btns">${acts}</span></div></li>`;
+  const r = paRec(p), uid = esc(p.id), c = PL_CAT[r.cat], fin = r.st === 'done' || r.st === 'skip';
+  const age = !r.at ? '' : r.need ? (r.hours < 24 ? Math.floor(r.hours) + '時間' : Math.floor(r.hours / 24) + '日') : tkMd(paDayKey(r.at));
+  const btn = (stt, label, icon, cls) => `<button type="button" class="${cls}" data-pact="review" data-st="${stt}" data-nonote="1" data-uid="${uid}" data-seen="${esc(p.lastInAt || '')}" title="${label}" aria-label="${label}">${plSvg(icon)}</button>`;
+  const acts = r.st === 'none' ? '' : fin ? btn('未確認', '要確認に戻す', 'undo', 'ok') : btn('対応済み', '対応済み', 'check', 'ok') + btn('対応不要', '不要', 'x', 'no');
+  return `<li class="pl-item ${fin ? 'fin' : 'todo'}${paOpen === p.id ? ' on' : ''}"><div class="pl-r crm-r">
+    <input type="checkbox" data-psel="${uid}"${paSel.has(p.id) ? ' checked' : ''} aria-label="${esc(r.name)}を選ぶ">
+    <span class="crm-lv ${r.need ? r.lv : ''}">${r.need ? PA_LV[r.lv][0] : esc(PA_ST[r.st])}</span>
+    <button type="button" class="crm-main" data-pact="open" data-uid="${uid}"><span class="crm-nm"><b>${esc(r.name)}</b></span><span class="crm-kid">${r.kids ? esc(r.kids) : '<i>選手未登録</i>'}${r.school ? `<small>${esc(r.school)}</small>` : ''}</span>
+      <span class="crm-cat ${r.cat}">${plSvg(c[0])}<em>${c[1]}</em></span><span class="crm-txt">${esc(r.sum || '(メッセージなし)')}${r.more ? `<small> ほか${r.more}件</small>` : ''}</span></button>
+    <time class="${r.over ? 'over' : ''}">${age}</time><span class="crm-act">${acts}</span></div></li>`;
 }
 function paTableInner() {
-  if (paQuery !== plQ0) { plQ0 = paQuery; plPage = 1; }
-  const all = paVisible(), pages = Math.max(1, Math.ceil(all.length / PL_PER)); if (plPage > pages) plPage = pages;
-  const part = all.slice((plPage - 1) * PL_PER, plPage * PL_PER);
-  if (!paList.length && !paState) return `<ul class="pl-list">${'<li class="pl-sk"><i></i><i></i><i></i></li>'.repeat(6)}</ul>`; // 読み込み中(スケルトン)
-  let h = '', prev = '';
-  for (const p of part) { const day = paDayKey(paMs(p.lastInAt) || Date.now()); if (day !== prev) { h += `<li class="pl-day">${esc(paDayLabel(day))}</li>`; prev = day; } h += paRow(p); }
-  const empty = `<li class="pl-empty">${plSvg('check').replace('<svg', '<svg style="width:42px;height:42px;color:var(--ok);stroke:currentColor;fill:none;stroke-width:1.8"')}<div><b>${paList.length ? '該当する保護者はいません' : 'まだ受信がありません'}</b></div><div>${paQuery ? '検索の言葉を変えてみてください' : ''}</div></li>`;
-  const pg = pages > 1 ? `<div class="pl-pager"><button type="button" data-pl="page" data-plp="${plPage - 1}" ${plPage === 1 ? 'disabled' : ''} aria-label="前へ">‹</button>${Array.from({ length: pages }, (_, i) => `<button type="button" data-pl="page" data-plp="${i + 1}"${i + 1 === plPage ? ' aria-current="true"' : ''}>${i + 1}</button>`).join('')}<button type="button" data-pl="page" data-plp="${plPage + 1}" ${plPage === pages ? 'disabled' : ''} aria-label="次へ">›</button></div>` : '';
+  if (!paList.length && !paState) return `<ul class="pl-list">${'<li class="pl-sk"><i></i><i></i><i></i></li>'.repeat(6)}</ul>`;
+  const recs = paRecs(), list = paVisible(), sel = [...paSel].filter(id => paList.some(p => p.id === id)).length;
+  const segs = `<div class="crm-segs">${PA_SEG.map(([id, label]) => `<button type="button" data-pcrm="seg" data-v="${id}" aria-pressed="${paSeg === id}" class="s-${id}"><b>${recs.filter(r => paInSeg(r, id)).length}</b><span>${label}</span></button>`).join('')}</div>`;
+  const bulk = `<div class="crm-bulk">${sel ? `<b>${sel}人を選択中</b><button type="button" class="ok" data-pbulk="対応済み">対応済みにする</button><button type="button" data-pbulk="対応不要">対応不要にする</button><button type="button" data-pselnone="1">選択を外す</button>` : `<button type="button" data-pselall="1">この一覧を全部選ぶ(${list.length})</button><span>行を押すと、やり取りと返信案が開きます</span>`}</div>`;
   const q = paQuery.trim().toLowerCase(), fams = plAll && plFam ? plFam.filter(f => !q || (f.label + ' ' + f.school + ' ' + f.lines.join(' ')).toLowerCase().includes(q)) : [];
-  const famHTML = !plAll ? '' : plFam === null ? '<p class="pk" style="margin:14px 4px">塾生リストの保護者を読み込んでいます…</p>' : plFam === false ? '<p class="pk" style="margin:14px 4px">読み込めませんでした(バックエンドの更新が必要かもしれません)</p>' : `<div class="pl-total" style="margin-top:18px">LINE未連携の保護者 ${fams.length}家庭(塾生リストの保護者のうち、公式LINEの友だちと結びついていない家庭)</div><ul class="pl-fam">${fams.map(f => `<li><span><b>${esc(f.label)}</b><br><small>${esc([f.school, f.grade, f.lines.length ? 'LINE名: ' + f.lines.join('・') : ''].filter(Boolean).join(' ・ '))}</small></span><span class="sp"></span><span class="chip">LINE未連携</span></li>`).join('') || '<li><small>該当する家庭はありません</small></li>'}</ul>`;
-  return `<div class="pl-total">${plAll ? `やり取りのある保護者 ${paList.length}人` : `全${paList.length}人・届いた順`}${all.length !== paList.length ? ` ・ 表示 ${all.length}人` : ''}<span class="pl-seg" role="group" aria-label="表示"><button type="button" data-pl="allno" aria-pressed="${!plAll}">やり取りあり</button><button type="button" data-pl="allyes" aria-pressed="${plAll}">全保護者</button></span></div><ul class="pl-list">${h || empty}</ul>${pg}${famHTML}`;
+  const famHTML = !plAll ? '' : plFam === null ? '<p class="pk">読み込んでいます…</p>' : plFam === false ? '<p class="pk">読み込めませんでした</p>' : `<div class="pl-total">LINE未連携の保護者 ${fams.length}家庭</div><ul class="pl-fam">${fams.map(f => `<li><span><b>${esc(f.label)}</b><br><small>${esc([f.school, f.grade, f.lines.length ? 'LINE名: ' + f.lines.join('・') : ''].filter(Boolean).join(' ・ '))}</small></span></li>`).join('')}</ul>`;
+  return `${segs}${bulk}<div class="crm-box"><div class="crm-r crm-head"><span></span><span>優先</span><span class="crm-main"><span>保護者</span><span>選手・校舎</span><span>区分</span><span>内容</span></span><span>経過</span><span>操作</span></div>
+    <ul class="pl-list crm-list">${list.map(paRow).join('') || '<li class="pl-empty"><b>ここには誰もいません</b></li>'}</ul></div>
+    <div class="crm-foot"><button type="button" data-pl="${plAll ? 'allno' : 'allyes'}">${plAll ? 'LINE未連携の家庭を閉じる' : 'LINE未連携の家庭を見る'}</button></div>${famHTML}`;
 }
 function plkHTML() {
   const unlinked = paList.filter(p => !(p.children || []).length).length;
@@ -2574,12 +2606,14 @@ function atlHTML() {
 }
 function parentsHTML() {
   const err = paState && paState.error ? `<div class="alertbox"><b>保護者の受信の分析がうまくいっていません</b>${esc(paState.error.message || '')}(${esc(tkWhen(paState.error.at))})。次に成功すると、この表示は消えます。</div>` : '';
-  const need = paList.filter(paNeeds).length, tools = paTools ? `<details class="pl-acc" open><summary>出欠名簿・塾生との結びつけ<span class="sp" style="flex:1"></span><button type="button" class="btn ghost" data-ptools="1">閉じる</button></summary>${atlHTML()}${plkHTML()}</details>` : '';
-  return `${err}<nav class="pl-crumb" aria-label="現在の場所">${plSvg('home')}AI本部${plSvg('right')}保護者・代表${plSvg('right')}<b>保護者LINE</b></nav>
-    <div class="pl-top"><h2>保護者LINE</h2><span class="pl-badge" title="要確認">${need}</span>
-      <label class="pl-search">${plSvg('search')}<input type="search" id="pa-q" placeholder="名前・選手名・内容で探す" value="${esc(paQuery)}" autocomplete="off"></label>
-      <button type="button" class="pl-ib" data-pl="menu" data-pltip="メニュー" aria-label="メニュー">${plSvg('menu')}</button></div>
-    <div class="pl-legend"><span><i style="background:var(--accent)"></i>未対応</span><span><i style="background:var(--bad)"></i>24時間以上そのまま</span><span style="color:var(--ok)">${plSvg('check').replace('<svg', '<svg style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2"')}済み</span></div>
+  const tools = paTools ? `<details class="pl-acc" open><summary>出欠名簿・塾生との結びつけ<span class="sp" style="flex:1"></span><button type="button" class="btn ghost" data-ptools="1">閉じる</button></summary>${atlHTML()}${plkHTML()}</details>` : '';
+  const schools = [...new Set(paList.map(paRec).flatMap(r => r.school.split('・')).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ja'));
+  const opt = (v, label, cur) => `<option value="${esc(v)}"${cur === v ? ' selected' : ''}>${esc(label)}</option>`;
+  return `${err}<div class="crm-top"><label class="pl-search">${plSvg('search')}<input type="search" id="pa-q" placeholder="名前・選手名・内容で探す" value="${esc(paQuery)}" autocomplete="off"></label>
+      <select data-pcrm="school" aria-label="校舎">${opt('', '全校舎', paSchool)}${schools.map(x => opt(x, x, paSchool)).join('')}</select>
+      <select data-pcrm="cat" aria-label="区分">${opt('', 'すべての区分', paCat)}${Object.entries(PL_CAT).map(([id, c]) => opt(id, c[1], paCat)).join('')}</select>
+      <select data-pcrm="sort" aria-label="並び順">${opt('pri', '優先順', paSort)}${opt('old', '待たせている順', paSort)}${opt('new', '新しい順', paSort)}${opt('name', '名前順', paSort)}</select>
+      <button type="button" class="pl-ib" data-pl="menu" aria-label="メニュー">${plSvg('menu')}</button></div>
     ${tools}<div id="pa-tbl">${paTableInner()}</div>`;
 }
 const tkOpen = () => tkTasks.filter(t => t.status === '未着手');
@@ -3474,6 +3508,7 @@ document.addEventListener('input', e => {
   if (e.target.id === 'pa-q') { paQuery = e.target.value; const t = document.getElementById('pa-tbl'); if (t) t.innerHTML = paTableInner(); } // 検索は、表だけを入れ替える(入力の途中で外れないように)
 });
 document.addEventListener('change', e => {
+  const pc = e.target.dataset && e.target.dataset.pcrm; if (pc) { if (pc === 'school') paSchool = e.target.value; else if (pc === 'cat') paCat = e.target.value; else paSort = e.target.value; paSel.clear(); renderPanel(); return; }
   const id = e.target.dataset && e.target.dataset.psel; if (id) { if (e.target.checked) paSel.add(id); else paSel.delete(id); renderPanel(); }
 });
 document.addEventListener('input', e => { if (e.target.id === 'sched-text') sched.text = e.target.value; });
@@ -3863,6 +3898,7 @@ document.addEventListener('click', async e => {
   if (btn.dataset.tdtools) { tdTools = !tdTools; renderPanel(); return; }
   if (btn.dataset.ptools) { paTools = !paTools; renderPanel(); return; }
   if (btn.dataset.pfst) { paFiltSt = btn.dataset.pfst; renderPanel(); return; }
+  if (btn.dataset.pcrm === 'seg') { paSeg = btn.dataset.v; paSel.clear(); renderPanel(); return; }
   if (btn.dataset.pselall) { paVisible().forEach(p => paSel.add(p.id)); renderPanel(); return; }
   if (btn.dataset.pselnone) { paSel.clear(); renderPanel(); return; }
   if (btn.dataset.pbulk) {
