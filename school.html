@@ -886,7 +886,7 @@ function gradeOptions(current){
   return html;
 }
 function firstActiveKey(s){ const keys = Object.keys(s.months).filter(k => s.months[k] === 'active').sort(); return keys.length ? keys[0] : null; }
-function cellMark(status){ return status === 'active' ? '◼' : (status === 'pause' ? '−' : ''); } // シートの「◼️」と同じ印
+function cellMark(status){ return status === 'active' ? '◼' : (status === 'pause' ? '□' : ''); } // シートの「◼️」と同じ印
 function cycleStatus(cur){ if (cur === 'active') return 'pause'; if (cur === 'pause') return null; return 'active'; }
 function currentMonthStr(){ const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth()+1); }
 function prevMonthStr(ym){ let [y,m] = ym.split('-').map(Number); m--; if(m<1){m=12;y--;} return y + '-' + pad(m); }
