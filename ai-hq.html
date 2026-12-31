@@ -1411,6 +1411,10 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none;box-sh
   .kt-n.rest{background:color-mix(in srgb,#FF9500 18%,transparent)}.kt-n.rest b{color:#D97400}
   .d-rest{margin-top:8px}.d-rest h5{margin:0 0 4px;font-size:12.5px;color:#D97400}.d-rest>span{display:inline-block;margin:0 4px 4px 0;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,#FF9500 18%,transparent);font-size:12px;font-weight:700}.d-rest small{margin-left:5px;font-weight:400;color:var(--ink-2)}
   .d-act .d-read li{border:0;padding:0}.d-act .d-read b{display:inline}
+  /* ダークトーン(2027-01-01): 真っ黒にせず、濃い紺グレー。端末の設定に関係なくこの色にする */
+  html:root:root{--bg:#1B1F27;--surface:#262B35;--surface-2:#303642;--line:#3A414F;--line-strong:#4B5363;--ink:#F2F4F8;--ink-2:#C3C9D4;--ink-3:#939BAA;
+    --accent:#3D9BFF;--accent-ink:#8CC4FF;--accent-soft:#1F3A5C;--ok:#4CD07D;--ok-soft:#1C3A2A;--warn:#FFB340;--warn-soft:#41331A;--bad:#FF6B61;--bad-soft:#47262A;--shadow:0 1px 3px rgba(0,0,0,.3);color-scheme:dark}
+  html:root:root .d-dash .rest,html:root:root .d-tbl tr:first-child>td.rest,html:root:root .kt-n.rest b,html:root:root .d-rest h5{color:#FFB340}
   .ui-link{display:inline-block;padding:10px 0;color:var(--accent);font-weight:600;text-decoration:none}
   .mnav{grid-template-columns:repeat(4,1fr)!important}
   .mnav button{font-size:11px;min-height:48px}
@@ -2791,7 +2795,8 @@ function roSpan(base) { // 表示する月の並び。年度(4月〜3月)か、�
   return Array.from({ length: ro.span }, (_, i) => roAdd(base, i - ro.span + 1));
 }
 function roModel() {
-  const base = ro.month || roCur(), every = []; (ro.schools || []).forEach(s => (ro.stu[s.id] || []).forEach(st => every.push({ st, sid: s.id, school: s.name })));
+  let base = ro.month || roCur(); const every = []; (ro.schools || []).forEach(s => (ro.stu[s.id] || []).forEach(st => every.push({ st, sid: s.id, school: s.name })));
+  if (!ro.month && !every.some(r => roAct(r.st, base))) base = roAdd(base, -1); // 月初に今月の印がまだ無いときは、前の月を出す(全員が抜けた表示にしない)
   let first = ''; every.forEach(r => Object.keys(r.st.months || {}).forEach(k => { if (r.st.months[k] === 'active' && (!first || k < first)) first = k; }));
   const fy = ro.span === 'fy', live = k => !fy || ((!first || k >= first) && k <= roCur()); // 年度表示では、データのない月(始まる前・まだ来ていない月)は空欄にする
   const months = fy ? roSpan(base) : roSpan(base).filter(k => !first || k >= first); // 通常表示は、データの始まりより前の月は出さない
@@ -3062,7 +3067,7 @@ function roSumHTML(m) {
   const list = m.bySchool.map(c => ({ id: c.id, name: c.name.replace(/[（(].*$/, ''), list: c.list, x: roStat(c.list, c.name, m) })).filter(o => o.x.now || o.x.prev).sort((a, b) => b.x.now - a.x.now);
   list.forEach((o, i) => { o.color = DC[i % DC.length]; });
   const sel = list.find(o => o.id === ro.focus) || null, scope = sel ? sel.x : all, scopeList = sel ? sel.list : m.all;
-  const months = m.months.filter(x => (!m.first || x >= m.first) && x <= roCur()).slice(-12);
+  const months = m.months.filter(x => (!m.first || x >= m.first) && x <= (m.base > roCur() ? m.base : roCur()) && m.all.some(r => roAct(r.st, x))).slice(-12);
   const flows = l => months.map(x => m.first && x > m.first ? roFlow(l, x) : null);
   const keepOf = l => months.map(x => { if (!m.first || x <= m.first) return null; const prev = l.filter(r => roAct(r.st, roAdd(x, -1))).length, f = roFlow(l, x); return prev ? Math.round((prev - f.leave.length - f.other.length) / prev * 100) : null; });
   const fs = flows(scopeList);
