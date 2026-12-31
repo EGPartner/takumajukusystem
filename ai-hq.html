@@ -1369,6 +1369,29 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none;box-sh
   .c-row>small.good,.c-tr small.good{color:var(--ok)}.c-row>small.bad,.c-tr small.bad{color:var(--bad)}
   .c-trs{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.c-tr{all:unset;box-sizing:border-box;display:grid;gap:6px;padding:10px;border-radius:12px;background:var(--surface-2);cursor:pointer}.c-tr.on{background:var(--accent-soft)}
   .c-tr>span:first-child{display:flex;justify-content:space-between}.c-tr small{font-size:12px;color:var(--ink-3)}.c-cols{display:flex;gap:6px;align-items:flex-end}.c-cols>span{flex:1;display:grid;justify-items:center}.c-cols u{text-decoration:none;font-size:12px;font-weight:700}.c-cols i{width:70%;max-width:22px;border-radius:3px;background:var(--accent)}.c-cols small{font-size:10px}
+  .panel .pbody.wide:has(.d-dash){max-width:none;grid-template-columns:minmax(0,1500px);padding:8px 12px}
+  .pbody:has(.d-dash) .gx-pad{display:none}
+  .d-dash{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);font-size:13px}
+  .d-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative}
+  .d-nav{display:flex;align-items:center;gap:6px}.d-nav button{width:30px;height:30px;border-radius:50%;border:0;background:var(--surface);cursor:pointer;font-size:17px}
+  .d-scope{font-weight:700;font-size:15px;color:var(--accent)}
+  .d-kpi{display:flex;flex:1;gap:6px;min-width:0}.d-kpi>div{flex:1;background:var(--surface);border-radius:10px;padding:3px 4px;text-align:center}.d-kpi small{display:block;font-size:10.5px;color:var(--ink-3)}.d-kpi b{font-size:20px;line-height:1.2}
+  .d-dash .good{color:var(--ok)}.d-dash .bad{color:var(--bad)}
+  .d-check{border:0;border-radius:999px;padding:7px 12px;background:color-mix(in srgb,#FF9500 22%,var(--surface));color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+  .d-more>summary{font-size:13px!important;padding:6px 0!important}.d-pop{position:absolute;right:0;top:100%;z-index:45;width:min(460px,100%);max-height:70vh;overflow:auto;background:var(--bg);border:1px solid var(--line-strong);border-radius:14px;padding:10px;box-shadow:0 16px 40px rgba(0,0,0,.25);display:grid;gap:8px}
+  .d-card{background:var(--surface);border-radius:14px;box-shadow:var(--shadow);padding:8px 10px;min-width:0;min-height:0;display:flex;flex-direction:column}
+  .d-card h4{margin:0 0 2px;font-size:13.5px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.d-card h4 span{font-size:10.5px;font-weight:400;color:var(--ink-3)}
+  .d-svg{display:block;width:100%;flex:1;min-height:0}.d-gl{stroke:var(--line);stroke-width:1}.d-ax{font-size:9.5px;fill:var(--ink-3)}.d-lb{font-size:10px;font-weight:700}.d-pv{font-size:10px;font-weight:700}
+  .d-tbl>div{overflow:auto;min-height:0}.d-tbl table{width:100%;border-collapse:collapse;text-align:center}.d-tbl th{text-align:left;white-space:nowrap}.d-tbl th em{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+  .d-tbl tr:first-child>*{font-size:10.5px;font-weight:400;color:var(--ink-3)}.d-tbl tr+tr{border-top:1px solid var(--line);cursor:pointer}.d-tbl tr+tr>*{padding:3px 4px;font-size:13.5px}.d-tbl tr.all{font-weight:700;background:var(--surface-2)}.d-tbl tr.on{background:var(--accent-soft)}
+  .d-tbl td.good{background:color-mix(in srgb,var(--ok) 13%,transparent);font-weight:700}.d-tbl td.bad{background:color-mix(in srgb,var(--bad) 13%,transparent);font-weight:700}
+  .d-act ol{list-style:none;margin:0;padding:0;display:grid;gap:5px;overflow:auto;min-height:0}.d-act li{border-left:4px solid #FF9500;padding:2px 8px;line-height:1.4}.d-act li.bad{border-left-color:var(--bad)}.d-act li b{display:block;font-size:12.5px}.d-act li span{display:block;font-size:12px;color:var(--ink-2)}
+  @media (min-width:1000px) and (min-height:600px){
+    .d-dash{height:calc(100vh - 84px);grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) minmax(0,1fr)}
+    .d-head{grid-column:1/-1}.d-tbl{grid-column:span 2}
+    body:has(.d-dash) .fab{bottom:auto;top:8px;right:14px;width:40px;height:40px;font-size:22px}
+  }
+  @media (max-width:999px){.d-svg{min-height:190px}.d-kpi{flex-basis:100%;flex-wrap:wrap}.d-kpi>div{min-width:70px}}
   .ui-link{display:inline-block;padding:10px 0;color:var(--accent);font-weight:600;text-decoration:none}
   .mnav{grid-template-columns:repeat(4,1fr)!important}
   .mnav button{font-size:11px;min-height:48px}
@@ -2771,7 +2794,7 @@ function roMoves(all, k) {
   return { joined: joined.sort(by), left: left.sort(by) };
 }
 function roHeadHTML(m) {
-  return `<div class="s-head ro-noprint"><button type="button" data-ro="nav" data-v="-1" aria-label="前の月">‹</button><b>${esc(roMJa(m.base))}</b><button type="button" data-ro="nav" data-v="1" aria-label="次の月">›</button></div>`;
+  return ''; // 月の切り替えは分析画面の中にある
 }
 /** 在籍数の推移(階段): 月ごとの人数を階段状に並べ、下に前月からの増減を出す */
 function roStepSVG(m) {
@@ -2833,15 +2856,6 @@ function roFlow(list, k) {
   return out;
 }
 const roWho = r => `<li><b>${esc(r.st.name || '(名前なし)')}</b><span class="pk">${esc(r.school)}${roGrade(r.st) ? ' ・ ' + esc(roGrade(r.st)) : ''}</span></li>`;
-function roInOutHTML(m) {
-  const ks = m.months.filter(k => m.first && k > m.first && k <= roCur()).slice(-6);
-  if (!ks.length) return '';
-  const fl = ks.map(k => roFlow(m.all, k)), sum = (f, sign) => RM.filter(x => x[3] === sign).reduce((a, x) => a + f[x[0]].length, 0);
-  const max = Math.max(1, ...fl.map(f => Math.max(sum(f, 1), sum(f, -1))));
-  const seg = (f, sign) => RM.filter(x => x[3] === sign && f[x[0]].length).map(([id, , color]) => `<i style="height:${f[id].length / max * 70}px;background:${color}"></i>`).join('');
-  return `<div class="ro-card"><h4>月ごとの出入り</h4><div class="io">${ks.map((k, i) => `<div class="io-c${k === m.base ? ' now' : ''}"><b class="up">${sum(fl[i], 1) ? '+' + sum(fl[i], 1) : ''}</b><div class="io-up">${seg(fl[i], 1)}</div><div class="io-dn">${seg(fl[i], -1)}</div><b class="dn">${sum(fl[i], -1) ? '−' + sum(fl[i], -1) : ''}</b><small>${Number(k.slice(5))}月</small></div>`).join('')}</div>
-    <div class="fl-legend">${RM.map(([, label, color]) => `<span><em style="background:${color}"></em>${label}</span>`).join('')}</div></div>`;
-}
 /** 休塾している人を、戻る予定の月ごとに並べる */
 function roReturnHTML(m) {
   const k = m.base, note = roNotes(), groups = {};
@@ -2869,41 +2883,82 @@ const roNet = x => x.has ? `<span class="ov-net ${x.now > x.prev ? 'up' : x.now 
 const roTile = (label, n, color, sign) => `<div class="ov-t${n ? '' : ' zero'}" style="--c:${color}"><small>${label}</small><b>${n === null ? '…' : (n && sign ? sign : '') + n}</b></div>`;
 const roKeep = x => x.keep === null ? '' : `<div class="ov-keep"><span>継続率</span><i><em style="width:${x.keep}%;background:${x.keep >= 97 ? 'var(--ok)' : x.keep >= 93 ? '#FF9500' : 'var(--bad)'}"></em></i><b>${x.keep}%</b></div>`;
 /** 塾生の分析画面: 全校舎を同じ目盛りで並べ、全体(点線)と比べる。校舎を押すと、どの図でもその校舎が目立つ */
+/* ---------- 塾生の分析画面(2026-12-31): パソコンは1画面。数字・折れ線3つ・校舎比較・次の打ち手 ---------- */
+const DC = ['#007AFF', '#FF9500', '#AF52DE', '#00A39A', '#FF2D55', '#A2845E', '#5856D6', '#32ADE6'];
+/** 折れ線。series: {name, vals(月ごと。無い月はnull), color, dash, strong, dim} */
+function roLine(months, series, opt = {}) {
+  const W = 420, H = 200, L = 30, R = 62, T = 12, B = 20, all = series.flatMap(x => x.vals).filter(v => v !== null);
+  if (!all.length) return '<p class="pk">まだデータがありません</p>';
+  let lo = opt.zero ? 0 : Math.min(...all), hi = opt.max || Math.max(...all);
+  const pad = opt.zero ? 0 : Math.max(2, (hi - lo) * .12); lo = Math.max(0, Math.floor(lo - pad)); if (!opt.max) hi = Math.max(lo + 2, Math.ceil(hi + pad));
+  const n = months.length, x = i => n === 1 ? (L + W - R) / 2 : L + (W - L - R) * i / (n - 1), y = v => T + (H - T - B) * (1 - (v - lo) / Math.max(1, hi - lo));
+  const grid = [0, .5, 1].map(f => { const v = Math.round(lo + (hi - lo) * f); return `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="d-gl"/><text x="${L - 5}" y="${y(v) + 3}" text-anchor="end" class="d-ax">${v}${opt.unit || ''}</text>`; }).join('');
+  const xs = months.map((k, i) => `<text x="${x(i)}" y="${H - 5}" text-anchor="middle" class="d-ax">${Number(k.slice(5))}月</text>`).join('');
+  const lines = series.map(se => { const pts = se.vals.map((v, i) => v === null ? null : [x(i), y(v), v]).filter(Boolean); if (!pts.length) return '';
+    return `<g opacity="${se.dim ? .2 : 1}"><polyline points="${pts.map(p => p[0] + ',' + p[1]).join(' ')}" fill="none" stroke="${se.color}" stroke-width="${se.strong ? 3.5 : 2}"${se.dash ? ' stroke-dasharray="5 4"' : ''} stroke-linejoin="round"/>${pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="${se.strong ? 3.5 : 2.5}" fill="${se.color}"><title>${esc(se.name)} ${p[2]}${opt.unit || ''}</title></circle>`).join('')}${se.strong ? pts.map(p => `<text x="${p[0]}" y="${p[1] - 7}" text-anchor="middle" class="d-pv" fill="${se.color}">${p[2]}</text>`).join('') : ''}</g>`; }).join('');
+  // 右端の名前は重ならないように上下へずらす
+  const ends = series.map(se => { const i = se.vals.reduce((a, v, j) => v === null ? a : j, -1); return i < 0 ? null : { se, v: se.vals[i], y: y(se.vals[i]) }; }).filter(Boolean).sort((a, b) => a.y - b.y);
+  ends.forEach((e, i) => { if (i && e.y - ends[i - 1].y < 11) e.y = ends[i - 1].y + 11; });
+  for (let i = ends.length - 1; i >= 0; i--) { const limit = i === ends.length - 1 ? H - B : ends[i + 1].y - 11; if (ends[i].y > limit) ends[i].y = limit; }
+  const labels = ends.map(e => `<text x="${W - R + 7}" y="${e.y + 3}" class="d-lb" fill="${e.se.color}" opacity="${e.se.dim ? .35 : 1}">${esc(e.se.name)} ${e.v}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" class="d-svg" role="img">${grid}${xs}${lines}${labels}</svg>`;
+}
+/** 数字から、今月打つ手を組み立てる(決まった条件に当たったものだけ。多い順に4つまで) */
+function roActions(m, all, list, k) {
+  const out = [], note = roNotes(), add = (w, tone, head, act) => out.push({ w, tone, head, act });
+  const check = roKinds(m).check.length; if (check) add(100, 'warn', `抜けた理由がわからない人が${check}人`, '上の「確認する」で、退塾か休塾かを決める');
+  const worst = list.filter(o => o.x.has && o.x.prev && o.x.outN).map(o => ({ o, r: o.x.outN / o.x.prev * 100 })).sort((a, b) => b.r - a.r)[0];
+  const avg = all.has && all.prev ? all.outN / all.prev * 100 : 0;
+  if (worst && worst.r - avg >= 3) add(90, 'bad', `${worst.o.name}の抜けが多い(${worst.o.x.outN}人・${Math.round(worst.r)}% / 全体${Math.round(avg)}%)`, '抜けた家庭に理由を聞き、校舎の代表と対策を1つ決める');
+  const rest = m.all.filter(r => { const n = note(r); return !roAct(r.st, k) && ((r.st.months || {})[k] === 'pause' || (n.pause && n.pause <= k && (!n.resume || k < n.resume))); });
+  const open = rest.filter(r => !note(r).resume).length, next = rest.filter(r => note(r).resume === roAdd(k, 1)).length;
+  if (open) add(80, 'bad', `戻る月が決まっていない休塾が${open}人`, '今月中に保護者へ連絡し、復塾の月を決める');
+  if (next) add(70, 'warn', `来月に復塾する予定が${next}人`, '月末までに日程と持ち物を案内する');
+  if (roF.rows && all.trial) { const joined = new Set(m.all.filter(r => roAct(r.st, k)).map(r => roNk(r.st.name))), wait = new Set(roF.rows.filter(r => r.type === '体験' && r.month === k && !joined.has(roNk(r.name))).map(r => roNk(r.name))).size; if (wait) add(75, 'warn', `今月の体験で、まだ入塾していない人が${wait}人`, '体験から1週間以内に、感想を聞いて入塾を案内する'); }
+  const last2 = [k, roAdd(k, -1)].filter(x => m.first && x > m.first);
+  if (last2.length === 2) { const none = list.filter(o => o.x.now && last2.every(x => { const f = roFlow(o.list, x); return !f.fresh.length && !f.back.length; })).map(o => o.name); if (none.length) add(60, 'warn', `2か月続けて入塾がない: ${none.join('・')}`, '紹介の声かけか体験会の日を、校舎ごとに1つ入れる'); }
+  const down = list.filter(o => { const h = o.x.hist.slice(-3); return h.length === 3 && h[0].n > h[1].n && h[1].n > h[2].n; }).map(o => o.name);
+  if (down.length) add(85, 'bad', `2か月続けて減っている: ${down.join('・')}`, '校舎の代表と今週話し、原因を1つに絞る');
+  return out.sort((a, b) => b.w - a.w).slice(0, 4);
+}
 function roSumHTML(m) {
   ro.school = 'all';
   const k = m.base;
   if (roF.rows === null && !roF.busy && !roF.err) roFLoad();
   const kd = roKinds(m), all = roStat(m.all, '', m);
-  const list = m.bySchool.map(c => ({ id: c.id, name: c.name, list: c.list, x: roStat(c.list, c.name, m) })).filter(o => o.x.now || o.x.prev).sort((a, b) => b.x.now - a.x.now);
-  const sel = list.find(o => o.id === ro.focus) || null, pct = (n, d) => d ? Math.round(n / d * 100) : null;
-  const v = { keep: x => x.has ? pct(x.prev - x.outN, x.prev) : null, inr: x => x.has ? pct(x.inN, x.prev) : null, outr: x => x.has ? pct(x.outN, x.prev) : null };
-  const nums = x => [['人数', x.now, ''], ['前月比', x.has ? roSign(x.now - x.prev) : '—', x.has && x.now > x.prev ? 'up' : x.has && x.now < x.prev ? 'dn' : ''], ['入った', x.has ? x.inN : '—', ''], ['抜けた', x.has ? x.outN : '—', ''], ['継続率', v.keep(x) === null ? '—' : v.keep(x) + '%', '']];
-  const sumRow = (label, x, cls) => `<tr class="${cls}"><th>${esc(label)}</th>${nums(x).map(n => `<td class="${n[2]}">${n[1]}</td>`).join('')}</tr>`;
-  const top = `<div class="ro-card c-top"><table><tr><th></th>${nums(all).map(n => `<td class="c-h">${n[0]}</td>`).join('')}</tr>${sumRow('全体', all, '')}${sel ? sumRow(sel.name, sel.x, 'sel') : ''}</table>${sel ? '' : '<p>下の校舎を押すと、全体と並べて比べられます</p>'}</div>`;
-  const row = (id, name, val, max, text, note, tone, ref) => `<button type="button" class="c-row${id === ro.focus ? ' on' : ''}${id ? '' : ' all'}" data-ro="focus" data-v="${esc(id)}"><span class="c-n">${esc(name)}</span><span class="c-bar"><i class="${tone}" style="width:${val === null || !max ? 0 : Math.max(val ? 2 : 0, val / max * 100)}%"></i>${ref === null ? '' : `<em style="left:${ref / max * 100}%"></em>`}</span><b>${text}</b><small class="${tone}">${note}</small></button>`;
-  // good: 1=大きいほど良い / -1=小さいほど良い
-  const panel = (title, help, get, good, fixedMax) => {
-    const a = get(all), max = fixedMax || Math.max(1, a || 0, ...list.map(o => get(o.x) || 0));
-    return `<div class="ro-card c-panel"><h4>${title}<span>${help}</span></h4>${row('', '全体', a, max, a === null ? '—' : a + '%', '', '', null)}${list.map(o => { const n = get(o.x), d = n === null || a === null ? null : n - a, tone = d === null || !d ? '' : d * good > 0 ? 'good' : 'bad';
-      return row(o.id, o.name, n, max, n === null ? '—' : n + '%', d === null ? '' : d ? (d > 0 ? '+' : '−') + Math.abs(d) : '±0', tone, a); }).join('')}</div>`;
-  };
-  const maxNow = Math.max(1, ...list.map(o => o.x.now));
-  const size = `<div class="ro-card c-panel"><h4>人数<span>右は前月比</span></h4>${list.map(o => { const d = o.x.has ? o.x.now - o.x.prev : null; return row(o.id, o.name, o.x.now, maxNow, o.x.now, d === null ? '' : roSign(d), d > 0 ? 'good' : d < 0 ? 'bad' : '', null); }).join('')}</div>`;
-  const trend = (id, name, x) => { const max = Math.max(1, ...x.hist.map(h => h.n)), d = x.hist.length > 1 ? x.hist[x.hist.length - 1].n - x.hist[0].n : 0;
-    return `<button type="button" class="c-tr${id && id === ro.focus ? ' on' : ''}" data-ro="focus" data-v="${esc(id)}"><span><b>${esc(name)}</b><small class="${d > 0 ? 'good' : d < 0 ? 'bad' : ''}">${x.hist.length > 1 ? Number(x.hist[0].k.slice(5)) + '月から ' + roSign(d) : ''}</small></span><span class="c-cols">${x.hist.map(h => `<span><u>${h.n}</u><i style="height:${h.n / max * 52}px"></i><small>${Number(h.k.slice(5))}月</small></span>`).join('')}</span></button>`; };
-  const who = sel ? sel : null, moved = RM.filter(r => (who ? who.x : all).f[r[0]].length).map(([id, label, color]) => `<h5 style="color:${color}">${label} ${(who ? who.x : all).f[id].length}人</h5><ul class="ro-list">${(who ? who.x : all).f[id].map(roWho).join('')}</ul>`).join('');
-  return `${top}
-    ${kd.check.length ? `<button type="button" class="s-check" data-rochk="open"><span>理由がわからない人 <b>${kd.check.length}人</b></span><span>確認する ›</span></button>` : ''}
-    <div class="c-grid">${size}${panel('継続率', '右は全体との差。高いほど良い', v.keep, 1, 100)}${panel('入った割合', '先月の人数に対する割合', v.inr, 1)}${panel('抜けた割合', '右は全体との差。低いほど良い', v.outr, -1)}</div>
-    <div class="ro-card"><h4>推移を比べる</h4><div class="c-trs">${trend('', '全体', all)}${list.map(o => trend(o.id, o.name, o.x)).join('')}</div></div>
-    <details class="s-more"${ro.more ? ' open' : ''}><summary>くわしく見る${sel ? '(' + esc(sel.name) + 'の名前など)' : ''}</summary>
-      ${moved ? `<div class="ro-card"><h4>動いた人${sel ? '(' + esc(sel.name) + ')' : ''}</h4>${moved}</div>` : ''}
-      ${roReturnHTML(m)}
-      ${roInOutHTML(m)}
-      ${roAbsCard(m)}
-      <p><button type="button" class="btn ghost" data-ro="reload">${ro.busy ? '更新中…' : '最新に更新'}</button> <button type="button" class="btn ghost" data-ro="print">印刷・PDF</button></p>
-      <p><a class="ui-link" href="taiou.html">入塾・体験・休塾・退塾の対応ページ ›</a></p>
-    </details>`;
+  const list = m.bySchool.map(c => ({ id: c.id, name: c.name.replace(/[（(].*$/, ''), list: c.list, x: roStat(c.list, c.name, m) })).filter(o => o.x.now || o.x.prev).sort((a, b) => b.x.now - a.x.now);
+  list.forEach((o, i) => { o.color = DC[i % DC.length]; });
+  const sel = list.find(o => o.id === ro.focus) || null, scope = sel ? sel.x : all, scopeList = sel ? sel.list : m.all;
+  const months = m.months.filter(x => (!m.first || x >= m.first) && x <= roCur()).slice(-12);
+  const flows = l => months.map(x => m.first && x > m.first ? roFlow(l, x) : null);
+  const keepOf = l => months.map(x => { if (!m.first || x <= m.first) return null; const prev = l.filter(r => roAct(r.st, roAdd(x, -1))).length, f = roFlow(l, x); return prev ? Math.round((prev - f.pause.length - f.leave.length - f.other.length) / prev * 100) : null; });
+  const fs = flows(scopeList);
+  const counts = list.map(o => ({ name: o.name, color: o.color, strong: !!sel && o.id === sel.id, dim: !!sel && o.id !== sel.id, vals: months.map(x => o.list.filter(r => roAct(r.st, x)).length) }));
+  const inout = [{ name: '入った', color: '#248A3D', strong: true, vals: fs.map(f => f ? f.fresh.length + f.back.length : null) }, { name: '抜けた', color: '#FF3B30', strong: true, vals: fs.map(f => f ? f.pause.length + f.leave.length + f.other.length : null) }];
+  const keeps = [{ name: '全体', color: '#8E8E93', dash: true, strong: !sel, vals: keepOf(m.all) }, ...list.map(o => ({ name: o.name, color: o.color, strong: !!sel && o.id === sel.id, dim: !!sel && o.id !== sel.id, vals: keepOf(o.list) }))];
+  const keepVals = keeps.flatMap(x => x.vals).filter(v => v !== null), keepLo = keepVals.length ? Math.max(0, Math.min(...keepVals) - 3) : 0;
+  const rate = x => x.has && x.prev ? Math.round((x.prev - x.outN) / x.prev * 100) : null;
+  const kpi = (label, val, cls) => `<div><small>${label}</small><b class="${cls || ''}">${val}</b></div>`, dif = scope.has ? scope.now - scope.prev : null;
+  const cell = (n, base, good) => { if (n === null) return '<td>—</td>'; const d = base === null ? 0 : (n - base) * good; return `<td class="${d >= 2 ? 'good' : d <= -2 ? 'bad' : ''}">${n}%</td>`; };
+  const tr = (id, name, x, color) => `<tr data-ro="focus" data-v="${esc(id)}" class="${id && id === ro.focus ? 'on' : ''}${id ? '' : ' all'}" tabindex="0"><th><em style="background:${color}"></em>${esc(name)}</th><td><b>${x.now}</b></td><td class="${!x.has ? '' : x.now > x.prev ? 'good' : x.now < x.prev ? 'bad' : ''}">${x.has ? roSign(x.now - x.prev) : '—'}</td><td>${x.has ? x.inN : '—'}</td><td>${x.has ? x.outN : '—'}</td>${cell(rate(x), id ? rate(all) : null, 1)}<td>${x.resting}</td><td>${x.trial === null ? '…' : x.trial}</td></tr>`;
+  const acts = roActions(m, all, list, k);
+  const who = sel ? sel.x : all, moved = RM.filter(r => who.f[r[0]].length).map(([id, label, color]) => `<h5 style="color:${color}">${label} ${who.f[id].length}人</h5><ul class="ro-list">${who.f[id].map(roWho).join('')}</ul>`).join('');
+  return `<div class="d-dash">
+    <div class="d-head">
+      <div class="d-nav ro-noprint"><button type="button" data-ro="nav" data-v="-1" aria-label="前の月">‹</button><b>${esc(roMJa(k))}</b><button type="button" data-ro="nav" data-v="1" aria-label="次の月">›</button></div>
+      <span class="d-scope">${esc(sel ? sel.name : '全体')}</span>
+      <div class="d-kpi">${kpi('在籍', scope.now)}${kpi('前月比', dif === null ? '—' : roSign(dif), dif > 0 ? 'good' : dif < 0 ? 'bad' : '')}${kpi('入った', scope.has ? scope.inN : '—', 'good')}${kpi('抜けた', scope.has ? scope.outN : '—', 'bad')}${kpi('継続率', rate(scope) === null ? '—' : rate(scope) + '%')}${kpi('休塾中', scope.resting)}${kpi('体験', scope.trial === null ? '…' : scope.trial)}</div>
+      ${kd.check.length ? `<button type="button" class="d-check" data-rochk="open">理由不明 ${kd.check.length}人 ›</button>` : ''}
+      <details class="d-more s-more"${ro.more ? ' open' : ''}><summary>名前・一覧 ▾</summary><div class="d-pop">
+        ${moved ? `<div class="ro-card"><h4>動いた人(${esc(sel ? sel.name : '全体')})</h4>${moved}</div>` : ''}${roReturnHTML(m)}${roAbsCard(m)}
+        <p><button type="button" class="btn ghost" data-ro="reload">${ro.busy ? '更新中…' : '最新に更新'}</button> <button type="button" class="btn ghost" data-ro="print">印刷・PDF</button> <a class="ui-link" href="taiou.html">対応ページ ›</a></p></div></details>
+    </div>
+    <div class="d-card"><h4>在籍の推移<span>校舎ごと(人)</span></h4>${roLine(months, counts)}</div>
+    <div class="d-card"><h4>入った・抜けた<span>${esc(sel ? sel.name : '全体')}(人)</span></h4>${roLine(months, inout, { zero: true })}</div>
+    <div class="d-card"><h4>継続率の推移<span>点線は全体(%)</span></h4>${roLine(months, keeps.map(x => x), { max: 100, unit: '' })}</div>
+    <div class="d-card d-tbl"><h4>校舎の比較<span>行を押すと、グラフがその校舎になります</span></h4><div><table><tr><th>校舎</th><td>在籍</td><td>前月比</td><td>入った</td><td>抜けた</td><td>継続率</td><td>休塾中</td><td>体験</td></tr>${tr('', '全体', all, '#8E8E93')}${list.map(o => tr(o.id, o.name, o.x, o.color)).join('')}</table></div></div>
+    <div class="d-card d-act"><h4>次に打つ手<span>数字から自動で出しています</span></h4>${acts.length ? `<ol>${acts.map(a => `<li class="${a.tone}"><b>${esc(a.head)}</b><span>→ ${esc(a.act)}</span></li>`).join('')}</ol>` : '<p class="pk">いま目立つ課題はありません</p>'}</div>
+  </div>`;
 }
 function roStairHTML(m) {
   const q = ro.q.trim().toLowerCase(), k = m.base;
