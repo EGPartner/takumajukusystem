@@ -1345,6 +1345,19 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none;box-sh
   .ov-spark{margin-left:auto;display:flex;gap:4px;align-items:flex-end}.ov-spark>span{display:grid;justify-items:center}.ov-spark i{width:12px;border-radius:3px;background:var(--line-strong)}.ov-spark i.now{background:var(--accent)}.ov-spark small{font-size:9px;color:var(--ink-3)}
   .ov-c .ov-keep{margin:0}.ov-four{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.ov-four .ov-t b{font-size:18px}
   .ov-foot{display:flex;gap:6px;font-size:12.5px;color:var(--ink-2)}.ov-foot b{color:var(--bad)}.ov-foot>span{margin-left:auto;color:var(--accent)}
+  .panel .pbody.wide:has(.s-head){max-width:none;grid-template-columns:minmax(0,560px)}
+  .s-head{display:flex;justify-content:center;align-items:center;gap:18px;font-size:17px}.s-head button{width:44px;height:44px;border-radius:50%;border:0;background:var(--surface);font-size:22px;cursor:pointer}
+  .s-hero{text-align:center;padding:24px 16px!important}.s-hero>span{font-size:15px;color:var(--ink-2)}.s-hero>b{display:block;font-size:80px;line-height:1.15}.s-hero i,.s-box i,.s-num i{font-style:normal;font-size:16px;color:var(--ink-3);margin-left:3px}
+  .s-diff{margin:4px 0 0;font-size:19px;font-weight:700}.s-diff.up{color:var(--ok)}.s-diff.dn{color:var(--bad)}
+  .s-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}.s-box{background:var(--surface);border-radius:18px;padding:16px;border-top:6px solid var(--ok)}.s-box.out{border-top-color:var(--bad)}
+  .s-box>span{font-size:16px;font-weight:700}.s-box>b{display:block;font-size:48px;line-height:1.2;color:var(--ok)}.s-box.out>b{color:var(--bad)}
+  .s-box ul{list-style:none;margin:8px 0 0;padding:8px 0 0;border-top:1px solid var(--line)}.s-box li{display:flex;justify-content:space-between;font-size:16px;padding:3px 0}
+  .s-check{display:flex;justify-content:space-between;width:100%;border:0;border-radius:16px;padding:16px;font:inherit;font-size:16px;cursor:pointer;background:color-mix(in srgb,#FF9500 18%,var(--surface));color:var(--ink)}
+  .s-list{padding:4px 16px!important}.s-list button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto 62px 14px;gap:10px;align-items:center;width:100%;min-height:64px;border-top:1px solid var(--line);cursor:pointer}.s-list button:first-child{border-top:0}
+  .s-name{font-size:18px;font-weight:700}.s-num{font-size:26px;font-weight:700;text-align:right}.s-chg{text-align:center;font-weight:700;font-size:16px;border-radius:999px;padding:3px 0;background:var(--surface-2);color:var(--ink-3)}
+  .s-chg.up{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}.s-chg.dn{background:var(--bad-soft);color:var(--bad)}.s-go{color:var(--ink-3);font-size:20px}
+  .s-back{border:0;background:none;color:var(--accent);font:inherit;font-size:16px;font-weight:600;justify-self:start;min-height:40px;cursor:pointer}
+  .s-more>summary{cursor:pointer;text-align:center;color:var(--accent);font-weight:600;font-size:16px;padding:14px;list-style:none}.s-more>*+*{margin-top:12px}
   .ui-link{display:inline-block;padding:10px 0;color:var(--accent);font-weight:600;text-decoration:none}
   .mnav{grid-template-columns:repeat(4,1fr)!important}
   .mnav button{font-size:11px;min-height:48px}
@@ -2686,6 +2699,7 @@ const ro = { schools: null, stu: {}, loadedAt: 0, busy: false, err: '', view: 's
 const roAdd = (key, n) => { const [y, m] = key.split('-').map(Number); const t = new Date(Date.UTC(y, m - 1 + n, 1)); return t.getUTCFullYear() + '-' + String(t.getUTCMonth() + 1).padStart(2, '0'); };
 const roMJa = key => { const [y, m] = key.split('-'); return y + '年' + Number(m) + '月'; };
 const roCur = () => todayJst().slice(0, 7);
+document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('s-more')) ro.more = e.target.open; }, true);
 const roAct = (st, k) => !!(st.months && st.months[k] === 'active');
 const roSign = n => (n > 0 ? '+' + n : n < 0 ? '−' + Math.abs(n) : '±0');
 function roGrade(st) {
@@ -2746,15 +2760,7 @@ function roMoves(all, k) {
   return { joined: joined.sort(by), left: left.sort(by) };
 }
 function roHeadHTML(m) {
-  const chip = (id, label, n) => `<button type="button" data-ro="school" data-v="${esc(id)}" aria-pressed="${ro.school === id}">${esc(label)} ${n}</button>`;
-  const now = k => m.every.filter(r => roAct(r.st, k)).length;
-  const bySid = {}; m.every.forEach(r => { if (roAct(r.st, m.base)) bySid[r.sid] = (bySid[r.sid] || 0) + 1; });
-  return `<div class="ro-top"><div class="ro-title"><h3>塾生</h3><span class="ro-sub">${ro.view === 'form' ? 'タクマ塾CRMの「入塾フォーム回答」を集計' : 'タクマ塾CRMの塾生リストをもとに、10分ごとに更新'}</span></div>
-    <div class="ro-tools"><a class="ui-link" href="taiou.html">入塾・体験・休塾・退塾の対応ページ ›</a>
-      <div class="gx-nav"><button type="button" data-ro="nav" data-v="-1" aria-label="前の月">‹</button><span class="ro-mon">${esc(roMJa(m.base))}</span><button type="button" data-ro="nav" data-v="1" aria-label="次の月">›</button><button type="button" data-ro="nav" data-v="0">今月</button></div>
-      <label class="pk">表示 <select id="ro-span"><option value="6"${ro.span === 6 ? ' selected' : ''}>6か月</option><option value="12"${ro.span === 12 ? ' selected' : ''}>12か月</option><option value="24"${ro.span === 24 ? ' selected' : ''}>24か月</option><option value="fy"${ro.span === 'fy' ? ' selected' : ''}>年度(4月〜3月)</option></select></label>
-      <span class="gx-flex"></span><button type="button" class="btn ghost" data-ro="reload">${ro.busy ? '更新中…' : '最新に更新'}</button><button type="button" class="btn ghost" data-ro="print">印刷・PDF</button></div>
-    <div class="vfilter ro-noprint">${chip('all', '全校', now(m.base))}${(ro.schools || []).map(s => chip(s.id, s.name, bySid[s.id] || 0)).join('')}</div></div>`;
+  return `<div class="s-head ro-noprint"><button type="button" data-ro="nav" data-v="-1" aria-label="前の月">‹</button><b>${esc(roMJa(m.base))}</b><button type="button" data-ro="nav" data-v="1" aria-label="次の月">›</button></div>`;
 }
 /** 在籍数の推移(階段): 月ごとの人数を階段状に並べ、下に前月からの増減を出す */
 function roStepSVG(m) {
@@ -2851,38 +2857,30 @@ function roStat(list, school, m) {
 const roNet = x => x.has ? `<span class="ov-net ${x.now > x.prev ? 'up' : x.now < x.prev ? 'dn' : ''}">${x.now > x.prev ? '▲' : x.now < x.prev ? '▼' : '→'} ${roSign(x.now - x.prev)}</span>` : '';
 const roTile = (label, n, color, sign) => `<div class="ov-t${n ? '' : ' zero'}" style="--c:${color}"><small>${label}</small><b>${n === null ? '…' : (n && sign ? sign : '') + n}</b></div>`;
 const roKeep = x => x.keep === null ? '' : `<div class="ov-keep"><span>継続率</span><i><em style="width:${x.keep}%;background:${x.keep >= 97 ? 'var(--ok)' : x.keep >= 93 ? '#FF9500' : 'var(--bad)'}"></em></i><b>${x.keep}%</b></div>`;
-function roOverviewHTML(m) {
-  const sc = m.schools.length === 1 && ro.school !== 'all' ? m.schools[0].name : '', x = roStat(m.all, sc, m);
-  const names = RM.filter(([id]) => x.f[id].length).map(([id, label, color]) => `<h5 style="color:${color}">${label} ${x.f[id].length}人</h5><ul class="ro-list">${x.f[id].map(roWho).join('')}</ul>`).join('');
-  return `<div class="ro-card ov-main"><h4>${esc(sc || 'タクマ塾 全体')} ・ ${esc(roMJa(x.k))} <span class="ov-st ${x.tone[0]}">${x.tone[1]}</span></h4>
-    <div class="ov-head"><b>${x.now}<i>人</i></b>${roNet(x)}${x.has ? `<span class="pk">先月 ${x.prev}人</span>` : ''}</div>
-    ${roKeep(x)}
-    <div class="ov-g"><span class="ov-gl up">入った<b>+${x.inN}</b></span><div>${roTile('入塾', x.f.fresh.length, 'var(--ok)', '+')}${roTile('復塾', x.f.back.length, '#32ADE6', '+')}</div></div>
-    <div class="ov-g"><span class="ov-gl dn">抜けた<b>−${x.outN}</b></span><div>${roTile('休塾', x.f.pause.length, '#FF9500', '−')}${roTile('退塾', x.f.leave.length, 'var(--bad)', '−')}${x.f.other.length ? roTile('未確認', x.f.other.length, 'var(--ink-3)', '−') : ''}</div></div>
-    <div class="ov-g"><span class="ov-gl">これから</span><div>${roTile('体験', x.trial, 'var(--accent)')}${roTile('休塾中', x.resting, '#FF9500')}</div></div>
-    ${names ? `<details class="ov-names"><summary>動いた人の名前を見る ›</summary>${names}</details>` : ''}</div>`;
-}
-function roCardsHTML(m) {
-  if (ro.school !== 'all') return '';
-  const list = m.bySchool.map(s => ({ s, x: roStat(s.list, s.name, m) })).filter(c => c.x.now || c.x.prev || c.x.trial).sort((a, b) => (a.x.now - (a.x.prev || 0)) - (b.x.now - (b.x.prev || 0)) || b.x.now - a.x.now);
-  return `<h4 class="ov-h">校舎ごと(減っている順)</h4><div class="ov-cards">${list.map(({ s, x }) => { const max = Math.max(1, ...x.hist.map(h => h.n));
-    return `<button type="button" class="ov-c ${x.tone[0]}" data-ro="school" data-v="${esc(s.id)}"><span class="ov-ct"><b>${esc(s.name)}</b><span class="ov-st ${x.tone[0]}">${x.tone[1]}</span></span>
-      <span class="ov-cm"><span class="ov-n">${x.now}<i>人</i></span>${roNet(x)}<span class="ov-spark">${x.hist.map(h => `<span><i style="height:${Math.max(2, h.n / max * 34)}px"${h.k === x.k ? ' class="now"' : ''}></i><small>${Number(h.k.slice(5))}</small></span>`).join('')}</span></span>
-      <span class="ov-four">${roTile('入塾', x.f.fresh.length, 'var(--ok)', '+')}${roTile('復塾', x.f.back.length, '#32ADE6', '+')}${roTile('休塾', x.f.pause.length, '#FF9500', '−')}${roTile('退塾', x.f.leave.length, 'var(--bad)', '−')}</span>
-      ${roKeep(x)}<span class="ov-foot">体験 ${x.trial === null ? '…' : x.trial} ・ 休塾中 ${x.resting}${x.f.other.length ? ` ・ <b>未確認 ${x.f.other.length}</b>` : ''}<span>詳しく ›</span></span></button>`; }).join('')}</div>`;
-}
 function roSumHTML(m) {
   const k = m.base;
   if (roF.rows === null && !roF.busy && !roF.err) roFLoad();
-  const kd = roKinds(m);
-  return `${kd.check.length ? `<button type="button" class="ro-alert" data-rochk="open"><span class="ro-alert-i">${plSvg('help')}</span><span class="ro-alert-t"><b>確認が必要 ${kd.check.length}人</b><span>前月にいたのに今月は印がありません。タップして、ここで確認を終わらせます</span></span>${plSvg('right')}</button>` : ''}
-    ${roOverviewHTML(m)}
-    ${roCardsHTML(m)}
-    ${roReturnHTML(m)}
-    ${roInOutHTML(m)}
-    <div class="ro-card"><h4><span class="rf-dot" style="background:var(--accent)"></span>体験(${kd.trial ? kd.trial.length : '…'}人)</h4>${kd.trial ? (kd.trial.length ? `<ul class="ro-list">${kd.trial.map(r => `<li><b>${esc(r.name)}</b><span class="pk">${esc(r.school)}${r.grade ? ' ・ ' + esc(r.grade) : ''}${r.team ? ' ・ ' + esc(r.team) : ''}</span><span class="tk-chip">${esc(new Date(Date.parse(r.at) + 9 * 3600e3).toISOString().slice(5, 10).replace('-', '/'))} 申込</span></li>`).join('')}</ul>` : '<p class="pk">いません</p>') : (roF.err ? `<p class="pk">読み込めませんでした: ${esc(roF.err)}</p>` : '<p class="pk">読み込んでいます…</p>')}</div></div>
-    <div class="ro-card"><h4>在籍数の推移</h4>${roStepSVG(m)}</div>
-    ${roAbsCard(m)}`;
+  const kd = roKinds(m), sel = ro.school === 'all' ? null : m.schools[0], x = roStat(m.all, sel ? sel.name : '', m);
+  const diff = !x.has ? '' : x.now > x.prev ? `<p class="s-diff up">先月より ${x.now - x.prev}人ふえた</p>` : x.now < x.prev ? `<p class="s-diff dn">先月より ${x.prev - x.now}人へった</p>` : '<p class="s-diff">先月と同じ</p>';
+  const part = ids => RM.filter(r => ids.includes(r[0]) && x.f[r[0]].length).map(r => `<li><span>${r[1]}</span><b>${x.f[r[0]].length}</b></li>`).join('') || '<li><span>なし</span></li>';
+  const box = (label, n, cls, ids) => `<div class="s-box ${cls}"><span>${label}</span><b>${n}<i>人</i></b><ul>${part(ids)}</ul></div>`;
+  const schools = sel ? '' : `<div class="ro-card s-list">${m.bySchool.map(c => ({ c, x: roStat(c.list, c.name, m) })).filter(o => o.x.now || o.x.prev).map(({ c, x: y }) => { const d = y.has ? y.now - y.prev : 0;
+    return `<button type="button" data-ro="school" data-v="${esc(c.id)}"><span class="s-name">${esc(c.name)}</span><span class="s-num">${y.now}<i>人</i></span><span class="s-chg ${d > 0 ? 'up' : d < 0 ? 'dn' : ''}">${d > 0 ? '▲' + d : d < 0 ? '▼' + -d : '±0'}</span><span class="s-go">›</span></button>`; }).join('')}</div>`;
+  const moved = RM.filter(r => x.f[r[0]].length).map(([id, label, color]) => `<h5 style="color:${color}">${label}</h5><ul class="ro-list">${x.f[id].map(roWho).join('')}</ul>`).join('');
+  return `${sel ? '<button type="button" class="s-back" data-ro="school" data-v="all">‹ 全校にもどる</button>' : ''}
+    <div class="ro-card s-hero"><span>${esc(sel ? sel.name : 'タクマ塾ぜんたい')}</span><b>${x.now}<i>人</i></b>${diff}</div>
+    ${x.has ? `<div class="s-two">${box('入った', x.inN, 'in', ['fresh', 'back'])}${box('抜けた', x.outN, 'out', ['pause', 'leave', 'other'])}</div>` : ''}
+    ${kd.check.length ? `<button type="button" class="s-check" data-rochk="open"><span>理由がわからない人 <b>${kd.check.length}人</b></span><span>確認する ›</span></button>` : ''}
+    ${schools}
+    <details class="s-more"${ro.more ? ' open' : ''}><summary>くわしく見る</summary>
+      ${moved ? `<div class="ro-card"><h4>動いた人</h4>${moved}</div>` : ''}
+      ${roReturnHTML(m)}
+      ${roInOutHTML(m)}
+      <div class="ro-card"><h4>在籍数の推移</h4>${roStepSVG(m)}</div>
+      ${roAbsCard(m)}
+      <p><button type="button" class="btn ghost" data-ro="reload">${ro.busy ? '更新中…' : '最新に更新'}</button> <button type="button" class="btn ghost" data-ro="print">印刷・PDF</button></p>
+      <p><a class="ui-link" href="taiou.html">入塾・体験・休塾・退塾の対応ページ ›</a></p>
+    </details>`;
 }
 function roStairHTML(m) {
   const q = ro.q.trim().toLowerCase(), k = m.base;
