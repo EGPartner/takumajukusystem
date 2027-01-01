@@ -335,7 +335,7 @@
       <h2 class="panel-title">はじめに、お子さまの情報を<br>ご入力ください</h2>
       <p class="panel-sub">塾生のご家族専用のページです。この端末での入力は初回のみです。</p>
       <div class="field">
-        <label for="gate-school">お子さまの校舎</label>
+        <label for="gate-school">お子さまの所属校</label>
         <select id="gate-school"><option value="">読み込み中…</option></select>
         <p class="notice"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5v.5"/></svg><span>「福井校(エリート)」は「坂井・福井校(エリート)」に統合されました。福井校(エリート)の方は「坂井・福井校(エリート)」をお選びください。</span></p>
       </div>
@@ -368,7 +368,7 @@
   <!-- 承認済み: メニュー -->
   <div id="menu-card" style="display:none;">
     <div class="school-pill rise d1">
-      <label for="menu-school">お子さまの校舎</label>
+      <label for="menu-school">お子さまの所属校</label>
       <select id="menu-school"><option value="">読み込み中…</option></select>
       <p class="notice"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5v.5"/></svg><span>「福井校(エリート)」は「坂井・福井校(エリート)」に統合されました。福井校(エリート)の方は「坂井・福井校(エリート)」をお選びください。</span></p>
     </div>
@@ -468,7 +468,7 @@
       </a>
     </div>
 
-    <p class="foot">校舎を選んでおくと、各ページに選択済みの状態で移動します。<br><span class="en">© TAKUMA JUKU</span></p>
+    <p class="foot">所属校を選んでおくと、各ページに選択済みの状態で移動します。<br><span class="en">© TAKUMA JUKU</span></p>
   </div>
 </main>
 
@@ -624,7 +624,7 @@ document.getElementById('gate-submit').addEventListener('click', async () => {
   const statusEl = document.getElementById('gate-status');
   const schoolId = document.getElementById('gate-school').value;
   const name = document.getElementById('gate-name').value.trim();
-  if (!schoolId){ statusEl.style.color = 'var(--danger)'; statusEl.textContent = '校舎を選択してください。'; return; }
+  if (!schoolId){ statusEl.style.color = 'var(--danger)'; statusEl.textContent = '所属校を選択してください。'; return; }
   if (!name){ statusEl.style.color = 'var(--danger)'; statusEl.textContent = '塾生のお名前を入力してください。'; return; }
   statusEl.style.color = 'var(--ink-soft)';
   statusEl.textContent = '確認しています…';
@@ -661,7 +661,7 @@ async function loadSchoolOptions(){
   try {
     const snap = await db.collection('schools').orderBy('name').get();
     if (snap.empty){
-      sel.innerHTML = '<option value="">校舎が登録されていません</option>';
+      sel.innerHTML = '<option value="">所属校が登録されていません</option>';
       return;
     }
     sel.innerHTML = '<option value="">選択してください</option>' + snap.docs.filter(d => !d.data().hiddenFromParents).map(d => `<option value="${d.id}">${escAttr(d.data().name || d.id)}</option>`).join('');
