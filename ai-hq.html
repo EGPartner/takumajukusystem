@@ -710,52 +710,32 @@
   .rf-list li{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
   .rf-list li:first-child{border-top:0}
   .rf-t{font-size:11.5px;color:var(--ink-3);min-width:76px}
-  .rf-bar{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.rf-bar h4{margin:0;font-size:18px}.rf-bar .ea-sync{margin-left:auto}
-  .rf-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:start}
-  .rf-col{background:color-mix(in srgb,var(--c) 7%,var(--surface));border-radius:18px;padding:12px 10px;display:grid;gap:8px;align-content:start;min-width:0}
-  .rf-col header{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;border-bottom:3px solid var(--c);padding:0 4px 8px}
-  .rf-col h5{margin:0;font-size:15px;color:var(--ink)}.rf-col header b{font:700 30px/1 var(--f-num);color:var(--c);margin-left:auto}.rf-col header b i{font-size:12px;font-style:normal;margin-left:2px}
-  .rf-col header .pk{flex:1 0 100%;text-align:right}
-  .rf-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-  .rf-card{background:var(--surface);border-radius:12px;padding:10px 11px;display:grid;gap:5px;justify-items:start;font-size:13px;box-shadow:0 1px 3px rgba(0,0,0,.07);overflow-wrap:anywhere}
-  .rf-card.todo{box-shadow:inset 3px 0 0 var(--c),0 1px 3px rgba(0,0,0,.07)}
-  .rf-h{display:flex;justify-content:space-between;gap:8px;width:100%;align-items:baseline}.rf-h b{font-size:14.5px}
-  .rf-card .rf-d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .rf-card .ea-b{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}.rf-card .ea-b .btn{padding:6px 4px;font-size:12px;min-height:34px}.rf-card .ea-b .btn:only-child{grid-column:1/-1}
-  .rf-lab{font-size:11.5px;font-weight:700;color:var(--ink-2);padding:0 4px}
-  .rf-ok{font-size:11.5px;color:var(--ink-3)}.rf-none{text-align:center;margin:8px 0}
-  .rf-more summary,.rf-fold summary{cursor:pointer;font-size:12.5px;color:var(--ink-2);font-weight:600}.rf-more summary{text-align:center;padding:4px}.rf-more ul{margin-top:8px}
-  .rf-fold summary{font-size:14px}
-  .rf-tabs{display:none}
-  .rf-main{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--line);border-radius:16px;padding:4px}
-  .rf-main button{border:0;background:none;border-radius:13px;padding:12px 0;font-size:15px;font-weight:700;color:var(--ink-2)}
-  .rf-main button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-  .rf-main i{font-style:normal;background:var(--bad);color:#fff;border-radius:10px;padding:1px 7px;font-size:12px;margin-left:6px}
-  .rf-filter{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.rf-nav{display:flex;align-items:center;gap:8px}.rf-nav b{min-width:3.5em;text-align:center;font-size:16px}
-  .rf-nav button,.rf-schools button{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:13px}
-  .rf-schools{display:flex;gap:6px;overflow-x:auto;max-width:100%;white-space:nowrap}.rf-schools button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+  .rf-main,.rf-filter,.rf-bar,.rf-rows,.rf-schools,.rf-fold,.rf-month,.rf-bars-card,.rf-rows+.tip{width:100%;max-width:720px;justify-self:center;box-sizing:border-box;margin-left:auto;margin-right:auto}
+  .rf-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rf-bar .ea-sync{margin-left:auto}.rf-month{font-size:17px;margin-top:0;margin-bottom:0}
   .rf-seg{display:flex;gap:4px;background:var(--line);border-radius:14px;padding:4px}
   .rf-seg button{border:0;background:none;border-radius:11px;padding:9px 16px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
   .rf-seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-  .rf-seg i{font-style:normal;background:var(--bad);color:#fff;border-radius:9px;padding:0 6px;font-size:11px;margin-left:6px}
-  .rf-board.rf-three{grid-template-columns:repeat(3,minmax(0,1fr))}.rf-month{margin:0;font-size:17px}
-  .rf-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;align-items:start}
+  .rf-seg i,.rf-main i{font-style:normal;background:var(--bad);color:#fff;border-radius:10px;padding:1px 7px;font-size:11.5px;margin-left:6px}
+  .rf-main{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--line);border-radius:16px;padding:4px}
+  .rf-main button{border:0;background:none;border-radius:13px;padding:12px 0;font-size:15px;font-weight:700;color:var(--ink-2)}
+  .rf-main button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .rf-filter{display:grid;gap:8px}.rf-nav{display:flex;align-items:center;justify-content:center;gap:14px}.rf-nav b{min-width:7em;text-align:center;font-size:17px}
+  .rf-nav button,.rf-schools button{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:13px;flex:none}
+  .rf-schools{display:flex;gap:6px;overflow-x:auto;white-space:nowrap}.rf-schools button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+  .rf-rows{list-style:none;padding:0;margin-top:0;margin-bottom:0;background:var(--surface);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+  .rf-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 14px;border-top:1px solid var(--line)}.rf-row:first-child{border-top:0}
+  .rf-type{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);border-radius:8px;padding:4px 7px;font-size:11.5px;font-weight:700;white-space:nowrap}
+  .rf-who{display:grid;gap:2px;min-width:0}.rf-who b{font-size:15px;color:var(--ink)}.rf-who>span{font-size:11.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rf-who em{font-size:11.5px;color:var(--bad);font-style:normal}
+  .rf-side{display:flex;gap:6px;align-items:center}.rf-side .btn{padding:7px 14px;font-size:13px;min-height:38px;white-space:nowrap}.rf-side .btn.rf-sub{border:0;background:none;color:var(--ink-3);padding:7px 4px}
+  .rf-side select{font-size:13px;padding:7px 8px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);max-width:120px}
+  .rf-ok{font-size:12px;color:var(--ink-3);white-space:nowrap}
+  .rf-row.why{grid-template-columns:auto minmax(0,1fr);align-items:start}.rf-row.why .rf-who{gap:6px;justify-items:start}.rf-row.why .rf-who>span{white-space:normal}
+  .rf-why{font-size:14px;line-height:1.6;white-space:pre-wrap;color:var(--ink);overflow-wrap:anywhere}.rf-row.why .btn{padding:6px 14px;font-size:12.5px}
+  .rf-fold summary{cursor:pointer;font-size:14px;color:var(--ink-2);font-weight:600}.rf-fold .rf-rows{box-shadow:none}.rf-fold .rf-row{padding-left:0;padding-right:0}
   .rf-bars{display:grid;gap:4px}.rf-bars button{display:grid;grid-template-columns:86px 1fr 28px;gap:10px;align-items:center;border:0;background:none;padding:5px 6px;border-radius:8px;text-align:left;font-size:13px;color:var(--ink)}
   .rf-bars button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 16%,transparent)}.rf-bars i{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.rf-bars em{display:block;height:100%;background:var(--accent)}
-  .rf-chips{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.rf-type{background:var(--c);color:#fff;border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:700}
-  .rf-why{font-size:13.5px;line-height:1.6;white-space:pre-wrap;color:var(--ink)}
   .rf-form{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}.rf-form textarea{grid-column:1/-1;width:100%;box-sizing:border-box}
-  @media (max-width:760px){
-    .rf-seg{width:100%}.rf-seg button{flex:1;padding:10px 2px;font-size:12.5px}
-    .rf-board.rf-three{grid-template-columns:1fr}.rf-grid{grid-template-columns:1fr}
-    .rf-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--line);border-radius:14px;padding:4px}
-    .rf-tabs button{position:relative;border:0;background:none;border-radius:11px;padding:8px 0;font-size:12.5px;color:var(--ink-2);display:grid;gap:2px;justify-items:center}
-    .rf-tabs button b{font:700 20px/1 var(--f-num);color:var(--ink)}
-    .rf-tabs button[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-    .rf-tabs button i{position:absolute;top:7px;right:12%;width:7px;height:7px;border-radius:50%;background:var(--bad)}
-    .rf-board{grid-template-columns:1fr}.rf-col{display:none}.rf-col.sel{display:grid}.rf-card .ea-b .btn{min-height:44px;font-size:13px}
-  }
-  @media print{.rf-col{display:grid!important}.rf-tabs{display:none!important}}
+  @media (max-width:760px){.rf-seg{width:100%}.rf-seg button{flex:1;padding:10px 2px;font-size:12.5px}.rf-row{gap:8px;padding:10px 11px}}
   .rf-d{flex:1 1 280px;font-size:12px;color:var(--ink-2);overflow-wrap:anywhere}
   @media (max-width:760px){.rf-kpis,.ro-kpis5{grid-template-columns:1fr 1fr}}
   @media (max-width:1100px){.ro-kpis5{grid-template-columns:repeat(3,1fr)}}
@@ -3275,7 +3255,7 @@ function roFormHTML(m) {
 const EA_BUSY = new Set();
 const RF_COLS = ['体験', '退塾', '入塾', '休塾'];
 const RF_OPEN = new Set(); // 開いた折りたたみは、自動更新でも閉じない
-let rfTab = '体験'; // スマホの一覧は1列ずつ表示する
+let rfTab = ''; // 一覧の種別の絞り込み('' = 全部)
 let rfView = '', rfCls = '', rfForm = null; // 表示中の画面 / 理由の分類の絞り込み / 対応を書きかけの1件
 const rfMd = iso => { const d = new Date(Date.parse(iso) + 9 * 3600e3); return (d.getUTCMonth() + 1) + '/' + d.getUTCDate(); };
 const rfClosed = r => ['重複', '見送り'].includes(r.st);
@@ -3283,44 +3263,34 @@ const rfWaiting = r => r.type === '体験' ? !r.tr && !rfClosed(r) && ['', '未�
 const rfNewest = (a, b) => String(b.at).localeCompare(String(a.at));
 const rfKey = r => r.type + '|' + r.name.replace(/\s/g, '') + '|' + r.month;
 const rfColor = t => (RF_TYPES.find(x => x[0] === t) || [t, 'accent'])[1];
-const rfMore = (id, label, html) => `<details class="rf-more" data-fold="${id}"${RF_OPEN.has(id) ? ' open' : ''}><summary>${label}</summary><ul>${html}</ul></details>`;
-const rfList = (list, card, id, max) => list.length ? `<ul>${list.slice(0, max).map(card).join('')}</ul>${list.length > max ? rfMore(id, `ほか${list.length - max}件`, list.slice(max).map(card).join('')) : ''}` : '';
-function rfCard(r, act) {
+const rfRows = rows => `<ul class="rf-rows">${rows}</ul>`;
+const rfBadge = t => `<span class="rf-type" style="--c:var(--${rfColor(t)})">${t}</span>`;
+/** 1人1行: 種別 | 名前と補足 | 状況・操作 */
+function rfRow(r, act) {
   const dis = EA_BUSY.has(r.row) ? ' disabled' : '';
   const btn = (ea, label, v = '', cls = '') => `<button type="button" class="btn${cls}" data-ea="${ea}"${v ? ` data-v="${v}"` : ''} data-row="${r.row}"${dis}>${label}</button>`;
   const detail = r.type === '退塾' ? r.last : r.type === '休塾' ? r.pause : r.team || '';
   const todo = rfWaiting(r);
-  const chip = r.type === '体験' ? (r.tr || r.st ? `<span class="tk-chip">${esc(r.tr || r.st)}</span>` : '')
-    : rfClosed(r) ? `<span class="tk-chip">${esc(r.st)}</span>` : r.reflected ? '<span class="rf-ok">✓ 反映済み</span>'
-    : r.wantsReflect ? `<span class="tk-chip">${r.warn ? '反映できませんでした' : '承認済み・10分以内に反映'}</span>` : '<span class="tk-chip warn">未反映</span>';
-  const acts = !act || !todo ? '' : r.type === '体験'
-    ? ['体験日決定', '体験済'].map(v => btn('status', v, v, r.st === v ? ' on' : '')).join('') + ['検討中', '入らない'].map(v => btn('trial', v, v)).join('')
-    : r.wantsReflect ? btn('unreflect', '取り消す') : btn('reflect', '塾生リストへ反映', '', ' primary') + btn('status', '見送り', '見送り');
-  return `<li class="rf-card${todo ? ' todo' : ''}" style="--c:var(--${rfColor(r.type)})"><div class="rf-h"><b>${esc(r.name)}</b><span class="rf-t">${esc(rfMd(r.at))}</span></div>
-    <div class="pk">${esc(r.school)}${r.grade ? ' ・ ' + esc(r.grade) : ''}</div>${detail ? `<div class="rf-d">${esc(detail)}</div>` : ''}${act && r.warn ? `<div class="ea-warn">${esc(r.status)}</div>` : ''}${chip}${acts ? `<div class="ea-b">${acts}</div>` : ''}</li>`;
+  let side;
+  if (act && todo && r.type === '体験') side = `<select data-eas="${r.row}" aria-label="${esc(r.name)}の体験の結果"${dis}><option value="">${esc(r.st && r.st !== '未連絡' ? r.st : '結果を記録')}</option>${['体験日決定', '体験済', '検討中', '入らない'].map(v => `<option>${v}</option>`).join('')}</select>`;
+  else if (act && todo) side = r.wantsReflect ? `<span class="rf-ok">${r.warn ? '反映できません' : '10分以内に反映'}</span>${btn('unreflect', '取消', '', ' rf-sub')}` : `${btn('status', '見送り', '見送り', ' rf-sub')}${btn('reflect', '反映', '', ' primary')}`;
+  else side = r.type === '体験' ? `<span class="rf-ok">${esc(r.tr || r.st || '未連絡')}</span>` : rfClosed(r) ? `<span class="rf-ok">${esc(r.st)}</span>` : r.reflected ? '<span class="rf-ok">✓ 反映済み</span>' : r.wantsReflect ? '<span class="rf-ok">反映中</span>' : '<span class="tk-chip warn">未反映</span>';
+  return `<li class="rf-row">${rfBadge(r.type)}<div class="rf-who"><b>${esc(r.name)}</b><span>${esc([rfMd(r.at), r.school, r.grade, detail].filter(Boolean).join(' ・ '))}</span>${act && r.warn ? `<em>${esc(r.status)}</em>` : ''}</div><div class="rf-side">${side}</div></li>`;
 }
+const rfChips = (types, count, total) => `<div class="rf-schools">${[['', '全部', total], ...types.map(t => [t, t, count(t)])].map(([v, label, n]) => `<button type="button" data-rft="${v}" aria-pressed="${rfTab === v}">${label} ${n}</button>`).join('')}</div>`;
 /* 反映する: 塾生リストへまだ入っていない入塾・退塾・休塾(月をまたいで全部) */
 function rfReflectHTML(f) {
-  const cols = ['入塾', '退塾', '休塾'].map(t => {
-    const list = f.rows.filter(r => r.type === t && rfWaiting(r)).sort(rfNewest);
-    return `<section class="rf-col sel" style="--c:var(--${rfColor(t)})"><header><h5>${t}</h5><b>${list.length}<i>件</i></b></header>${rfList(list, r => rfCard(r, true), 'todo-' + t, 10) || '<p class="pk rf-none">反映待ちはありません</p>'}</section>`;
-  }).join('');
+  const todo = f.rows.filter(r => r.type !== '体験' && rfWaiting(r)).sort(rfNewest);
   const trial = f.rows.filter(r => r.type === '体験' && rfWaiting(r)).sort(rfNewest);
-  return `<div class="rf-board rf-three">${cols}</div>
-    ${trial.length ? `<details class="ro-card rf-fold" data-fold="trial"${RF_OPEN.has('trial') ? ' open' : ''}><summary>体験の結果の記録待ち ${trial.length}件</summary><ul class="rf-grid">${trial.map(r => rfCard(r, true)).join('')}</ul></details>` : ''}
-    <p class="pk tip">「塾生リストへ反映」を押すと、10分以内に塾生リストへ入ります。</p>`;
+  return `${todo.length ? `${rfRows(todo.map(r => rfRow(r, true)).join(''))}<p class="pk tip">「反映」を押すと、10分以内に塾生リストへ入ります。</p>` : '<div class="empty"><b>反映待ちはありません</b></div>'}
+    ${trial.length ? `<details class="ro-card rf-fold" data-fold="trial"${RF_OPEN.has('trial') ? ' open' : ''}><summary>体験の結果の記録待ち ${trial.length}件</summary>${rfRows(trial.map(r => rfRow(r, true)).join(''))}</details>` : ''}`;
 }
-/* 一覧: 選んだ月の申し込みを4列で */
+/* 一覧: 選んだ月の申し込みを、1人1行で新しい順に */
 function rfBoardHTML(f, k) {
-  const cols = RF_COLS.map(t => {
-    const list = f.uniq.filter(r => r.type === t && r.month === k).sort(rfNewest);
-    const n = f.cnt(t, k), d = n - f.cnt(t, roAdd(k, -1));
-    return { t, n, html: `<section class="rf-col${rfTab === t ? ' sel' : ''}" style="--c:var(--${rfColor(t)})">
-      <header><h5>${t}</h5><b>${n}<i>人</i></b><span class="pk">前月比 ${d > 0 ? '+' + d : d < 0 ? '−' + Math.abs(d) : '±0'}</span></header>
-      ${rfList(list, r => rfCard(r, false), 'done-' + t, 8) || '<p class="pk rf-none">ありません</p>'}</section>` };
-  });
-  return `<div class="rf-tabs">${cols.map(x => `<button type="button" data-rft="${x.t}" aria-pressed="${rfTab === x.t}">${x.t}<b>${x.n}</b></button>`).join('')}</div>
-    <div class="rf-board">${cols.map(x => x.html).join('')}</div>`;
+  const all = f.uniq.filter(r => r.month === k).sort(rfNewest);
+  const list = all.filter(r => !rfTab || r.type === rfTab);
+  return `${rfChips(RF_COLS, t => f.cnt(t, k), all.length)}
+    ${list.length ? rfRows(list.map(r => rfRow(r, false)).join('')) : '<div class="empty"><b>この月の申し込みはありません</b></div>'}`;
 }
 /* 退塾・休塾の理由: 理由を全文で読み、そのまま「やること」にする */
 const rfTag = r => `【${r.type}フォロー】${r.name}`;
@@ -3335,18 +3305,16 @@ function rfWhyHTML(f) {
   const card = r => {
     const done = tkTasks.find(t => String(t.text || '').startsWith(rfTag(r)));
     const open = rfForm && rfForm.row === r.row;
-    return `<li class="rf-card" style="--c:var(--${rfColor(r.type)})"><div class="rf-h"><b>${esc(r.name)}</b><span class="rf-t">${esc(rfMd(r.at))}</span></div>
-      <div class="rf-chips"><span class="rf-type">${r.type}</span><span class="tk-chip">${esc(cls(r))}</span><span class="pk">${esc(r.school)}</span></div>
-      ${(r.type === '退塾' ? r.last : r.pause) ? `<div class="pk">${esc(r.type === '退塾' ? r.last : r.pause)}</div>` : ''}
+    return `<li class="rf-row why">${rfBadge(r.type)}<div class="rf-who"><b>${esc(r.name)}</b><span>${esc([rfMd(r.at), r.school, cls(r), r.type === '退塾' ? r.last : r.pause].filter(Boolean).join(' ・ '))}</span>
       <div class="rf-why">${r.why ? esc(r.why) : '<span class="pk">理由の記入はありません</span>'}</div>
       ${done ? `<span class="rf-ok">✓ やることに登録済み${done.owner ? '(' + esc(done.owner) + ')' : ''}</span>`
         : open ? `<div class="rf-form"><textarea rows="2" maxlength="120" data-rff="text" placeholder="何をするか(例: 保護者に電話して様子を聞く)">${esc(rfForm.text)}</textarea>
             <select data-rff="owner"><option value="">担当未定</option>${TD_MEMBERS.map(m => `<option${rfForm.owner === m ? ' selected' : ''}>${esc(m)}</option>`).join('')}</select><input type="date" data-rff="due" value="${esc(rfForm.due)}">
             <button type="button" class="btn primary" data-rfgo="${r.row}">登録</button><button type="button" class="btn" data-rfx="1">やめる</button></div>`
-        : `<button type="button" class="btn" data-rfopen="${r.row}">対応を決める</button>`}</li>`;
+        : `<button type="button" class="btn" data-rfopen="${r.row}">対応を決める</button>`}</div></li>`;
   };
   const list = all.filter(r => !rfCls || cls(r) === rfCls);
-  return all.length ? `<div class="ro-card"><h4>理由の内訳 <span class="pk">${esc(roMJa(f.months[0]))}〜${esc(roMJa(f.months[f.months.length - 1]))} ・ 押すと絞り込み</span></h4>${bars}</div><ul class="rf-grid">${list.map(card).join('')}</ul>`
+  return all.length ? `<div class="ro-card rf-bars-card"><h4>理由の内訳 <span class="pk">${esc(roMJa(f.months[0]))}〜${esc(roMJa(f.months[f.months.length - 1]))} ・ 押すと絞り込み</span></h4>${bars}</div>${rfRows(list.map(card).join(''))}`
     : '<div class="empty"><b>退塾・休塾の申し込みはありません</b></div>';
 }
 function rfMainHTML(f, k) {
@@ -3386,6 +3354,10 @@ document.addEventListener('click', async e => {
     catch (err) { toast('登録できませんでした: ' + (err.message || err)); b.disabled = false; return; }
   }
   renderPanel();
+});
+document.addEventListener('change', e => {
+  const el = e.target, row = el.dataset && el.dataset.eas, v = el.value; if (!row || !v) return;
+  eaAct({ dataset: { row, v, ea: ['検討中', '入らない'].includes(v) ? 'trial' : 'status' } });
 });
 document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.rff; if (k && rfForm) rfForm[k] = e.target.value; });
 document.addEventListener('toggle', e => { const d = e.target, id = d.dataset && d.dataset.fold; if (id) d.open ? RF_OPEN.add(id) : RF_OPEN.delete(id); }, true);
