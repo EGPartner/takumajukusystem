@@ -3372,6 +3372,23 @@ function rfChat(row) {
   });
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-rfline]'); if (b) rfChat(Number(b.dataset.rfline)); });
+/* スタッフLINEの「LINEで返信」(#line=名前)から開いたら、その人の一番新しい申し込みの返信画面を出す */
+function rfFromLink() {
+  const m = location.hash.match(/^#line=(.+)$/); if (!m) return;
+  let name = ''; try { name = decodeURIComponent(m[1]); } catch (e) { return; }
+  history.replaceState(null, '', location.pathname + location.search);
+  ro.view = 'form'; rfTab = '';
+  if (isMobile()) { const g = GROUPS.find(x => x.id === 'players'); goSub(g, g.subs[0]); } else openPanel('roster');
+  let n = 0;
+  const t = setInterval(() => {
+    const r = (roF.rows || []).filter(x => rfNm(x.name) === rfNm(name)).sort(rfNewest)[0], found = r && rfParents(r).length;
+    if (found) { clearInterval(t); rfChat(r.row); return; }
+    if (++n < 40) return;
+    clearInterval(t);
+    toast(r ? `${name}さんは、まだLINEと結びついていません。公式LINEのチャットで返信してください` : `${name}さんの申し込みが見つかりません`);
+  }, 500);
+}
+window.addEventListener('hashchange', rfFromLink);
 const rfSch = v => String(v || '').replace(/[（(].*$/, '').trim();
 function rfDetail(r) {
   const follow = r.type === '退塾' || r.type === '休塾', done = follow && tkTasks.find(t => String(t.text || '').startsWith(rfTag(r)));
@@ -4654,6 +4671,7 @@ auth.onAuthStateChanged(async user => {
   db.doc('aiMeta/knowledgeState').onSnapshot(sn => { knState = sn.exists ? sn.data() : null; if (panelTab === 'log') renderPanel(); }, e => console.error(e));
   db.doc('aiMeta/apiKey').onSnapshot(s => { apiKeyMeta = s.exists ? s.data() : null; if (panelTab === 'sum') renderAll(); });
   if (isMobile()) setMobileView('sum'); else openPanel('sum');
+  rfFromLink();
   try { if (localStorage.getItem('aihq-zoom') === '1') setZoom(true); } catch (e) {}
   renderAll();
 });
