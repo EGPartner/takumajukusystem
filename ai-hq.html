@@ -710,6 +710,32 @@
   .rf-list li{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
   .rf-list li:first-child{border-top:0}
   .rf-t{font-size:11.5px;color:var(--ink-3);min-width:76px}
+  .rf-bar{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.rf-bar h4{margin:0;font-size:18px}.rf-bar .ea-sync{margin-left:auto}
+  .rf-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:start}
+  .rf-col{background:color-mix(in srgb,var(--c) 7%,var(--surface));border-radius:18px;padding:12px 10px;display:grid;gap:8px;align-content:start;min-width:0}
+  .rf-col header{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;border-bottom:3px solid var(--c);padding:0 4px 8px}
+  .rf-col h5{margin:0;font-size:15px;color:var(--ink)}.rf-col header b{font:700 30px/1 var(--f-num);color:var(--c);margin-left:auto}.rf-col header b i{font-size:12px;font-style:normal;margin-left:2px}
+  .rf-col header .pk{flex:1 0 100%;text-align:right}
+  .rf-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .rf-card{background:var(--surface);border-radius:12px;padding:10px 11px;display:grid;gap:5px;justify-items:start;font-size:13px;box-shadow:0 1px 3px rgba(0,0,0,.07);overflow-wrap:anywhere}
+  .rf-card.todo{box-shadow:inset 3px 0 0 var(--c),0 1px 3px rgba(0,0,0,.07)}
+  .rf-h{display:flex;justify-content:space-between;gap:8px;width:100%;align-items:baseline}.rf-h b{font-size:14.5px}
+  .rf-card .rf-d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .rf-card .ea-b{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}.rf-card .ea-b .btn{padding:6px 4px;font-size:12px;min-height:34px}.rf-card .ea-b .btn:only-child{grid-column:1/-1}
+  .rf-lab{font-size:11.5px;font-weight:700;color:var(--ink-2);padding:0 4px}
+  .rf-ok{font-size:11.5px;color:var(--ink-3)}.rf-none{text-align:center;margin:8px 0}
+  .rf-more summary,.rf-fold summary{cursor:pointer;font-size:12.5px;color:var(--ink-2);font-weight:600}.rf-more summary{text-align:center;padding:4px}.rf-more ul{margin-top:8px}
+  .rf-fold summary{font-size:14px}
+  .rf-tabs{display:none}
+  @media (max-width:760px){
+    .rf-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--line);border-radius:14px;padding:4px}
+    .rf-tabs button{position:relative;border:0;background:none;border-radius:11px;padding:8px 0;font-size:12.5px;color:var(--ink-2);display:grid;gap:2px;justify-items:center}
+    .rf-tabs button b{font:700 20px/1 var(--f-num);color:var(--ink)}
+    .rf-tabs button[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+    .rf-tabs button i{position:absolute;top:7px;right:12%;width:7px;height:7px;border-radius:50%;background:var(--bad)}
+    .rf-board{grid-template-columns:1fr}.rf-col{display:none}.rf-col.sel{display:grid}.rf-card .ea-b .btn{min-height:44px;font-size:13px}
+  }
+  @media print{.rf-col{display:grid!important}.rf-tabs{display:none!important}}
   .rf-d{flex:1 1 280px;font-size:12px;color:var(--ink-2);overflow-wrap:anywhere}
   @media (max-width:760px){.rf-kpis,.ro-kpis5{grid-template-columns:1fr 1fr}}
   @media (max-width:1100px){.ro-kpis5{grid-template-columns:repeat(3,1fr)}}
@@ -3202,8 +3228,7 @@ function roFModel(m) {
 }
 function roFormHTML(m) {
   if (roF.rows === null) { if (!roF.busy && !roF.err) roFLoad(); return roF.err ? `<div class="alertbox"><b>申し込みを読み込めませんでした</b>${esc(roF.err)}<br><button type="button" class="btn" data-ro="fload">もう一度</button></div>` : '<div class="empty"><b>入塾フォーム回答を読み込んでいます…</b></div>'; }
-  const f = roFModel(m), k = m.base, prev = roAdd(k, -1), tone = { ok: 'var(--ok)', accent: 'var(--accent)', bad: 'var(--bad)', warn: 'var(--warn)' };
-  const kpis = RF_TYPES.map(([t, c]) => { const n = f.cnt(t, k), p = f.cnt(t, prev), d = n - p; return `<div class="ro-k" style="--c:${tone[c]}"><small>${esc(roMJa(k))}の${t}</small><b style="color:${tone[c]}">${n}<i>人</i></b><span>前月 ${p}人 (${d > 0 ? '+' + d : d < 0 ? '−' + Math.abs(d) : '±0'})</span></div>`; }).join('');
+  const f = roFModel(m), k = m.base, tone = { ok: 'var(--ok)', accent: 'var(--accent)', bad: 'var(--bad)', warn: 'var(--warn)' };
   const mx = Math.max(1, ...f.months.flatMap(x => RF_TYPES.map(([t]) => f.cnt(t, x))));
   const trend = `<div class="ro-scroll"><table class="ro-tbl"><tr><th>種別</th>${f.months.map(x => `<th class="num${x === k ? ' now' : ''}">${Number(x.slice(5))}月</th>`).join('')}<th class="num">合計</th></tr>
     ${RF_TYPES.map(([t, c]) => `<tr><th><span class="rf-dot" style="background:${tone[c]}"></span>${t}</th>${f.months.map(x => { const n = f.cnt(t, x); return `<td class="num rf-c${x === k ? ' now' : ''}" style="--c:${tone[c]};--v:${(n / mx).toFixed(2)}">${n || '<span class="pk">0</span>'}</td>`; }).join('')}<td class="num"><b>${f.months.reduce((a, x) => a + f.cnt(t, x), 0)}</b></td></tr>`).join('')}
@@ -3214,45 +3239,51 @@ function roFormHTML(m) {
   const bySch = `<div class="ro-scroll"><table class="ro-tbl"><tr><th rowspan="2">校舎</th><th colspan="4" class="num now">${esc(roMJa(k))}</th><th colspan="4" class="num">表示期間の合計</th></tr><tr>${[0, 1].map(() => RF_TYPES.map(([t]) => `<th class="num">${t}</th>`).join('')).join('')}</tr>
     ${schools.map(n => `<tr><th>${esc(n)}</th>${RF_TYPES.map(([t]) => { const v = allU.filter(r => r.school === n && r.type === t && r.month === k).length; return `<td class="num now">${v || '<span class="pk">0</span>'}</td>`; }).join('')}${RF_TYPES.map(([t]) => { const v = allU.filter(r => r.school === n && r.type === t && inRange(r)).length; return `<td class="num">${v || '<span class="pk">0</span>'}</td>`; }).join('')}</tr>`).join('')}
     <tr class="ro-sum"><th>全校</th>${RF_TYPES.map(([t]) => `<td class="num now">${allU.filter(r => r.type === t && r.month === k).length}</td>`).join('')}${RF_TYPES.map(([t]) => `<td class="num">${allU.filter(r => r.type === t && inRange(r)).length}</td>`).join('')}</tr></table></div>`;
-  const list = f.rows.filter(r => r.month === k);
-  const md = iso => { const d = new Date(Date.parse(iso) + 9 * 3600e3); return (d.getUTCMonth() + 1) + '/' + d.getUTCDate(); };
-  const rowHTML = r => { const detail = r.type === '退塾' ? [r.last, r.why].filter(Boolean).join(' ・ ') : r.type === '休塾' ? [r.pause, r.why].filter(Boolean).join(' ・ ') : '';
-    const st = r.type === '体験' ? '' : r.reflected ? '<span class="tk-chip">反映済み</span>' : '<span class="tk-chip warn">未反映</span>';
-    return `<li><span class="rf-t">${esc(md(r.at))}</span><b>${esc(r.name)}</b><span class="pk">${esc(r.school)}${r.grade ? ' ・ ' + esc(r.grade) : ''}${r.team ? ' ・ ' + esc(r.team) : ''}</span>${detail ? `<span class="rf-d">${esc(detail)}</span>` : ''}${st}</li>`; };
-  // 種別ごと(入塾・休塾・体験・退塾)に分けて、それぞれ日付の新しい順に並べる
-  const ORDER = ['入塾', '休塾', '体験', '退塾'];
-  const groups = ORDER.map(t => { const c = (RF_TYPES.find(x => x[0] === t) || [t, 'accent'])[1], l = list.filter(r => r.type === t).sort((a, b) => String(b.at).localeCompare(String(a.at))); return l.length ? `<div class="rf-g"><h5><span class="rf-dot" style="background:${tone[c]}"></span>${t} <span class="pk">${l.length}件</span></h5><ul class="rf-list">${l.map(rowHTML).join('')}</ul></div>` : ''; }).join('');
-  return `${roActHTML(f)}<div class="ro-kpis rf-kpis">${kpis}</div>
-    <div class="ro-card"><h4>${esc(roMJa(k))}の申し込み(${list.length}件)${roF.busy ? ' <span class="pk">更新中…</span>' : ''}</h4>${groups || '<p class="pk">この月の申し込みはありません</p>'}
-      <p class="pk tip">日付の新しい順に並べています。同じ人の同じ月の同じ申し込みは、1人として数えます。「未反映」は、フォームの回答が塾生リストに反映されていないもの(体験は反映の対象外です)。電話番号・メールアドレスは、ここには出しません。</p></div>
-    <div class="ro-card"><h4>月ごとの申し込み数${f.sel ? '(' + esc(f.sel.name) + ')' : '(全校)'}</h4>${trend}</div>
-    <div class="ro-card"><h4>校舎ごとの申し込み数</h4>${bySch}</div>`;
+  const fold = (key, title, body) => `<details class="ro-card rf-fold" data-fold="${key}"${RF_OPEN.has(key) ? ' open' : ''}><summary>${title}</summary>${body}</details>`;
+  return `${rfBoardHTML(f, k)}
+    ${fold('trend', `月ごとの申し込み数${f.sel ? '(' + esc(f.sel.name) + ')' : '(全校)'}`, trend)}
+    ${fold('school', '校舎ごとの申し込み数', bySch)}`;
 }
 /* ---------- 申し込みの承認(シートを開かずに、ここで反映・記録する。2026-12-16) ---------- */
 const EA_BUSY = new Set();
-function roActHTML(f) {
-  const rows = f.rows, md = iso => { const d = new Date(Date.parse(iso) + 9 * 3600e3); return (d.getUTCMonth() + 1) + '/' + d.getUTCDate(); };
+const RF_COLS = ['体験', '退塾', '入塾', '休塾'];
+const RF_OPEN = new Set(); // 開いた折りたたみは、自動更新でも閉じない
+let rfTab = '体験'; // スマホでは1列ずつ表示する
+function rfBoardHTML(f, k) {
+  const md = iso => { const d = new Date(Date.parse(iso) + 9 * 3600e3); return (d.getUTCMonth() + 1) + '/' + d.getUTCDate(); };
   const closed = r => ['重複', '見送り'].includes(r.st);
-  const approve = rows.filter(r => r.type !== '体験' && !r.reflected && !closed(r)).sort((a, b) => String(a.at).localeCompare(String(b.at)));
-  const trial = rows.filter(r => r.type === '体験' && !r.tr && !closed(r) && ['', '未連絡', '体験日決定', '体験済'].includes(r.st)).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  const waiting = r => r.type === '体験' ? !r.tr && !closed(r) && ['', '未連絡', '体験日決定', '体験済'].includes(r.st) : !r.reflected && !closed(r);
+  const key = r => r.type + '|' + r.name.replace(/\s/g, '') + '|' + r.month;
   const dis = r => EA_BUSY.has(r.row) ? ' disabled' : '';
-  const head = r => `<div class="ea-h"><b>${esc(r.name)}</b><span class="tk-chip kind">${esc(r.type)}</span><span class="pk">${esc(r.school)}${r.grade ? ' ・ ' + esc(r.grade) : ''} ・ 申し込み ${esc(md(r.at))}</span></div>`;
-  const aRow = r => {
-    const detail = r.type === '退塾' ? r.last : r.type === '休塾' ? r.pause : r.team;
-    const warn = r.warn ? `<div class="ea-warn">${esc(r.status)}</div>` : '';
-    if (r.wantsReflect) return `<li class="wait">${head(r)}${detail ? `<span class="pk">${esc(detail)}</span>` : ''}${warn}<div class="ea-b"><span class="tk-chip">${r.warn ? '反映できませんでした' : '承認済み・10分以内に塾生リストへ入ります'}</span><button type="button" class="btn" data-ea="unreflect" data-row="${r.row}"${dis(r)}>取り消す</button></div></li>`;
-    return `<li>${head(r)}${detail ? `<span class="pk">${esc(detail)}</span>` : ''}${warn}<div class="ea-b"><button type="button" class="btn primary" data-ea="reflect" data-row="${r.row}"${dis(r)}>承認して反映</button><button type="button" class="btn" data-ea="status" data-v="見送り" data-row="${r.row}"${dis(r)}>見送り</button></div></li>`;
+  const btn = (r, ea, label, v = '', cls = '') => `<button type="button" class="btn${cls}" data-ea="${ea}"${v ? ` data-v="${v}"` : ''} data-row="${r.row}"${dis(r)}>${label}</button>`;
+  const card = (r, todo) => {
+    const detail = r.type === '退塾' ? [r.last, r.why].filter(Boolean).join(' ・ ') : r.type === '休塾' ? [r.pause, r.why].filter(Boolean).join(' ・ ') : r.team || '';
+    const chip = todo ? (r.wantsReflect ? `<span class="tk-chip">${r.warn ? '反映できませんでした' : '承認済み・10分以内に反映'}</span>` : '')
+      : r.type === '体験' ? (r.tr || r.st ? `<span class="tk-chip">${esc(r.tr || r.st)}</span>` : '')
+      : closed(r) ? `<span class="tk-chip">${esc(r.st)}</span>` : r.reflected ? '<span class="rf-ok">✓ 反映済み</span>' : '<span class="tk-chip warn">未反映</span>';
+    const acts = !todo ? '' : r.type === '体験'
+      ? ['体験日決定', '体験済'].map(v => btn(r, 'status', v, v, r.st === v ? ' on' : '')).join('') + ['検討中', '入らない'].map(v => btn(r, 'trial', v, v)).join('')
+      : r.wantsReflect ? btn(r, 'unreflect', '取り消す') : btn(r, 'reflect', '承認して反映', '', ' primary') + btn(r, 'status', '見送り', '見送り');
+    return `<li class="rf-card${todo ? ' todo' : ''}"><div class="rf-h"><b>${esc(r.name)}</b><span class="rf-t">${esc(md(r.at))}</span></div>
+      <div class="pk">${esc(r.school)}${r.grade ? ' ・ ' + esc(r.grade) : ''}</div>${detail ? `<div class="rf-d">${esc(detail)}</div>` : ''}${todo && r.warn ? `<div class="ea-warn">${esc(r.status)}</div>` : ''}${chip}${acts ? `<div class="ea-b">${acts}</div>` : ''}</li>`;
   };
-  const tRow = r => `<li>${head(r)}<div class="ea-b">${['体験日決定', '体験済'].map(v => `<button type="button" class="btn${r.st === v ? ' on' : ''}" data-ea="status" data-v="${v}" data-row="${r.row}"${dis(r)}>${v}</button>`).join('')}${['検討中', '入らない'].map(v => `<button type="button" class="btn" data-ea="trial" data-v="${v}" data-row="${r.row}"${dis(r)}>${v}</button>`).join('')}</div></li>`;
+  const cols = RF_COLS.map(t => {
+    const c = (RF_TYPES.find(x => x[0] === t) || [t, 'accent'])[1];
+    const todo = f.rows.filter(r => r.type === t && waiting(r)).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+    const skip = new Set(todo.map(key));
+    const done = f.uniq.filter(r => r.type === t && r.month === k && !skip.has(key(r))).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+    const n = f.cnt(t, k), d = n - f.cnt(t, roAdd(k, -1));
+    const more = (list, isTodo, id, label) => list.length ? `<details class="rf-more" data-fold="${id}"${RF_OPEN.has(id) ? ' open' : ''}><summary>${label}</summary><ul>${list.map(r => card(r, isTodo)).join('')}</ul></details>` : '';
+    return { t, n, todo: todo.length, html: `<section class="rf-col${rfTab === t ? ' sel' : ''}" style="--c:var(--${c})">
+      <header><h5>${t}</h5><b>${n}<i>人</i></b><span class="pk">前月比 ${d > 0 ? '+' + d : d < 0 ? '−' + Math.abs(d) : '±0'}</span></header>
+      ${todo.length ? `<div class="rf-lab">${t === '体験' ? '結果を記録' : '承認待ち'} ${todo.length}件</div><ul>${todo.slice(0, 4).map(r => card(r, true)).join('')}</ul>${more(todo.slice(4), true, 'todo-' + t, `ほか${todo.length - 4}件`)}` : ''}
+      ${done.length ? `<ul>${done.slice(0, 6).map(r => card(r, false)).join('')}</ul>${more(done.slice(6), false, 'done-' + t, `ほか${done.length - 6}件`)}` : ''}
+      ${!todo.length && !done.length ? '<p class="pk rf-none">ありません</p>' : ''}</section>` };
+  });
   const ago = roF.loadedAt ? Math.max(0, Math.round((Date.now() - roF.loadedAt) / 1000)) : null;
-  const sync = `<span class="ea-sync">シートと自動で同期(1分ごと)${ago !== null ? ` ・ ${ago < 60 ? 'たった今' : Math.round(ago / 60) + '分前'}に更新` : ''}</span>`;
-  const empty = '<p class="pk">ありません</p>';
-  return `<div class="ro-card"><h4>承認待ち ${approve.length ? `<span class="tk-chip warn">${approve.length}件</span>` : ''} ${sync}</h4>
-      ${approve.length ? `<ul class="ea-list">${approve.map(aRow).join('')}</ul>` : empty}
-      <p class="pk tip">入塾・退塾・休塾の申し込みです。「承認して反映」を押すと、10分以内に塾生リストへ入ります(シートの「塾生リストへ反映」を選んだのと同じ)。</p></div>
-    <div class="ro-card"><h4>体験の結果の記録待ち ${trial.length ? `<span class="tk-chip warn">${trial.length}件</span>` : ''}</h4>
-      ${trial.length ? `<ul class="ea-list">${trial.slice(0, 40).map(tRow).join('')}</ul>${trial.length > 40 ? `<p class="pk">ほか${trial.length - 40}件</p>` : ''}` : empty}
-      <p class="pk tip">体験に来た子が入塾したら、入塾フォームが届いた時点で自動で消えます。「検討中」「入らない」を押すと、この一覧から外れます。</p></div>`;
+  return `<div class="rf-bar"><h4>${esc(roMJa(k))}の申し込み</h4><span class="ea-sync">${roF.busy ? '更新中…' : ago === null ? '' : (ago < 60 ? 'たった今' : Math.round(ago / 60) + '分前') + 'に更新'}</span></div>
+    <div class="rf-tabs">${cols.map(x => `<button type="button" data-rft="${x.t}" aria-pressed="${rfTab === x.t}">${x.t}<b>${x.n}</b>${x.todo ? '<i></i>' : ''}</button>`).join('')}</div>
+    <div class="rf-board">${cols.map(x => x.html).join('')}</div>`;
 }
 async function eaAct(btn) {
   const row = Number(btn.dataset.row), r = (roF.rows || []).find(x => x.row === row); if (!r || EA_BUSY.has(row)) return;
@@ -3267,6 +3298,8 @@ async function eaAct(btn) {
   EA_BUSY.delete(row); renderPanel(); setTimeout(() => roFLoad(true), 1500);
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-ea]'); if (b) eaAct(b); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-rft]'); if (b) { rfTab = b.dataset.rft; renderPanel(); } });
+document.addEventListener('toggle', e => { const d = e.target, id = d.dataset && d.dataset.fold; if (id) d.open ? RF_OPEN.add(id) : RF_OPEN.delete(id); }, true);
 setInterval(() => { if (panelTab === 'roster' && ro.view === 'form' && document.visibilityState === 'visible' && !EA_BUSY.size) roFLoad(true); }, 60000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && panelTab === 'roster' && ro.view === 'form') roFLoad(); });
 function rosterHTML() {
