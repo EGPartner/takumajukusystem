@@ -2913,7 +2913,7 @@ function roHeadHTML(m) {
   const main = `<div class="rf-main ro-noprint">${[['sum', '分析'], ['form', `申し込み${n ? `<i>${n}</i>` : ''}`]].map(([v, label]) => `<button type="button" data-ro="view" data-v="${v}" aria-pressed="${ro.view === v}">${label}</button>`).join('')}</div>`;
   if (!form) return main; // 分析の月の切り替えは、分析画面の中にある
   const chip = (id, label) => `<button type="button" data-ro="school" data-v="${esc(id)}" aria-pressed="${ro.school === id}">${esc(label)}</button>`;
-  return `${main}<div class="rf-filter ro-noprint"><div class="rf-nav"><button type="button" data-ro="nav" data-v="-1" aria-label="前の月">‹</button><b>${esc(roMJa(m.base))}</b><button type="button" data-ro="nav" data-v="1" aria-label="次の月">›</button></div>
+  return `${main}<div class="rf-filter ro-noprint">${(rfView || (n ? 'reflect' : 'list')) === 'list' ? `<div class="rf-nav"><button type="button" data-ro="nav" data-v="-1" aria-label="前の月">‹</button><b>${esc(roMJa(m.base))}</b><button type="button" data-ro="nav" data-v="1" aria-label="次の月">›</button></div>` : ''}
     <div class="rf-schools">${chip('all', '全校')}${(ro.schools || []).map(x => chip(x.id, x.name)).join('')}</div></div>`;
 }
 /** 在籍数の推移(階段): 月ごとの人数を階段状に並べ、下に前月からの増減を出す */
@@ -3323,7 +3323,7 @@ function rfMainHTML(f, k) {
   const ago = roF.loadedAt ? Math.max(0, Math.round((Date.now() - roF.loadedAt) / 1000)) : null;
   const seg = [['reflect', `反映する${n ? `<i>${n}</i>` : ''}`], ['list', '一覧'], ['why', '退塾・休塾の理由']];
   return `<div class="rf-bar"><div class="rf-seg">${seg.map(([id, label]) => `<button type="button" data-rfv="${id}" aria-pressed="${v === id}">${label}</button>`).join('')}</div><span class="ea-sync">${roF.busy ? '更新中…' : ago === null ? '' : (ago < 60 ? 'たった今' : Math.round(ago / 60) + '分前') + 'に更新'}</span></div>
-    ${v === 'reflect' ? rfReflectHTML(f) : v === 'why' ? rfWhyHTML(f) : `<h4 class="rf-month">${esc(roMJa(k))}の申し込み</h4>${rfBoardHTML(f, k)}`}`;
+    ${v === 'reflect' ? rfReflectHTML(f) : v === 'why' ? rfWhyHTML(f) : rfBoardHTML(f, k)}`;
 }
 async function eaAct(btn) {
   const row = Number(btn.dataset.row), r = (roF.rows || []).find(x => x.row === row); if (!r || EA_BUSY.has(row)) return;
