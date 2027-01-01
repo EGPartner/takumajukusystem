@@ -50,7 +50,7 @@ var form, answers = {}, stack = [0], idToken = '';
 function el(tag, attrs, children){
   var e = document.createElement(tag);
   Object.keys(attrs || {}).forEach(function(k){
-    if (k === 'text') e.textContent = attrs[k];
+    if (k === 'text') e.textContent = String(attrs[k] == null ? '' : attrs[k]).replace(/\u6821\u820e/g, '所属校'); // フォームの質問文も「所属校」で出す
     else if (k.slice(0,2) === 'on') e[k] = attrs[k];
     else e.setAttribute(k, attrs[k]);
   });
