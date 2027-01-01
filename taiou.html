@@ -37,7 +37,7 @@ select#school{width:100%;padding:9px;border-radius:10px;border:1px solid var(--l
 <body>
 <form id="login" hidden>
   <h1>タクマ塾 対応ページ</h1>
-  <p class="meta">校舎画面と同じメールアドレスとパスワードでログインします。</p>
+  <p class="meta">所属校画面と同じメールアドレスとパスワードでログインします。</p>
   <input id="email" type="email" placeholder="メールアドレス" autocomplete="username" required>
   <input id="pass" type="password" placeholder="パスワード" autocomplete="current-password" required>
   <button class="pri">ログイン</button>
@@ -143,7 +143,7 @@ function listen(){
   if(unsub)unsub();
   let q=db.collection('crmCases');if(!isHQ)q=q.where('academyId','==',schoolId);
   unsub=q.onSnapshot(s=>{cases=s.docs.map(d=>Object.assign(d.data(),{id:d.id}));$('#err').textContent='';render()},
-    e=>{$('#list').innerHTML='';$('#err').textContent='読み込めませんでした。この画面を使えるのは校舎代表者と本部です。('+e.code+')'});
+    e=>{$('#list').innerHTML='';$('#err').textContent='読み込めませんでした。この画面を使えるのは所属校代表者と本部です。('+e.code+')'});
 }
 auth.onAuthStateChanged(async u=>{
   if(u&&u.isAnonymous){await auth.signOut();return}
@@ -158,7 +158,7 @@ auth.onAuthStateChanged(async u=>{
   }else{
     const d=await db.collection('staffIndex').doc(u.uid).get().catch(()=>null);
     schoolId=d&&d.exists?d.data().academyId:'';
-    if(!schoolId){$('#list').innerHTML='';$('#err').textContent='所属の校舎が分かりません。一度、校舎画面にログインしてから開き直してください。';return}
+    if(!schoolId){$('#list').innerHTML='';$('#err').textContent='所属の所属校が分かりません。一度、所属校画面にログインしてから開き直してください。';return}
   }
   listen();
 });
