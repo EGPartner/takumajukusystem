@@ -2258,11 +2258,11 @@ function settingsHTML() {
       <label class="sr" for="lc-name">名前</label><input id="lc-name" placeholder="名前(空なら役割の名前)"><button type="button" class="btn" id="lc-make">番号を出す</button></div>
     <p id="lc-out" class="pk"></p></details>
   <details class="vrules" id="pc-box"${pcov.open ? ' open' : ''}><summary>保護者のログイン状況</summary>
-    <span class="pk">今月在籍の塾生ごとに、保護者がログイン登録(承認済み)をしているかを、校舎別に調べます。端末を替えた・ブラウザの記録が消えた人は、登録済みでも今は未ログインの場合があります。</span>
+    <span class="pk">今月在籍の塾生ごとに、保護者がログイン登録(承認済み)をしているかを、所属校別に調べます。端末を替えた・ブラウザの記録が消えた人は、登録済みでも今は未ログインの場合があります。</span>
     <div class="add"><button type="button" class="btn" data-pc="load">${pcov.data ? '調べ直す' : '調べる'}</button></div>
     ${pcovHTML()}</details>
   ${isSysAdmin ? `<details class="vrules" id="ga-box"${ga.open ? ' open' : ''}><summary>AI本部を使える人を増やす</summary>
-    <span class="pk">すでにログインできる人(校舎のスタッフなど)を、AI本部を使える「運用管理者」にします。権限は統括と同じです(全校の閲覧・指示・決裁・LINE送信の承認)。ログインに使っているメールアドレスを入れてください。</span>
+    <span class="pk">すでにログインできる人(所属校のスタッフなど)を、AI本部を使える「運用管理者」にします。権限は統括と同じです(全校の閲覧・指示・決裁・LINE送信の承認)。ログインに使っているメールアドレスを入れてください。</span>
     <div class="add"><label class="sr" for="ga-email">メールアドレス</label><input id="ga-email" type="email" placeholder="ログイン用のメールアドレス" value="${esc(ga.email)}">
       <label class="sr" for="ga-name">名前</label><input id="ga-name" placeholder="名前(任意)" value="${esc(ga.name)}"><button type="button" class="btn" data-ga="grant">運用管理者にする</button></div>
     <p class="pk">${esc(ga.msg)}</p></details>` : ''}`;
@@ -2563,7 +2563,7 @@ function paTableInner() {
   const bulk = `<div class="crm-bulk">${sel ? `<b>${sel}人を選択中</b><button type="button" class="ok" data-pbulk="対応済み">対応済みにする</button><button type="button" data-pbulk="対応不要">対応不要にする</button><button type="button" data-pselnone="1">選択を外す</button>` : `<button type="button" data-pselall="1">この一覧を全部選ぶ(${list.length})</button><span>行を押すと、やり取りと返信案が開きます</span>`}</div>`;
   const q = paQuery.trim().toLowerCase(), fams = plAll && plFam ? plFam.filter(f => !q || (f.label + ' ' + f.school + ' ' + f.lines.join(' ')).toLowerCase().includes(q)) : [];
   const famHTML = !plAll ? '' : plFam === null ? '<p class="pk">読み込んでいます…</p>' : plFam === false ? '<p class="pk">読み込めませんでした</p>' : `<div class="pl-total">LINE未連携の保護者 ${fams.length}家庭</div><ul class="pl-fam">${fams.map(f => `<li><span><b>${esc(f.label)}</b><br><small>${esc([f.school, f.grade, f.lines.length ? 'LINE名: ' + f.lines.join('・') : ''].filter(Boolean).join(' ・ '))}</small></span></li>`).join('')}</ul>`;
-  return `<p class="crm-rule">要確認は<b>入塾・休塾/退塾・お金</b>だけです。7日たつと自動で外れます(やり取りは「全員」に残ります)。</p>${segs}${bulk}<div class="crm-box"><div class="crm-r crm-head"><span></span><span>優先</span><span class="crm-main"><span>保護者</span><span>選手・校舎</span><span>区分</span><span>内容</span></span><span>経過</span><span>操作</span></div>
+  return `<p class="crm-rule">要確認は<b>入塾・休塾/退塾・お金</b>だけです。7日たつと自動で外れます(やり取りは「全員」に残ります)。</p>${segs}${bulk}<div class="crm-box"><div class="crm-r crm-head"><span></span><span>優先</span><span class="crm-main"><span>保護者</span><span>選手・所属校</span><span>区分</span><span>内容</span></span><span>経過</span><span>操作</span></div>
     <ul class="pl-list crm-list">${list.map(paRow).join('') || '<li class="pl-empty"><b>ここには誰もいません</b></li>'}</ul></div>
     <div class="crm-foot"><button type="button" data-pl="${plAll ? 'allno' : 'allyes'}">${plAll ? 'LINE未連携の家庭を閉じる' : 'LINE未連携の家庭を見る'}</button></div>${famHTML}`;
 }
@@ -2691,7 +2691,7 @@ function parentsHTML() {
   const schools = [...new Set(paList.map(paRec).flatMap(r => r.school.split('・')).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ja'));
   const opt = (v, label, cur) => `<option value="${esc(v)}"${cur === v ? ' selected' : ''}>${esc(label)}</option>`;
   return `${err}<div class="crm-top"><label class="pl-search">${plSvg('search')}<input type="search" id="pa-q" placeholder="名前・選手名・内容で探す" value="${esc(paQuery)}" autocomplete="off"></label>
-      <select data-pcrm="school" aria-label="校舎">${opt('', '全校舎', paSchool)}${schools.map(x => opt(x, x, paSchool)).join('')}</select>
+      <select data-pcrm="school" aria-label="所属校">${opt('', '全所属校', paSchool)}${schools.map(x => opt(x, x, paSchool)).join('')}</select>
       <select data-pcrm="cat" aria-label="区分">${opt('', 'すべての区分', paCat)}${Object.entries(PL_CAT).map(([id, c]) => opt(id, c[1], paCat)).join('')}</select>
       <select data-pcrm="sort" aria-label="並び順">${opt('pri', '優先順', paSort)}${opt('old', '待たせている順', paSort)}${opt('new', '新しい順', paSort)}${opt('name', '名前順', paSort)}</select>
       <button type="button" class="pl-ib" data-pl="menu" aria-label="メニュー">${plSvg('menu')}</button></div>
@@ -2889,7 +2889,7 @@ function todoTableHTML() {
 <div class="gx-pad"></div>`;
 }
 /* ---------- 名簿・階段図(タクマ塾CRMの塾生リストから) ----------
-   データ: academies/{校舎}/students の months('YYYY-MM': 'active')。シートが正本で、10分ごとにシステムへ同期されている。
+   データ: academies/{所属校}/students の months('YYYY-MM': 'active')。シートが正本で、10分ごとにシステムへ同期されている。
    在籍 = その月に 'active' がある。入塾・復塾 = 今月 active で前月 active でない / 退塾・休塾 = 前月 active で今月 active でない */
 const ro = { schools: null, stu: {}, loadedAt: 0, busy: false, err: '', view: 'sum', school: 'all', month: '', span: 'fy', left: false, q: '', abs: {}, ab: true };
 const roAdd = (key, n) => { const [y, m] = key.split('-').map(Number); const t = new Date(Date.UTC(y, m - 1 + n, 1)); return t.getUTCFullYear() + '-' + String(t.getUTCMonth() + 1).padStart(2, '0'); };
@@ -2910,13 +2910,13 @@ async function roLoad(force) {
     const schools = (await db.collection('schools').get()).docs.map(d => ({ id: d.id, name: String(d.data().name || d.id).replace(/^タクマ塾\s*/, '') })).sort((a, b) => a.name.localeCompare(b.name, 'ja'));
     const stu = {};
     await Promise.all(schools.map(async s => { stu[s.id] = (await db.collection('academies').doc(s.id).collection('students').get()).docs.map(d => ({ id: d.id, ...d.data() })); }));
-    const abs = {}; // 保護者メニューの「欠席連絡」(academies/{校舎}/absenceReports)。読めなくても名簿は出す
+    const abs = {}; // 保護者メニューの「欠席連絡」(academies/{所属校}/absenceReports)。読めなくても名簿は出す
     await Promise.all(schools.map(async s => { try { abs[s.id] = (await db.collection('academies').doc(s.id).collection('absenceReports').get()).docs.map(d => d.data()).filter(a => /^\d{4}-\d{2}-\d{2}/.test(String(a.absenceDate || ''))); } catch (e) { abs[s.id] = null; } }));
     ro.schools = schools; ro.stu = stu; ro.abs = abs; ro.loadedAt = Date.now();
   } catch (e) { console.error(e); ro.err = String(e.message || e); }
   ro.busy = false; if (panelTab === 'roster') renderPanel();
 }
-/** 欠席連絡を、名簿の選手に結びつける(名前の空白・中黒を無視して校舎内で照合。一致しないものは unmatched に残す) */
+/** 欠席連絡を、名簿の選手に結びつける(名前の空白・中黒を無視して所属校内で照合。一致しないものは unmatched に残す) */
 const roNk = v => String(v || '').replace(/[\s\u3000・･.]/g, '');
 function roAbsModel(all) {
   const byKey = {}, unmatched = [], reasons = {}; let n = 0;
@@ -3037,7 +3037,7 @@ function roReturnHTML(m) {
   const keys = Object.keys(groups).sort((a, b) => (a || '9').localeCompare(b || '9')), n = keys.reduce((a, x) => a + groups[x].length, 0);
   return `<div class="ro-card"><h4>休塾している人 ${n}人</h4>${n ? keys.map(x => `<div class="rt"><span class="rt-m${x ? '' : ' none'}">${x ? Number(x.slice(5)) + '月に復塾' : '戻る月が未定'}</span><div>${groups[x].map(r => `<span class="rt-p">${esc(r.st.name)}<small>${esc(r.school)}</small></span>`).join('')}</div></div>`).join('') : '<p class="pk">いません</p>'}</div>`;
 }
-/** 校舎(または全体)の今月の状況を、数字に分解する */
+/** 所属校(または全体)の今月の状況を、数字に分解する */
 function roStat(list, school, m) {
   const k = m.base, count = x => list.filter(r => roAct(r.st, x)).length, now = count(k), has = !!m.first && k > m.first, prev = has ? count(roAdd(k, -1)) : null;
   const f = has ? roFlow(list, k) : { fresh: [], back: [], pause: [], leave: [], other: [] };
@@ -3052,8 +3052,8 @@ function roStat(list, school, m) {
 const roNet = x => x.has ? `<span class="ov-net ${x.now > x.prev ? 'up' : x.now < x.prev ? 'dn' : ''}">${x.now > x.prev ? '▲' : x.now < x.prev ? '▼' : '→'} ${roSign(x.now - x.prev)}</span>` : '';
 const roTile = (label, n, color, sign) => `<div class="ov-t${n ? '' : ' zero'}" style="--c:${color}"><small>${label}</small><b>${n === null ? '…' : (n && sign ? sign : '') + n}</b></div>`;
 const roKeep = x => x.keep === null ? '' : `<div class="ov-keep"><span>継続率</span><i><em style="width:${x.keep}%;background:${x.keep >= 97 ? 'var(--ok)' : x.keep >= 93 ? '#FF9500' : 'var(--bad)'}"></em></i><b>${x.keep}%</b></div>`;
-/** 塾生の分析画面: 全校舎を同じ目盛りで並べ、全体(点線)と比べる。校舎を押すと、どの図でもその校舎が目立つ */
-/* ---------- 塾生の分析画面(2026-12-31): パソコンは1画面。数字・折れ線3つ・校舎比較・次の打ち手 ---------- */
+/** 塾生の分析画面: 全所属校を同じ目盛りで並べ、全体(点線)と比べる。所属校を押すと、どの図でもその所属校が目立つ */
+/* ---------- 塾生の分析画面(2026-12-31): パソコンは1画面。数字・折れ線3つ・所属校比較・次の打ち手 ---------- */
 const DC = ['#007AFF', '#FF9500', '#AF52DE', '#00A39A', '#FF2D55', '#A2845E', '#5856D6', '#32ADE6'];
 /** 折れ線。series: {name, vals(月ごと。無い月はnull), color, dash, strong, dim} */
 function roLine(months, series, opt = {}) {
@@ -3079,16 +3079,16 @@ function roActions(m, all, list, k) {
   const check = roKinds(m).check.length; if (check) add(100, 'warn', `抜けた理由がわからない人が${check}人`, '上の「確認する」で、退塾か休塾かを決める');
   const worst = list.filter(o => o.x.has && o.x.prev && o.x.outN).map(o => ({ o, r: o.x.outN / o.x.prev * 100 })).sort((a, b) => b.r - a.r)[0];
   const avg = all.has && all.prev ? all.outN / all.prev * 100 : 0;
-  if (worst && worst.r - avg >= 3) add(90, 'bad', `${worst.o.name}の抜けが多い(${worst.o.x.outN}人・${Math.round(worst.r)}% / 全体${Math.round(avg)}%)`, '抜けた家庭に理由を聞き、校舎の代表と対策を1つ決める');
+  if (worst && worst.r - avg >= 3) add(90, 'bad', `${worst.o.name}の抜けが多い(${worst.o.x.outN}人・${Math.round(worst.r)}% / 全体${Math.round(avg)}%)`, '抜けた家庭に理由を聞き、所属校の代表と対策を1つ決める');
   const rest = m.all.filter(r => { const n = note(r); return !roAct(r.st, k) && ((r.st.months || {})[k] === 'pause' || (n.pause && n.pause <= k && (!n.resume || k < n.resume))); });
   const open = rest.filter(r => !note(r).resume).length, next = rest.filter(r => note(r).resume === roAdd(k, 1)).length;
   if (open) add(80, 'bad', `戻る月が決まっていない休塾が${open}人`, '今月中に保護者へ連絡し、復塾の月を決める');
   if (next) add(70, 'warn', `来月に復塾する予定が${next}人`, '月末までに日程と持ち物を案内する');
   if (roF.rows && all.trial) { const joined = new Set(m.all.filter(r => roAct(r.st, k)).map(r => roNk(r.st.name))), wait = new Set(roF.rows.filter(r => r.type === '体験' && r.month === k && !joined.has(roNk(r.name))).map(r => roNk(r.name))).size; if (wait) add(75, 'warn', `今月の体験で、まだ入塾していない人が${wait}人`, '体験から1週間以内に、感想を聞いて入塾を案内する'); }
   const last2 = [k, roAdd(k, -1)].filter(x => m.first && x > m.first);
-  if (last2.length === 2) { const none = list.filter(o => o.x.now && last2.every(x => { const f = roFlow(o.list, x); return !f.fresh.length && !f.back.length; })).map(o => o.name); if (none.length) add(60, 'warn', `2か月続けて入塾がない: ${none.join('・')}`, '紹介の声かけか体験会の日を、校舎ごとに1つ入れる'); }
+  if (last2.length === 2) { const none = list.filter(o => o.x.now && last2.every(x => { const f = roFlow(o.list, x); return !f.fresh.length && !f.back.length; })).map(o => o.name); if (none.length) add(60, 'warn', `2か月続けて入塾がない: ${none.join('・')}`, '紹介の声かけか体験会の日を、所属校ごとに1つ入れる'); }
   const down = list.filter(o => { const h = o.x.hist.slice(-3); return h.length === 3 && h[0].n > h[1].n && h[1].n > h[2].n; }).map(o => o.name);
-  if (down.length) add(85, 'bad', `2か月続けて減っている: ${down.join('・')}`, '校舎の代表と今週話し、原因を1つに絞る');
+  if (down.length) add(85, 'bad', `2か月続けて減っている: ${down.join('・')}`, '所属校の代表と今週話し、原因を1つに絞る');
   return out.sort((a, b) => b.w - a.w).slice(0, 4);
 }
 /* ---------- 分析の型(2026-12-31): 要因分解・4象限・ファネル・コホート・属性。どれも1画面 ---------- */
@@ -3100,7 +3100,7 @@ function roRestHTML(list, k) {
   const note = roNotes(), rest = list.filter(r => !roAct(r.st, k) && roKept(r, k)).map(r => ({ r, back: note(r).resume || '' })).sort((a, b) => (a.back || '0').localeCompare(b.back || '0'));
   return rest.length ? `<div class="d-rest"><h5>休塾中 ${rest.length}人</h5>${rest.map(x => `<span>${esc(x.r.st.name)}<small>${x.back ? Number(x.back.slice(5)) + '月に復塾' : '戻る月が未定'}</small></span>`).join('')}</div>` : '';
 }
-const RO_FEE = 8000; // 月謝(全校舎一律。本部画面の売上と同じ)
+const RO_FEE = 8000; // 月謝(全所属校一律。本部画面の売上と同じ)
 /** 直近3か月(基準月まで)の出入りをまとめる。1か月だけだと1人で大きく振れるため */
 function roWindow(m, list) {
   const ks = [0, 1, 2].map(i => roAdd(m.base, -i)).filter(x => m.first && x > m.first), out = { months: ks.length, prev: 0, inN: 0, outN: 0 };
@@ -3151,11 +3151,11 @@ function roQuadView(m, list) {
   const by = t => pts.filter(o => kind(o) === t).map(o => o.name);
   const read = ['伸びる', '定着が課題', '集客が課題', '要てこ入れ'].map(t => `<b>${t}</b>: ${by(t).map(esc).join('・') || 'なし'}`);
   const acts = [];
-  if (by('伸びる').length && pts.length > 1) acts.push(`${by('伸びる').map(esc).join('・')}のやり方を聞き出し、他の校舎でまねる`);
+  if (by('伸びる').length && pts.length > 1) acts.push(`${by('伸びる').map(esc).join('・')}のやり方を聞き出し、他の所属校でまねる`);
   if (by('定着が課題').length) acts.push(`${by('定着が課題').map(esc).join('・')}: 入って3か月の人に声をかける日を決める`);
   if (by('集客が課題').length) acts.push(`${by('集客が課題').map(esc).join('・')}: 体験会と紹介の声かけを増やす`);
   if (by('要てこ入れ').length) acts.push(`${by('要てこ入れ').map(esc).join('・')}: 代表と面談し、まず抜けを止める`);
-  return roMain('校舎の4象限', `直近${all.months}か月。線は全体の値、円の大きさは人数`, svg) + roSide(read, acts);
+  return roMain('所属校の4象限', `直近${all.months}か月。線は全体の値、円の大きさは人数`, svg) + roSide(read, acts);
 }
 /** ファネル: 体験 → 入塾 → 今も在籍 */
 function roFunnelView(m, sel) {
@@ -3240,10 +3240,10 @@ function roSumHTML(m) {
         <p><button type="button" class="btn ghost" data-ro="reload">${ro.busy ? '更新中…' : '最新に更新'}</button> <button type="button" class="btn ghost" data-ro="print">印刷・PDF</button> <a class="ui-link" href="taiou.html">対応ページ ›</a></p></div></details>
     </div>
     ${tabs}
-    ${view || `<div class="d-charts"><div class="d-card"><h4>在籍の推移<span>校舎ごと(人)</span></h4>${roLine(months, counts)}</div>
+    ${view || `<div class="d-charts"><div class="d-card"><h4>在籍の推移<span>所属校ごと(人)</span></h4>${roLine(months, counts)}</div>
     <div class="d-card"><h4>入った・抜けた・休塾<span>${esc(sel ? sel.name : '全体')}(人)</span></h4>${roLine(months, inout, { zero: true })}</div>
     <div class="d-card"><h4>継続率の推移<span>点線は全体(%)</span></h4>${roLine(months, keeps.map(x => x), { max: 100, unit: '' })}</div></div>
-    <div class="d-card d-tbl"><h4>校舎の比較<span>行を押すと、グラフがその校舎になります</span></h4><div><table><tr><th>校舎</th><td>在籍</td><td>前月比</td><td>入った</td><td>抜けた</td><td>継続率</td><td class="rest">休塾中</td><td>体験</td></tr>${tr('', '全体', all, '#8E8E93')}${list.map(o => tr(o.id, o.name, o.x, o.color)).join('')}</table></div></div>
+    <div class="d-card d-tbl"><h4>所属校の比較<span>行を押すと、グラフがその所属校になります</span></h4><div><table><tr><th>所属校</th><td>在籍</td><td>前月比</td><td>入った</td><td>抜けた</td><td>継続率</td><td class="rest">休塾中</td><td>体験</td></tr>${tr('', '全体', all, '#8E8E93')}${list.map(o => tr(o.id, o.name, o.x, o.color)).join('')}</table></div></div>
     <div class="d-card d-act"><h4>次に打つ手<span>数字から自動で出しています</span></h4>${acts.length ? `<ol>${acts.map(a => `<li class="${a.tone}"><b>${esc(a.head)}</b><span>→ ${esc(a.act)}</span></li>`).join('')}</ol>` : '<p class="pk">いま目立つ課題はありません</p>'}${roRestHTML(scopeList, k)}</div>`}
   </div>`;
 }
@@ -3293,13 +3293,13 @@ function roFormHTML(m) {
   const schools = [...new Set([...(ro.schools || []).map(s => s.name), ...(roF.rows || []).map(r => r.school)])].filter(n => (roF.rows || []).some(r => r.school === n)).sort((a, b) => a.localeCompare(b, 'ja'));
   const all = roF.rows || [], seen2 = new Set(), allU = all.filter(r => { const kk = r.type + '|' + r.name.replace(/\s/g, '') + '|' + r.month; if (seen2.has(kk)) return false; seen2.add(kk); return true; });
   const inRange = r => f.months.includes(r.month);
-  const bySch = `<div class="ro-scroll"><table class="ro-tbl"><tr><th rowspan="2">校舎</th><th colspan="4" class="num now">${esc(roMJa(k))}</th><th colspan="4" class="num">表示期間の合計</th></tr><tr>${[0, 1].map(() => RF_TYPES.map(([t]) => `<th class="num">${t}</th>`).join('')).join('')}</tr>
+  const bySch = `<div class="ro-scroll"><table class="ro-tbl"><tr><th rowspan="2">所属校</th><th colspan="4" class="num now">${esc(roMJa(k))}</th><th colspan="4" class="num">表示期間の合計</th></tr><tr>${[0, 1].map(() => RF_TYPES.map(([t]) => `<th class="num">${t}</th>`).join('')).join('')}</tr>
     ${schools.map(n => `<tr><th>${esc(n)}</th>${RF_TYPES.map(([t]) => { const v = allU.filter(r => r.school === n && r.type === t && r.month === k).length; return `<td class="num now">${v || '<span class="pk">0</span>'}</td>`; }).join('')}${RF_TYPES.map(([t]) => { const v = allU.filter(r => r.school === n && r.type === t && inRange(r)).length; return `<td class="num">${v || '<span class="pk">0</span>'}</td>`; }).join('')}</tr>`).join('')}
     <tr class="ro-sum"><th>全校</th>${RF_TYPES.map(([t]) => `<td class="num now">${allU.filter(r => r.type === t && r.month === k).length}</td>`).join('')}${RF_TYPES.map(([t]) => `<td class="num">${allU.filter(r => r.type === t && inRange(r)).length}</td>`).join('')}</tr></table></div>`;
   const fold = (key, title, body) => `<div class="ro-card rf-fold"><h4>${title}</h4>${body}</div>`;
   return `${rfTableHTML(f)}
     ${fold('trend', `月ごとの申し込み数${f.sel ? '(' + esc(f.sel.name) + ')' : '(全校)'}`, trend)}
-    ${fold('school', '校舎ごとの申し込み数', bySch)}`;
+    ${fold('school', '所属校ごとの申し込み数', bySch)}`;
 }
 /* ---------- 申し込みの承認(シートを開かずに、ここで反映・記録する。2026-12-16) ---------- */
 const EA_BUSY = new Set();
@@ -3379,7 +3379,7 @@ function rfTableHTML(f) {
     return `<tr class="${rfClosed(r) ? 'off' : todo(r) ? 'todo' : ''}" data-rfrow="${r.row}" style="--c:var(--${rfColor(r.type)})"><td class="nm">${esc(r.name)}</td><td class="act">${rfParents(r).length ? `<button type="button" class="btn rf-line" data-rfline="${r.row}">LINE</button>` : '<span class="rf-ok">未連携</span>'}</td><td>${rfBadge(r.type)}</td><td class="act">${rfSide(r)}</td><td><span class="rf-pc">${esc(rfDay(r.at))}</span><span class="rf-sp">${esc(rfMd(r.at))}</span></td><td>${esc(r.grade)}</td><td>${esc(rfOne(r.team))}</td><td>${esc(r.school)}</td><td>${esc(rfOne(span))}</td><td class="tx">${why && r.cls ? `<b>${esc(r.cls)}</b> ` : ''}${esc(why)}</td></tr>${rfForm && rfForm.row === r.row ? rfDetail(r) : ''}`; }).join('');
   const ago = roF.loadedAt ? Math.max(0, Math.round((Date.now() - roF.loadedAt) / 1000)) : null;
   return `<div class="rf-bar"><div class="rf-schools">${chips}</div><span class="ea-sync">${roF.busy ? '更新中…' : ago === null ? '' : (ago < 60 ? 'たった今' : Math.round(ago / 60) + '分前') + 'に更新'}</span></div>
-    <div class="rf-sheet"><table><thead><tr><th class="nm">名前</th><th>連絡</th><th>種別</th><th>状況</th><th>申請日</th><th>学年</th><th>所属チーム</th><th>校舎</th><th>最終在籍月・休塾期間</th><th>理由</th></tr></thead><tbody>${rows || '<tr><td colspan="10">ありません</td></tr>'}</tbody></table></div>
+    <div class="rf-sheet"><table><thead><tr><th class="nm">名前</th><th>連絡</th><th>種別</th><th>状況</th><th>申請日</th><th>学年</th><th>所属チーム</th><th>所属校</th><th>最終在籍月・休塾期間</th><th>理由</th></tr></thead><tbody>${rows || '<tr><td colspan="10">ありません</td></tr>'}</tbody></table></div>
     <p class="pk tip">表は横にスクロールできます。行を押すと、理由の全文が開きます。退塾・休塾は、そこから「やること」に登録できます。</p>`;
 }
 async function eaAct(btn) {
@@ -3633,7 +3633,7 @@ function schedHTML() {
       <table class="sum"><thead><tr><th></th><th>日</th><th>内容</th><th>変更前 → 変更後</th></tr></thead><tbody>${rows}</tbody></table>
       <div class="actions" style="margin-top:8px"><button type="button" class="btn primary" data-sched="apply"${n ? '' : ' disabled'}>チェックした${n}件を登録する</button>
         <button type="button" class="btn ghost" data-sched="clear">やめる</button></div>
-      <p class="pk tip">登録すると、校舎の予定・LINEの「今日の予定」に反映され、シートの表にも約20秒で出ます。担当コーチは、校舎画面で入れてください。</p>`;
+      <p class="pk tip">登録すると、所属校の予定・LINEの「今日の予定」に反映され、シートの表にも約20秒で出ます。担当コーチは、所属校画面で入れてください。</p>`;
   }
   const day = sched.day;
   const dayHTML = !day ? '<p class="pk">読み込み中…</p>' : day.practices.length ? day.practices.map((p, i) => {
@@ -3647,7 +3647,7 @@ function schedHTML() {
   }).join('') : '<div class="empty">この日の練習は、システムに登録されていません</div>';
   return `<div class="sec-h big">文章から練習予定を登録</div>
     <p class="pk tip">保護者に送った日程の文章を貼ってください(「11/2(月)19:00-21:00@会場」「11/21(土)--休み--」の形)。読み取った内容を確認してから登録します。</p>
-    <div style="display:grid;gap:6px"><label class="sr" for="sched-school">校舎</label><select id="sched-school">${schoolOpts}</select>
+    <div style="display:grid;gap:6px"><label class="sr" for="sched-school">所属校</label><select id="sched-school">${schoolOpts}</select>
       <label class="sr" for="sched-text">予定の文章</label><textarea id="sched-text" rows="7" placeholder="【11月のトレーニング日程】&#10;11/2(月)19:00-21:00@会場&#10;11/21(土)--休み--">${esc(sched.text)}</textarea>
       <div><button type="button" class="btn primary" data-sched="parse">読み取る</button></div></div>
     ${planHTML}
@@ -3680,7 +3680,7 @@ document.addEventListener('click', async e => {
   const ta = document.getElementById('sched-text'); if (ta) sched.text = ta.value;
   try {
     if (b.dataset.sched === 'parse') {
-      if (!sched.schoolId) { toast('校舎を選んでください'); return; }
+      if (!sched.schoolId) { toast('所属校を選んでください'); return; }
       if (!sched.text.trim()) { toast('文章を貼り付けてください'); return; }
       const r = (await call('aiScheduleParse')({ schoolId: sched.schoolId, text: sched.text })).data;
       sched.plan = r.items; sched.planSchool = r.school; sched.planSchoolId = sched.schoolId; renderPanel();
