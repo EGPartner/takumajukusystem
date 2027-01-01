@@ -103,7 +103,7 @@ function goSchool(id){ window.location.href = basePath() + 'school.html?school='
 function showDestinations(isHQ, schoolIds, names){
   const listEl = document.getElementById('branch-list');
   const parts = [];
-  if (isHQ) parts.push('<button type="button" class="branch-btn" data-hq="1">管理者ページ(全校舎)</button>');
+  if (isHQ) parts.push('<button type="button" class="branch-btn" data-hq="1">管理者ページ(全所属校)</button>');
   schoolIds.forEach(id => {
     parts.push('<button type="button" class="branch-btn" data-id="' + escAttr(id) + '">' + escAttr(names[id] || id) + '</button>');
   });
