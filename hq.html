@@ -141,7 +141,7 @@
     <img src="icon-192.png" alt="" style="width:40px;height:40px;border-radius:11px;flex:none;display:block;">
     <div>
       <h1>タクマ塾管理システム</h1>
-      <p>全校舎の統合管理(システム管理者・運用管理者専用)</p>
+      <p>全所属校の統合管理(システム管理者・運用管理者専用)</p>
     </div>
   </header>
 
@@ -178,21 +178,21 @@
       <button class="tab-btn" data-tab="students">塾生</button>
       <button class="tab-btn" data-tab="worklog">出勤</button>
       <button class="tab-btn" data-tab="staff">スタッフ一覧</button>
-      <button class="tab-btn" data-tab="schools">校舎管理</button>
+      <button class="tab-btn" data-tab="schools">所属校管理</button>
       <a class="ai-hq-link" href="ai-hq.html">AI本部 →</a>
       <a class="ai-hq-link" style="background:#fff;color:#1C1C1C;" href="parent-menu.html" target="_blank" rel="noopener">保護者ページ ↗</a>
     </div>
 
     <div class="tab-panel active" id="tab-schedule">
       <div class="card">
-        <h2 style="font-size:15px;margin:0 0 4px;">統合スケジュール(全校舎)</h2>
-        <p class="status" style="margin-top:0;color:var(--text-muted);">今日から60日間の予定を、校舎をまたいでまとめて確認・編集できます。校舎ごとのページを行き来する必要はありません。</p>
+        <h2 style="font-size:15px;margin:0 0 4px;">統合スケジュール(全所属校)</h2>
+        <p class="status" style="margin-top:0;color:var(--text-muted);">今日から60日間の予定を、所属校をまたいでまとめて確認・編集できます。所属校ごとのページを行き来する必要はありません。</p>
         <div class="btn-row" style="margin-bottom:10px;">
           <button class="ghost-small hq-view-toggle active" id="hq-btn-view-list">一覧</button>
           <button class="ghost-small hq-view-toggle" id="hq-btn-view-grid">カレンダー</button>
         </div>
         <div class="btn-row" style="margin-bottom:12px;align-items:center;gap:12px;">
-          <select id="hq-schedule-filter" style="width:auto;flex:0 0 auto;padding:7px 10px;font-size:13px;"><option value="">全校舎を表示</option></select>
+          <select id="hq-schedule-filter" style="width:auto;flex:0 0 auto;padding:7px 10px;font-size:13px;"><option value="">全所属校を表示</option></select>
           <span id="hq-schedule-legend" style="display:inline-flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--text-secondary);"></span>
         </div>
         <div id="hq-calendar-list-view">
@@ -220,7 +220,7 @@
         <p class="status" id="hq-occ-hint" style="margin-top:0;color:var(--text-muted);">上の一覧から「編集」を押すと、ここに内容が表示されます。</p>
         <div id="hq-occ-editor" style="display:none;">
           <div class="row2">
-            <div class="field"><label>校舎</label><input type="text" id="hq-occ-school" disabled></div>
+            <div class="field"><label>所属校</label><input type="text" id="hq-occ-school" disabled></div>
             <div class="field"><label>日付</label><input type="text" id="hq-occ-date" disabled></div>
           </div>
           <div class="row2">
@@ -249,7 +249,7 @@
       <div class="card">
         <h2 style="font-size:15px;margin:0 0 4px;">単発予定を追加</h2>
         <div class="row2">
-          <div class="field"><label>校舎</label><select id="hq-new-occ-school"></select></div>
+          <div class="field"><label>所属校</label><select id="hq-new-occ-school"></select></div>
           <div class="field"><label>日付</label><input type="date" id="hq-new-occ-date"></div>
         </div>
         <div class="row2">
@@ -270,16 +270,16 @@
       </div>
 
       <div class="card">
-        <h2 style="font-size:15px;margin:0 0 4px;">定期パターン一覧(全校舎)</h2>
+        <h2 style="font-size:15px;margin:0 0 4px;">定期パターン一覧(全所属校)</h2>
         <p class="status" style="margin-top:0;color:var(--text-muted);">「終了日」を空欄のままにすると無期限で繰り返されます。学年が変わるタイミングなどで区切りたい場合は、終了日を指定し、新しいパターンを別途追加してください。</p>
         <div class="scroll-y" style="overflow-x:auto;">
           <table class="mini-table">
-            <thead><tr><th>校舎</th><th>曜日</th><th>時間</th><th>種別</th><th>開始日</th><th>終了日</th><th></th></tr></thead>
+            <thead><tr><th>所属校</th><th>曜日</th><th>時間</th><th>種別</th><th>開始日</th><th>終了日</th><th></th></tr></thead>
             <tbody id="hq-patterns-tbody"></tbody>
           </table>
         </div>
         <div class="row2" style="margin-top:12px;">
-          <div class="field"><label>新規パターンを追加する校舎</label><select id="hq-new-pattern-school"></select></div>
+          <div class="field"><label>新規パターンを追加する所属校</label><select id="hq-new-pattern-school"></select></div>
           <div class="field"><label>曜日</label>
             <select id="hq-new-pattern-weekday"><option value="0">日曜</option><option value="1">月曜</option><option value="2" selected>火曜</option><option value="3">水曜</option><option value="4">木曜</option><option value="5">金曜</option><option value="6">土曜</option></select>
           </div>
@@ -298,8 +298,8 @@
 
       <div class="card" style="border-color:var(--danger);">
         <h2 style="font-size:15px;margin:0 0 4px;color:var(--danger);">予定の一括削除(テストデータの整理用)</h2>
-        <p class="status" style="margin-top:0;color:var(--text-muted);">選んだ校舎の予定データを<b>完全に削除します。元に戻せません。</b>テスト入力の整理や、年度の切り替え時に使ってください。</p>
-        <div class="field"><label>対象の校舎</label><select id="hq-bulk-school"><option value="__all__">すべての校舎</option></select></div>
+        <p class="status" style="margin-top:0;color:var(--text-muted);">選んだ所属校の予定データを<b>完全に削除します。元に戻せません。</b>テスト入力の整理や、年度の切り替え時に使ってください。</p>
+        <div class="field"><label>対象の所属校</label><select id="hq-bulk-school"><option value="__all__">すべての所属校</option></select></div>
         <div class="checkbox-row"><input type="checkbox" id="hq-bulk-events" checked><label for="hq-bulk-events">単発予定・日別の変更(「この日を消す」の記録を含む)を削除</label></div>
         <div class="checkbox-row"><input type="checkbox" id="hq-bulk-patterns"><label for="hq-bulk-patterns">定期パターン(毎週の練習)も削除</label></div>
         <div class="btn-row"><button id="hq-btn-bulk-delete" style="width:auto;background:var(--danger);color:#fff;">一括削除を実行</button></div>
@@ -310,7 +310,7 @@
     <div class="tab-panel" id="tab-revenue">
       <div class="card">
         <div class="btn-row" style="justify-content:space-between;align-items:center;">
-          <h2 style="font-size:15px;margin:0;">売上の推移(全校舎)</h2>
+          <h2 style="font-size:15px;margin:0;">売上の推移(全所属校)</h2>
           <button class="ghost-small" id="hq-btn-reload-revenue">最新に更新</button>
         </div>
         <p class="status" style="margin-top:4px;color:var(--text-muted);">月謝(全員一律 8,000円)× 各月の在籍数(塾生リストの◼️)で計算しています。請求ベースの金額で、実際の入金額ではありません。</p>
@@ -335,7 +335,7 @@
         <div id="hq-rev-alerts"><div class="empty">読み込み中…</div></div>
       </div>
       <div class="card">
-        <h2 style="font-size:15px;margin:0 0 4px;">校舎別の在籍数と売上</h2>
+        <h2 style="font-size:15px;margin:0 0 4px;">所属校別の在籍数と売上</h2>
         <p class="status" style="margin-top:0;color:var(--text-muted);">各月の数字は在籍数です。▼は前月より減った月です。</p>
         <div id="hq-rev-table" class="scroll-y"></div>
       </div>
@@ -347,11 +347,11 @@
 
     <div class="tab-panel" id="tab-absence">
       <div class="card">
-        <h2 style="font-size:15px;margin:0 0 4px;">校舎別の状況</h2>
+        <h2 style="font-size:15px;margin:0 0 4px;">所属校別の状況</h2>
         <p class="status" style="margin-top:0;color:var(--text-muted);">「詳細」を押すと、その校の選手ごとの欠席回数が下に表示されます。</p>
         <div class="scroll-y" style="overflow-x:auto;">
           <table class="mini-table">
-            <thead><tr><th>校舎</th><th>未確認</th><th>直近30日</th><th></th></tr></thead>
+            <thead><tr><th>所属校</th><th>未確認</th><th>直近30日</th><th></th></tr></thead>
             <tbody id="hq-absence-summary-tbody"></tbody>
           </table>
         </div>
@@ -365,11 +365,11 @@
       </div>
 
       <div class="card">
-        <h2 style="font-size:15px;margin:0 0 4px;">欠席者名簿(全校舎・新しい順)</h2>
+        <h2 style="font-size:15px;margin:0 0 4px;">欠席者名簿(全所属校・新しい順)</h2>
         <p class="status" style="margin-top:0;color:var(--text-muted);">1行1件のシンプルな名簿です。内容を確認したら「確認」を押してください。行がグレーになります。</p>
         <div id="absence-list" class="scroll-y" style="overflow-x:auto;">
           <table class="mini-table" id="hq-absence-roster">
-            <thead><tr><th>欠席日</th><th>名前</th><th>学年</th><th>校舎</th><th>理由</th><th>備考</th><th></th></tr></thead>
+            <thead><tr><th>欠席日</th><th>名前</th><th>学年</th><th>所属校</th><th>理由</th><th>備考</th><th></th></tr></thead>
             <tbody id="absence-list-tbody"><tr><td colspan="7" class="status">読み込み中…</td></tr></tbody>
           </table>
           <div id="absence-list-empty" class="empty" style="display:none;">欠席連絡はまだありません。</div>
@@ -378,8 +378,8 @@
 
       <div class="card" style="border-color:var(--danger);">
         <h2 style="font-size:15px;margin:0 0 4px;color:var(--danger);">欠席連絡の一括削除(テストデータの整理用)</h2>
-        <p class="status" style="margin-top:0;color:var(--text-muted);">選んだ校舎の欠席連絡を<b>完全に削除します。元に戻せません。</b>削除すると欠席履歴の集計からも消えます。</p>
-        <div class="field"><label>対象の校舎</label><select id="hq-bulk-absence-school"><option value="__all__">すべての校舎</option></select></div>
+        <p class="status" style="margin-top:0;color:var(--text-muted);">選んだ所属校の欠席連絡を<b>完全に削除します。元に戻せません。</b>削除すると欠席履歴の集計からも消えます。</p>
+        <div class="field"><label>対象の所属校</label><select id="hq-bulk-absence-school"><option value="__all__">すべての所属校</option></select></div>
         <div class="checkbox-row"><input type="checkbox" id="hq-bulk-absence-acked-only" checked><label for="hq-bulk-absence-acked-only">確認済みのものだけを削除する(未確認は残す)</label></div>
         <div class="btn-row"><button id="hq-btn-bulk-delete-absence" style="width:auto;background:var(--danger);color:#fff;">一括削除を実行</button></div>
         <p class="status" id="hq-bulk-absence-status"></p>
@@ -394,20 +394,20 @@
       </div>
       <div class="card">
         <div class="btn-row" style="justify-content:space-between;align-items:center;">
-          <h2 style="font-size:15px;margin:0;">塾生サマリー(全校舎)</h2>
+          <h2 style="font-size:15px;margin:0;">塾生サマリー(全所属校)</h2>
           <button class="ghost-small" id="hq-btn-reload-students">最新に更新</button>
         </div>
         <p class="status" style="margin-top:4px;color:var(--text-muted);">今月在籍している塾生の集計です。名簿の編集は各校の管理画面(「開く」)から行ってください。</p>
         <div class="kpi-row">
           <div class="kpi-box"><div class="k">全校の在籍数(今月)</div><div class="v" id="hq-students-total">-</div></div>
-          <div class="kpi-box"><div class="k">校舎数</div><div class="v" id="hq-students-schools">-</div></div>
+          <div class="kpi-box"><div class="k">所属校数</div><div class="v" id="hq-students-schools">-</div></div>
         </div>
       </div>
       <div class="card">
         <div class="btn-row" style="justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <h2 style="font-size:15px;margin:0;" id="hq-students-list-title">校舎別の在籍数</h2>
+          <h2 style="font-size:15px;margin:0;" id="hq-students-list-title">所属校別の在籍数</h2>
           <span style="display:flex;gap:8px;">
-            <button class="ghost-small hq-view-toggle active" id="hq-students-view-by-school">校舎別</button>
+            <button class="ghost-small hq-view-toggle active" id="hq-students-view-by-school">所属校別</button>
             <button class="ghost-small hq-view-toggle" id="hq-students-view-all">全校一覧</button>
           </span>
         </div>
@@ -428,13 +428,13 @@
     <div class="tab-panel" id="tab-worklog">
       <div class="card">
         <div class="btn-row" style="justify-content:space-between;align-items:center;">
-          <h2 style="font-size:15px;margin:0;">スタッフの出勤集計(全校舎)</h2>
+          <h2 style="font-size:15px;margin:0;">スタッフの出勤集計(全所属校)</h2>
           <span style="display:flex;gap:8px;align-items:center;">
             <input type="month" id="hq-wl-month" style="width:auto;padding:6px 10px;font-size:13px;">
             <button class="ghost-small" id="hq-btn-wl-reload">再読み込み</button>
           </span>
         </div>
-        <p class="status" style="margin-top:4px;color:var(--text-muted);">スタッフが記録した出勤を、校舎をまたいで集計します。掛け持ちの方は校舎別の内訳も表示されます。</p>
+        <p class="status" style="margin-top:4px;color:var(--text-muted);">スタッフが記録した出勤を、所属校をまたいで集計します。掛け持ちの方は所属校別の内訳も表示されます。</p>
         <div class="kpi-row">
           <div class="kpi-box"><div class="k">のべ出勤回数</div><div class="v" id="hq-wl-total">-</div></div>
           <div class="kpi-box"><div class="k">合計時間</div><div class="v" id="hq-wl-hours">-</div></div>
@@ -447,13 +447,13 @@
         </div>
         <div class="scroll-y" style="overflow-x:auto;">
           <table class="mini-table">
-            <thead><tr><th>スタッフ</th><th>校舎</th><th>回数</th><th>時間</th></tr></thead>
+            <thead><tr><th>スタッフ</th><th>所属校</th><th>回数</th><th>時間</th></tr></thead>
             <tbody id="hq-wl-tbody"><tr><td colspan="4" class="status">月を選ぶと集計します。</td></tr></tbody>
           </table>
         </div>
       </div>
       <div class="card">
-        <h2 style="font-size:15px;margin:0 0 4px;">立て替え経費の精算(全校舎)</h2>
+        <h2 style="font-size:15px;margin:0 0 4px;">立て替え経費の精算(全所属校)</h2>
         <p class="status" style="margin-top:0;color:var(--text-muted);">スタッフが出勤記録時に申告した経費の立て替えです。実際に支払ったら「精算済みにする」を押してください。</p>
         <div class="kpi-row">
           <div class="kpi-box"><div class="k">選択月の立て替え合計</div><div class="v" id="hq-expense-total">-</div></div>
@@ -465,7 +465,7 @@
         <p class="status" style="margin-top:4px;color:var(--text-muted);">画像だけを削除します(立て替え額・精算状態の記録は残ります)。経理上まだ必要な領収書は削除しないようご注意ください。</p>
         <div class="scroll-y" style="overflow-x:auto;margin-top:8px;">
           <table class="mini-table">
-            <thead><tr><th><input type="checkbox" id="hq-expense-select-all"></th><th>校舎</th><th>日付</th><th>スタッフ</th><th>金額</th><th>領収書</th><th>状態</th><th></th></tr></thead>
+            <thead><tr><th><input type="checkbox" id="hq-expense-select-all"></th><th>所属校</th><th>日付</th><th>スタッフ</th><th>金額</th><th>領収書</th><th>状態</th><th></th></tr></thead>
             <tbody id="hq-expense-tbody"><tr><td colspan="8" class="status">月を選ぶと集計します。</td></tr></tbody>
           </table>
         </div>
@@ -474,10 +474,10 @@
     <div class="tab-panel" id="tab-staff">
       <div class="card">
         <div class="btn-row" style="justify-content:space-between;align-items:center;">
-          <h2 style="font-size:15px;margin:0;">スタッフ一覧(全校舎)</h2>
+          <h2 style="font-size:15px;margin:0;">スタッフ一覧(全所属校)</h2>
           <button class="ghost-small" id="hq-btn-reload-staff">最新に更新</button>
         </div>
-        <p class="status" style="margin-top:4px;color:var(--text-muted);">各校舎に登録されているスタッフ・校舎管理者のアカウントを、校舎をまたいで一覧表示します。氏名はこの画面から直接入力・修正できます。運用管理者・システム管理者自身のログイン状況はここには含まれません。</p>
+        <p class="status" style="margin-top:4px;color:var(--text-muted);">各所属校に登録されているスタッフ・所属校管理者のアカウントを、所属校をまたいで一覧表示します。氏名はこの画面から直接入力・修正できます。運用管理者・システム管理者自身のログイン状況はここには含まれません。</p>
         <div class="kpi-row">
           <div class="kpi-box"><div class="k">登録アカウント数</div><div class="v" id="hq-staff-total">-</div></div>
           <div class="kpi-box"><div class="k">ログイン実績あり</div><div class="v" id="hq-staff-logged-in">-</div></div>
@@ -491,31 +491,31 @@
         </div>
         <div class="scroll-y" style="overflow-x:auto;">
           <table class="mini-table">
-            <thead><tr><th>校舎</th><th>氏名</th><th>メールアドレス</th><th>役割</th><th>発行</th><th>最終ログイン</th></tr></thead>
+            <thead><tr><th>所属校</th><th>氏名</th><th>メールアドレス</th><th>役割</th><th>発行</th><th>最終ログイン</th></tr></thead>
             <tbody id="hq-staff-tbody"><tr><td colspan="6" class="status">「スタッフ一覧」タブを開くと読み込みます。</td></tr></tbody>
           </table>
         </div>
         <p class="status" id="hq-staff-edit-status" style="margin-top:10px;min-height:16px;"></p>
-        <p class="status" style="margin-top:0;color:var(--text-muted);">氏名の欄に入力してフォーカスを外す(Tabキーや他の場所をクリック)と自動で保存されます。メールアドレス・役割・削除は各校の設定画面、または「校舎管理」タブの発行フォームから行ってください。「最終ログイン」は今回の機能追加以降にログインした分から記録されます。それより前の利用履歴は反映されません。</p>
+        <p class="status" style="margin-top:0;color:var(--text-muted);">氏名の欄に入力してフォーカスを外す(Tabキーや他の場所をクリック)と自動で保存されます。メールアドレス・役割・削除は各校の設定画面、または「所属校管理」タブの発行フォームから行ってください。「最終ログイン」は今回の機能追加以降にログインした分から記録されます。それより前の利用履歴は反映されません。</p>
       </div>
     </div>
     <div class="tab-panel" id="tab-schools">
       <div class="card">
-        <h2 style="font-size:15px;margin:0 0 12px;">校舎一覧</h2>
+        <h2 style="font-size:15px;margin:0 0 12px;">所属校一覧</h2>
         <div id="school-list" class="scroll-y"><div class="empty">読み込み中…</div></div>
       </div>
       <div class="card" id="add-school-section" style="display:none;">
-        <h2 style="font-size:15px;margin:0 0 4px;">新しい校舎を追加</h2>
-        <p class="status" style="margin-top:0;color:var(--text-muted);">校舎の追加は「大元の情報」の変更にあたるため、システム管理者のみが行えます。校舎IDは半角英数字とハイフンのみ(例: nara)。あとで変更できません。</p>
-        <div class="field"><label for="new-name">校舎名</label><input type="text" id="new-name" placeholder="例: タクマ塾奈良校"></div>
-        <div class="field"><label for="new-id">校舎ID</label><input type="text" id="new-id" placeholder="例: nara"></div>
+        <h2 style="font-size:15px;margin:0 0 4px;">新しい所属校を追加</h2>
+        <p class="status" style="margin-top:0;color:var(--text-muted);">所属校の追加は「大元の情報」の変更にあたるため、システム管理者のみが行えます。所属校IDは半角英数字とハイフンのみ(例: nara)。あとで変更できません。</p>
+        <div class="field"><label for="new-name">所属校名</label><input type="text" id="new-name" placeholder="例: タクマ塾奈良校"></div>
+        <div class="field"><label for="new-id">所属校ID</label><input type="text" id="new-id" placeholder="例: nara"></div>
         <div class="btn-row"><button class="primary" id="btn-add-school">追加する</button></div>
         <p class="status" id="add-status"></p>
       </div>
 
       <div class="card">
         <h2 style="font-size:15px;margin:0 0 4px;">保護者用URL(全校共通)</h2>
-        <p class="status" style="margin-top:0;color:var(--text-muted);">保護者への案内は<b>「保護者メニュー」のURL1本でOK</b>です。メニューから欠席連絡・活動予定に進めます。校舎はページ内で保護者ご自身に選んでいただく仕組みのため、全校で同じURLを使えます。</p>
+        <p class="status" style="margin-top:0;color:var(--text-muted);">保護者への案内は<b>「保護者メニュー」のURL1本でOK</b>です。メニューから欠席連絡・活動予定に進めます。所属校はページ内で保護者ご自身に選んでいただく仕組みのため、全校で同じURLを使えます。</p>
         <div class="field"><label for="hq-url-menu">保護者メニュー(これを案内する)</label>
           <div class="btn-row" style="flex-wrap:nowrap;">
             <input type="text" id="hq-url-menu" readonly style="flex:1 1 auto;">
@@ -547,7 +547,7 @@
           </div>
           <div class="scroll-y" style="overflow-x:auto;">
             <table class="mini-table">
-              <thead><tr><th>入力された塾生名</th><th>校舎</th><th>申請日</th><th></th></tr></thead>
+              <thead><tr><th>入力された塾生名</th><th>所属校</th><th>申請日</th><th></th></tr></thead>
               <tbody id="hq-pending-tbody"><tr><td colspan="4" class="status">読み込み中…</td></tr></tbody>
             </table>
           </div>
@@ -556,7 +556,7 @@
           <strong style="font-size:13px;">利用中の閲覧者 <span id="hq-viewers-count" style="color:var(--text-muted);font-weight:600;"></span></strong>
           <div class="scroll-y" style="overflow-x:auto;">
             <table class="mini-table">
-              <thead><tr><th>塾生名</th><th>校舎</th><th>登録日</th><th></th></tr></thead>
+              <thead><tr><th>塾生名</th><th>所属校</th><th>登録日</th><th></th></tr></thead>
               <tbody id="hq-viewers-tbody"><tr><td colspan="4" class="status">読み込み中…</td></tr></tbody>
             </table>
           </div>
@@ -566,7 +566,7 @@
 
       <div class="card" id="hqadmin-manage-section" style="display:none;">
         <h2 style="font-size:15px;margin:0 0 4px;">運用管理者</h2>
-        <p class="status" style="margin-top:0;color:var(--text-muted);">全校舎の統合スケジュール・欠席連絡・校舎管理ができる権限です。追加・削除はシステム管理者のみ行えます。「削除」はアクセス権のみ外し、ログインアカウント自体は残ります。</p>
+        <p class="status" style="margin-top:0;color:var(--text-muted);">全所属校の統合スケジュール・欠席連絡・所属校管理ができる権限です。追加・削除はシステム管理者のみ行えます。「削除」はアクセス権のみ外し、ログインアカウント自体は残ります。</p>
         <div style="overflow-x:auto;">
           <table class="mini-table">
             <thead><tr><th>メールアドレス</th><th>発行者・発行日</th><th></th></tr></thead>
@@ -577,7 +577,7 @@
 
       <div class="card">
         <h2 style="font-size:15px;margin:0 0 4px;">全校の予定に表示する担当者</h2>
-        <p class="status" style="margin-top:0;color:var(--text-muted);">代表など<b>すべての校舎を回る方</b>の氏名を登録します。ここに入れておくと、どの校舎の予定でも担当者の候補に出ます。新しい校舎が増えたときも自動で反映されます。<br>※これは名前を候補に出すためだけの設定で、ログイン権限とは関係ありません。</p>
+        <p class="status" style="margin-top:0;color:var(--text-muted);">代表など<b>すべての所属校を回る方</b>の氏名を登録します。ここに入れておくと、どの所属校の予定でも担当者の候補に出ます。新しい所属校が増えたときも自動で反映されます。<br>※これは名前を候補に出すためだけの設定で、ログイン権限とは関係ありません。</p>
         <div id="common-staff-list" class="scroll-y" style="margin-bottom:10px;"><div class="empty">読み込み中…</div></div>
         <div class="btn-row" style="flex-wrap:nowrap;">
           <input type="text" id="new-common-staff" placeholder="例: タクマ代表" style="flex:1 1 auto;">
@@ -604,9 +604,9 @@
           <select id="new-account-role"></select>
         </div>
         <div class="field" id="new-account-school-field" style="display:none;">
-          <label>担当する校舎(複数選べます)</label>
+          <label>担当する所属校(複数選べます)</label>
           <div id="new-account-schools" class="check-list"></div>
-          <p class="status" style="margin:6px 0 0;color:var(--text-muted);">選んだ校舎すべてで同じ権限になります。複数選ぶと、その方はログイン時にどの校舎を開くか選べるようになります。</p>
+          <p class="status" style="margin:6px 0 0;color:var(--text-muted);">選んだ所属校すべてで同じ権限になります。複数選ぶと、その方はログイン時にどの所属校を開くか選べるようになります。</p>
         </div>
         <p class="status" id="new-account-desc" style="margin-top:0;padding:9px 11px;border-radius:8px;background:var(--accent-bg);color:var(--accent-dark);"></p>
         <div class="row2">
@@ -681,7 +681,7 @@ let currentUser = null;
 let isSystemAdminUser = false;
 let schoolsMap = {};
 
-// 校舎ごとの識別色。schoolsArr の並び順で安定的に割り当てる
+// 所属校ごとの識別色。schoolsArr の並び順で安定的に割り当てる
 const SCHOOL_COLOR_PALETTE = ['#0FB8C4','#E4732D','#7A63D8','#2D9E5B','#D8547C','#B58A1F','#4A7DDB','#6B7F2E'];
 let hqScheduleFilter = '';
 function schoolColor(academyId){
@@ -803,14 +803,14 @@ function renderHQStudents(){
         <a class="link-btn" href="${escAttr(url)}" target="_blank" rel="noopener">開く</a>
       </div>
     </div>`;
-  }).join('') || '<div class="empty">校舎がありません。</div>';
+  }).join('') || '<div class="empty">所属校がありません。</div>';
   document.getElementById('hq-students-total').innerHTML = total + '<small> 名</small>';
   document.getElementById('hq-students-schools').innerHTML = schoolsArr.length + '<small> 校</small>';
   renderHQRoster();
   renderHQStudentsAll();
 }
 
-// ---- 全校一覧ビュー(氏名・学年・校舎・加入状況を1枚のテーブルで) ----
+// ---- 全校一覧ビュー(氏名・学年・所属校・加入状況を1枚のテーブルで) ----
 let hqStudentsView = 'bySchool';
 
 function renderHQStudentsAll(){
@@ -829,7 +829,7 @@ function renderHQStudentsAll(){
     el.innerHTML = '<div class="empty">' + (filter ? '該当する塾生がいません。' : '塾生が登録されていません。') + '</div>';
     return;
   }
-  el.innerHTML = '<table class="mini-table"><thead><tr><th>氏名</th><th>学年</th><th>校舎</th><th>加入状況</th></tr></thead><tbody>'
+  el.innerHTML = '<table class="mini-table"><thead><tr><th>氏名</th><th>学年</th><th>所属校</th><th>加入状況</th></tr></thead><tbody>'
     + rows.map(r => {
       const active = isActiveThisMonth(r.st);
       return '<tr style="' + (active ? '' : 'opacity:0.45;') + '">'
@@ -847,7 +847,7 @@ function setHQStudentsView(v){
   document.getElementById('hq-students-view-all').classList.toggle('active', v === 'all');
   document.getElementById('hq-students-summary').style.display = v === 'bySchool' ? '' : 'none';
   document.getElementById('hq-students-all-view').style.display = v === 'all' ? 'block' : 'none';
-  document.getElementById('hq-students-list-title').textContent = v === 'bySchool' ? '校舎別の在籍数' : '全校の塾生一覧';
+  document.getElementById('hq-students-list-title').textContent = v === 'bySchool' ? '所属校別の在籍数' : '全校の塾生一覧';
   if (v === 'all') renderHQStudentsAll();
   renderHQRoster();
 }
@@ -889,7 +889,7 @@ document.getElementById('hq-students-summary').addEventListener('click', (e) => 
 document.getElementById('hq-btn-reload-students').addEventListener('click', () => loadHQStudents(true));
 
 // ---- 売上タブ(月謝 × 各月の在籍数。塾生タブと同じ在籍データを使う) ----
-const HQ_TUITION = 8000; // 月謝(全校舎・全員一律)
+const HQ_TUITION = 8000; // 月謝(全所属校・全員一律)
 const HQ_REV_MAX_MONTHS = 24;
 let hqRevData = null;
 
@@ -969,7 +969,7 @@ function renderHQRevenue(){
   }).join('');
   document.getElementById('hq-rev-axis').innerHTML = months.map(k => '<span>' + hqMonthShort(k) + '</span>').join('');
 
-  // 要確認: 在籍が減った校舎、今月の◼️の付け忘れの疑い
+  // 要確認: 在籍が減った所属校、今月の◼️の付け忘れの疑い
   const alerts = [];
   if (n > 1){
     bySchool.forEach(s => {
@@ -983,10 +983,10 @@ function renderHQRevenue(){
   }
   document.getElementById('hq-rev-alerts').innerHTML = alerts.length
     ? alerts.map(a => '<div class="rev-alert"><span class="ic">!</span><span>' + a + '</span></div>').join('')
-    : '<div class="rev-alert ok"><span class="ic">✓</span><span>' + (n > 1 ? '前月より在籍が減った校舎はありません。' : '比較できる前月のデータがまだありません。') + '</span></div>';
+    : '<div class="rev-alert ok"><span class="ic">✓</span><span>' + (n > 1 ? '前月より在籍が減った所属校はありません。' : '比較できる前月のデータがまだありません。') + '</span></div>';
 
-  // 校舎別テーブル(在籍数の推移 + 今月の売上と前月比)
-  const head = '<tr><th>校舎</th>' + months.map(k => '<th class="num">' + hqMonthShort(k) + '</th>').join('')
+  // 所属校別テーブル(在籍数の推移 + 今月の売上と前月比)
+  const head = '<tr><th>所属校</th>' + months.map(k => '<th class="num">' + hqMonthShort(k) + '</th>').join('')
     + '<th class="num">今月の売上</th><th class="num">前月比</th></tr>';
   const cell = (counts, i) => {
     const down = i > 0 && counts[i] < counts[i - 1];
@@ -1057,7 +1057,7 @@ document.getElementById('hq-enrollment-list').addEventListener('click', async (e
   }
 });
 
-// ---- スタッフ一覧タブ(全校舎横断・閲覧専用) ----
+// ---- スタッフ一覧タブ(全所属校横断・閲覧専用) ----
 let hqStaffOverview = [];
 async function loadHQStaffOverview(){
   const tbody = document.getElementById('hq-staff-tbody');
@@ -1074,7 +1074,7 @@ async function loadHQStaffOverview(){
           schoolName: s.name,
           name: (data.name || '').trim(),
           email: data.email || d.id,
-          roleLabel: data.role === 'admin' ? '校舎管理者' : 'スタッフ',
+          roleLabel: data.role === 'admin' ? '所属校管理者' : 'スタッフ',
           issued: issuedLabel(data),
           lastLoginAt: data.lastLoginAt || null
         });
@@ -1140,18 +1140,18 @@ document.getElementById('btn-add-school').addEventListener('click', async () => 
   const statusEl = document.getElementById('add-status');
   const name = document.getElementById('new-name').value.trim();
   const id = document.getElementById('new-id').value.trim();
-  if (!name || !id){ statusEl.style.color = 'var(--danger)'; statusEl.textContent = '校舎名と校舎IDの両方を入力してください。'; return; }
-  if (!/^[a-z0-9-]+$/.test(id)){ statusEl.style.color = 'var(--danger)'; statusEl.textContent = '校舎IDは半角英数字とハイフンのみで入力してください。'; return; }
+  if (!name || !id){ statusEl.style.color = 'var(--danger)'; statusEl.textContent = '所属校名と所属校IDの両方を入力してください。'; return; }
+  if (!/^[a-z0-9-]+$/.test(id)){ statusEl.style.color = 'var(--danger)'; statusEl.textContent = '所属校IDは半角英数字とハイフンのみで入力してください。'; return; }
   statusEl.style.color = 'var(--text-secondary)';
   statusEl.textContent = '登録しています…';
   try {
     const existing = await schoolsRef.doc(id).get();
-    if (existing.exists){ statusEl.style.color = 'var(--danger)'; statusEl.textContent = 'この校舎IDはすでに使われています。'; return; }
+    if (existing.exists){ statusEl.style.color = 'var(--danger)'; statusEl.textContent = 'この所属校IDはすでに使われています。'; return; }
     await schoolsRef.doc(id).set({ name, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
     await db.collection('academies').doc(id).collection('staff').doc(currentUser.uid).set({ role:'admin', email: currentUser.email, uid: currentUser.uid });
     db.collection('staffIndex').doc(currentUser.uid).set({ academyId: id }).catch(e => console.error(e));
     statusEl.style.color = 'var(--accent-dark)';
-    statusEl.textContent = '✓ 登録しました。ご自身がこの校舎の管理者として設定されています。';
+    statusEl.textContent = '✓ 登録しました。ご自身がこの所属校の管理者として設定されています。';
     document.getElementById('new-name').value = '';
     document.getElementById('new-id').value = '';
     await loadSchools();
@@ -1221,11 +1221,11 @@ document.getElementById('hqadmin-tbody').addEventListener('click', async (e) => 
 // 自分より弱い権限しか発行できない。運用管理者の発行はシステム管理者のみ。
 const ACCOUNT_ROLES = {
   hqAdmin:      { label:'運用管理者(全校の管理)',   needsSchool:false, systemAdminOnly:true,
-                  desc:'全校舎の統合スケジュール・欠席連絡・塾生・校舎管理ができます。収支設定も全校で編集できます。' },
-  schoolAdmin:  { label:'校舎管理者(塾長)',        needsSchool:true,  systemAdminOnly:false,
-                  desc:'選んだ校舎の収支・単価設定・スタッフ管理ができます。他の校舎は見られません。' },
+                  desc:'全所属校の統合スケジュール・欠席連絡・塾生・所属校管理ができます。収支設定も全校で編集できます。' },
+  schoolAdmin:  { label:'所属校管理者(塾長)',        needsSchool:true,  systemAdminOnly:false,
+                  desc:'選んだ所属校の収支・単価設定・スタッフ管理ができます。他の所属校は見られません。' },
   schoolStaff:  { label:'スタッフ',                needsSchool:true,  systemAdminOnly:false,
-                  desc:'選んだ校舎の欠席連絡・カレンダー・塾生の記録ができます。収支や設定は見られません。' }
+                  desc:'選んだ所属校の欠席連絡・カレンダー・塾生の記録ができます。収支や設定は見られません。' }
 };
 
 function populateAccountRoleSelect(){
@@ -1244,7 +1244,7 @@ function updateAccountRoleUI(){
   document.getElementById('new-account-desc').textContent = 'この権限でできること: ' + role.desc;
 }
 
-// チェックされた担当校舎のID一覧
+// チェックされた担当所属校のID一覧
 function selectedAccountSchools(){
   return Array.from(document.querySelectorAll('#new-account-schools input:checked')).map(el => el.value);
 }
@@ -1268,7 +1268,7 @@ document.getElementById('btn-issue-account').addEventListener('click', async () 
   const fail = (msg) => { statusEl.style.color = 'var(--danger)'; statusEl.textContent = msg; };
   if (!role) return fail('権限を選んでください。');
   if (role.systemAdminOnly && !isSystemAdminUser) return fail('この権限を発行できるのはシステム管理者だけです。');
-  if (role.needsSchool && academyIds.length === 0) return fail('担当する校舎を1つ以上選んでください。');
+  if (role.needsSchool && academyIds.length === 0) return fail('担当する所属校を1つ以上選んでください。');
   if (!email || !password) return fail('メールアドレスとパスワードの両方を入力してください。');
   if (password.length < 6) return fail('パスワードは6文字以上にしてください。');
   statusEl.style.color = 'var(--text-secondary)';
@@ -1287,7 +1287,7 @@ document.getElementById('btn-issue-account').addEventListener('click', async () 
       where = '運用管理者';
       loadHQAdmins();
     } else {
-      // 選んだ校舎ごとにスタッフ登録を作る。複数校に登録すると、本人はログイン時に開く校舎を選べる
+      // 選んだ所属校ごとにスタッフ登録を作る。複数校に登録すると、本人はログイン時に開く所属校を選べる
       const staffRole = roleKey === 'schoolAdmin' ? 'admin' : 'staff';
       const results = await Promise.allSettled(academyIds.map(id =>
         db.collection('academies').doc(id).collection('staff').doc(newUid)
@@ -1298,12 +1298,12 @@ document.getElementById('btn-issue-account').addEventListener('click', async () 
       if (okIds.length) await db.collection('staffIndex').doc(newUid).set({ academyId: okIds[0] }).catch(e => console.error(e));
       const ngIds = academyIds.filter((id, i) => results[i].status === 'rejected');
       if (okIds.length === 0){
-        return fail('アカウントは作成されましたが、校舎への登録に失敗しました。もう一度「発行する」を押すとエラーになるため、システム管理者にご相談ください。');
+        return fail('アカウントは作成されましたが、所属校への登録に失敗しました。もう一度「発行する」を押すとエラーになるため、システム管理者にご相談ください。');
       }
-      where = okIds.map(schoolNameFor).join('・') + 'の' + (staffRole === 'admin' ? '校舎管理者' : 'スタッフ');
+      where = okIds.map(schoolNameFor).join('・') + 'の' + (staffRole === 'admin' ? '所属校管理者' : 'スタッフ');
       if (ngIds.length > 0){
         statusEl.style.color = 'var(--warn, #A96F10)';
-        statusEl.textContent = '△ ' + email + ' さんを' + where + 'として発行しましたが、' + ngIds.map(schoolNameFor).join('・') + 'への登録に失敗しました。校舎管理の一覧でご確認ください。';
+        statusEl.textContent = '△ ' + email + ' さんを' + where + 'として発行しましたが、' + ngIds.map(schoolNameFor).join('・') + 'への登録に失敗しました。所属校管理の一覧でご確認ください。';
         document.getElementById('new-account-email').value = '';
         document.getElementById('new-account-password').value = '';
         return;
@@ -1335,9 +1335,9 @@ async function loadSchools(){
   schoolsArr = snap.docs.map(d => ({ id:d.id, name: d.data().name || d.id, hiddenFromParents: !!d.data().hiddenFromParents }));
   schoolsArr.forEach(s => { schoolsMap[s.id] = s.name; });
 
-  // 校舎一覧の表示は、他の処理より先に・独立して確実に行う
+  // 所属校一覧の表示は、他の処理より先に・独立して確実に行う
   if (snap.empty){
-    container.innerHTML = '<div class="empty">まだ校舎が登録されていません。</div>';
+    container.innerHTML = '<div class="empty">まだ所属校が登録されていません。</div>';
   } else {
     try {
       const base = window.location.origin + window.location.pathname.replace(/hq\.html$/, '');
@@ -1357,7 +1357,7 @@ async function loadSchools(){
             <div class="school-meta">ID: ${escAttr(doc.id)} ／ 今月の在籍: ${count}名</div>
             <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text-secondary);margin-top:4px;cursor:pointer;">
               <input type="checkbox" data-toggle-hidden-parents="${escAttr(doc.id)}" ${hidden ? 'checked' : ''} style="width:auto;margin:0;">
-              保護者ページ(欠席連絡・活動予定・校舎選択)から非表示にする
+              保護者ページ(欠席連絡・活動予定・所属校選択)から非表示にする
             </label>
           </div>
           <a class="link-btn" href="${escAttr(url)}" target="_blank" rel="noopener">開く</a>
@@ -1365,20 +1365,20 @@ async function loadSchools(){
       }));
       container.innerHTML = rows.join('');
     } catch(e){
-      container.innerHTML = '<div class="empty">校舎一覧の表示に失敗しました: ' + escAttr(e.message) + '</div>';
+      container.innerHTML = '<div class="empty">所属校一覧の表示に失敗しました: ' + escAttr(e.message) + '</div>';
       console.error('school-list render failed', e);
     }
   }
 
-  // 以下は付随的な処理。ここでのエラーが校舎一覧の表示を妨げないよう、個別に保護する
+  // 以下は付随的な処理。ここでのエラーが所属校一覧の表示を妨げないよう、個別に保護する
   try { populateSchoolSelects(); } catch(e){ console.error('populateSchoolSelects failed', e); }
   try { renderHQCalendarList(); } catch(e){ console.error('renderHQCalendarList failed', e); }
   try { renderHQPatternsTable(); } catch(e){ console.error('renderHQPatternsTable failed', e); }
   try { loadStaffNames(); } catch(e){ console.error('loadStaffNames failed', e); }
 }
 
-// 校舎を削除せずに、保護者向け3ページ(保護者メニュー・欠席連絡・活動予定)の選択肢からだけ外す。
-// 統合・移転などで使わなくなった校舎を、データを残したまま安全に隠すための機能。
+// 所属校を削除せずに、保護者向け3ページ(保護者メニュー・欠席連絡・活動予定)の選択肢からだけ外す。
+// 統合・移転などで使わなくなった所属校を、データを残したまま安全に隠すための機能。
 async function handleToggleHiddenFromParents(e){
   const academyId = e.target.dataset.toggleHiddenParents;
   if (!academyId) return;
@@ -1404,7 +1404,7 @@ function attachAbsenceListeners(){
   const listTbody = document.getElementById('absence-list-tbody');
   const summaryTbody = document.getElementById('hq-absence-summary-tbody');
   if (schoolsArr.length === 0){
-    listTbody.innerHTML = '<tr><td colspan="7" class="status">校舎が登録されていません。</td></tr>';
+    listTbody.innerHTML = '<tr><td colspan="7" class="status">所属校が登録されていません。</td></tr>';
     summaryTbody.innerHTML = '';
     return;
   }
@@ -1430,7 +1430,7 @@ function detachAbsenceListeners(){
 }
 
 function renderHQAbsenceSummary(){
-  // 校舎管理タブの校舎一覧にも未確認バッジを反映する(気になる校舎を開く導線を短くするため)
+  // 所属校管理タブの所属校一覧にも未確認バッジを反映する(気になる所属校を開く導線を短くするため)
   schoolsArr.forEach(s => {
     const el = document.querySelector('[data-school-absence-badge="' + s.id + '"]');
     if (el){
@@ -1456,7 +1456,7 @@ function renderHQAbsenceSummary(){
       <td>${recent30}件</td>
       <td><button class="ghost-small" ${btnAttr}="${escAttr(s.id)}">${btnLabel}</button></td>
     </tr>`;
-  }).join('') || '<tr><td colspan="4" class="status">校舎がありません</td></tr>';
+  }).join('') || '<tr><td colspan="4" class="status">所属校がありません</td></tr>';
 }
 
 function renderHQAbsenceList(){
@@ -1665,7 +1665,7 @@ function renderHQCalGrid(){
   for (let day = 1; day <= daysInMonth; day++){
     const dateStr = hqCalViewYear + '-' + pad(hqCalViewMonth+1) + '-' + pad(day);
     const occ = occurrencesForAllDate(dateStr);
-    // 校舎色のテキストタグで表示。列をminmax(0,1fr)にしてあるため、入り切らない文字は「…」で省略され見切れない
+    // 所属校色のテキストタグで表示。列をminmax(0,1fr)にしてあるため、入り切らない文字は「…」で省略され見切れない
     const MAX_TAGS = 3;
     const tags = occ.slice(0, MAX_TAGS).map(o => {
       const shortName = schoolNameFor(o.academyId).replace(/^タクマ塾/, '');
@@ -1739,7 +1739,7 @@ async function handleHQCalRowClick(e){
 document.getElementById('hq-cal-day-detail').addEventListener('click', handleHQCalRowClick);
 
 function populateSchoolSelects(){
-  // 「保護者ページから非表示」にした校舎は、本部画面の各種選択肢からも外す(データは残したまま、UI上だけ隠す)。
+  // 「保護者ページから非表示」にした所属校は、本部画面の各種選択肢からも外す(データは残したまま、UI上だけ隠す)。
   const visibleSchools = schoolsArr.filter(s => !s.hiddenFromParents);
   const opts = visibleSchools.map(s => `<option value="${escAttr(s.id)}">${escAttr(s.name)}</option>`).join('');
   ['hq-new-occ-school','hq-new-pattern-school'].forEach(id => {
@@ -1749,27 +1749,27 @@ function populateSchoolSelects(){
   const bulkSel = document.getElementById('hq-bulk-school');
   if (bulkSel){
     const cur = bulkSel.value;
-    bulkSel.innerHTML = '<option value="__all__">すべての校舎</option>' + opts;
+    bulkSel.innerHTML = '<option value="__all__">すべての所属校</option>' + opts;
     if (cur) bulkSel.value = cur;
   }
-  // アカウント発行の担当校舎は複数選べるようチェックボックスで表示する
+  // アカウント発行の担当所属校は複数選べるようチェックボックスで表示する
   const accountSchools = document.getElementById('new-account-schools');
   if (accountSchools){
     const checked = new Set(selectedAccountSchools());
     accountSchools.innerHTML = visibleSchools.map(s =>
       `<label class="${checked.has(s.id) ? 'checked' : ''}"><input type="checkbox" value="${escAttr(s.id)}" ${checked.has(s.id) ? 'checked' : ''}>${escAttr(s.name)}</label>`
-    ).join('') || '<span class="status">校舎が登録されていません。</span>';
+    ).join('') || '<span class="status">所属校が登録されていません。</span>';
   }
   const bulkAbsSel = document.getElementById('hq-bulk-absence-school');
   if (bulkAbsSel){
     const cur = bulkAbsSel.value;
-    bulkAbsSel.innerHTML = '<option value="__all__">すべての校舎</option>' + opts;
+    bulkAbsSel.innerHTML = '<option value="__all__">すべての所属校</option>' + opts;
     if (cur) bulkAbsSel.value = cur;
   }
   const filterSel = document.getElementById('hq-schedule-filter');
   if (filterSel){
     const cur = filterSel.value;
-    filterSel.innerHTML = '<option value="">全校舎を表示</option>' + opts;
+    filterSel.innerHTML = '<option value="">全所属校を表示</option>' + opts;
     filterSel.value = cur;
     hqScheduleFilter = filterSel.value;
   }
@@ -1789,9 +1789,9 @@ function populateLocationSelectFor(selectId, academyId){
   dl.innerHTML = list.map(l => `<option value="${escAttr(l.name)}"></option>`).join('');
 }
 // ---- 担当スタッフ(複数人可) ----
-// 候補は「その校舎のスタッフ氏名」＋「全校共通の担当者」。候補になくても手入力できる。
+// 候補は「その所属校のスタッフ氏名」＋「全校共通の担当者」。候補になくても手入力できる。
 const STAFF_SEP = '・';
-let allStaffNames = {};      // 校舎ID → 氏名の配列
+let allStaffNames = {};      // 所属校ID → 氏名の配列
 let commonStaffNames = [];   // 全校共通の担当者
 function staffCandidatesFor(academyId){
   return Array.from(new Set((allStaffNames[academyId] || []).concat(commonStaffNames)));
@@ -1973,7 +1973,7 @@ document.getElementById('hq-btn-add-occ').addEventListener('click', async () => 
   const statusEl = document.getElementById('hq-add-occ-status');
   const academyId = document.getElementById('hq-new-occ-school').value;
   const date = document.getElementById('hq-new-occ-date').value;
-  if (!academyId){ statusEl.style.color = 'var(--danger)'; statusEl.textContent = '校舎を選択してください。'; return; }
+  if (!academyId){ statusEl.style.color = 'var(--danger)'; statusEl.textContent = '所属校を選択してください。'; return; }
   if (!date){ statusEl.style.color = 'var(--danger)'; statusEl.textContent = '日付を選択してください。'; return; }
   const payload = {
     date, patternId: null,
@@ -2009,7 +2009,7 @@ document.getElementById('hq-btn-add-pattern').addEventListener('click', async ()
   const endTime = document.getElementById('hq-new-pattern-end').value;
   const startDate = document.getElementById('hq-new-pattern-startdate').value || null;
   const endDate = document.getElementById('hq-new-pattern-enddate').value || null;
-  if (!academyId){ statusEl.style.color = 'var(--danger)'; statusEl.textContent = '校舎を選択してください。'; return; }
+  if (!academyId){ statusEl.style.color = 'var(--danger)'; statusEl.textContent = '所属校を選択してください。'; return; }
   if (!startTime || !endTime){ statusEl.style.color = 'var(--danger)'; statusEl.textContent = '開始時刻と終了時刻を入力してください。'; return; }
   if (startTime >= endTime){ statusEl.style.color = 'var(--danger)'; statusEl.textContent = '終了時刻は開始時刻より後にしてください。'; return; }
   if (startDate && endDate && startDate > endDate){ statusEl.style.color = 'var(--danger)'; statusEl.textContent = '終了日は開始日より後にしてください。'; return; }
@@ -2075,7 +2075,7 @@ function loadParentViewers(){
 
 // これまでに手動で承認した名前を「承認済みの呼び名」(meta/parentNameAliases)へ取り込む。
 // この仕組みを入れる前に承認した保護者も、次回から自動承認されるようにするため。
-// 一覧にまだ無い名前がある校舎だけ書き込むので、2回目以降は読み取りだけで終わる。
+// 一覧にまだ無い名前がある所属校だけ書き込むので、2回目以降は読み取りだけで終わる。
 let parentAliasBackfillDone = false;
 async function backfillParentNameAliases(snap){
   if (parentAliasBackfillDone) return;
@@ -2161,14 +2161,14 @@ async function handleViewerAction(e){
       const docRef = db.collection('parentViewers').doc(approveUid);
       const snap = await docRef.get();
       const data = snap.data() || {};
-      // 承認した名前をその校舎の「承認済みの呼び名」として覚える。同じ保護者が別の端末やブラウザで
+      // 承認した名前をその所属校の「承認済みの呼び名」として覚える。同じ保護者が別の端末やブラウザで
       // 同じ名前を入力したときは、名簿と表記が違っても自動で承認され、本部への申請は来なくなる
       // (firestore.rulesのvalidViewerDataがこの一覧も照合する)。
       if (data.schoolId && data.nameKey){
         await db.collection('academies').doc(data.schoolId).collection('meta').doc('parentNameAliases')
           .set({ names: firebase.firestore.FieldValue.arrayUnion(data.nameKey) }, { merge: true });
       }
-      // 同じ校舎・同じ名前で承認待ちになっている重複申請も、まとめて承認する
+      // 同じ所属校・同じ名前で承認待ちになっている重複申請も、まとめて承認する
       const dupSnap = await db.collection('parentViewers').where('status', '==', 'pending').get();
       const sameDocs = dupSnap.docs.filter(d => d.id === approveUid
         || (d.data().schoolId === data.schoolId && d.data().nameKey === data.nameKey));
@@ -2226,14 +2226,14 @@ async function confirmAddStudent(){
   const fy = (now.getMonth() + 1) >= 4 ? now.getFullYear() : now.getFullYear() - 1;
   const id = 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,7);
   try {
-    // 同じ校舎に同じ名前の塾生がすでにいれば、追加しない(重複を作らない)
+    // 同じ所属校に同じ名前の塾生がすでにいれば、追加しない(重複を作らない)
     const key = s => String(s || '').replace(/[\s　・･]/g, '');
     const existing = await db.collection('academies').doc(addStudentCtx.schoolId).collection('students').get();
     const same = existing.docs.find(d => !d.data().archived && key(d.data().name) === key(name));
     if (same){
       await db.collection('parentViewers').doc(addStudentCtx.viewerId).update({ rosterAdded: true });
       statusEl.style.color = 'var(--text-secondary)';
-      statusEl.textContent = '「' + (same.data().name || name) + '」さんはすでにこの校舎の名簿にいるため、追加しませんでした。';
+      statusEl.textContent = '「' + (same.data().name || name) + '」さんはすでにこの所属校の名簿にいるため、追加しませんでした。';
       setTimeout(closeAddStudentModal, 2200);
       return;
     }
@@ -2267,8 +2267,8 @@ document.getElementById('hq-btn-bulk-delete').addEventListener('click', async ()
     return;
   }
   const targets = sel === '__all__' ? schoolsArr.map(s => s.id) : [sel];
-  if (targets.length === 0){ statusEl.style.color = 'var(--danger)'; statusEl.textContent = '校舎がありません。'; return; }
-  const scopeLabel = sel === '__all__' ? 'すべての校舎' : schoolNameFor(sel);
+  if (targets.length === 0){ statusEl.style.color = 'var(--danger)'; statusEl.textContent = '所属校がありません。'; return; }
+  const scopeLabel = sel === '__all__' ? 'すべての所属校' : schoolNameFor(sel);
   const kindLabel = [delEvents ? '単発予定・日別の変更' : null, delPatterns ? '定期パターン' : null].filter(Boolean).join('と');
   if (!confirm('【確認】' + scopeLabel + 'の「' + kindLabel + '」を完全に削除します。\n元に戻せません。よろしいですか？')) return;
   const btn = document.getElementById('hq-btn-bulk-delete');
@@ -2309,8 +2309,8 @@ document.getElementById('hq-btn-bulk-delete-absence').addEventListener('click', 
   const sel = document.getElementById('hq-bulk-absence-school').value;
   const ackedOnly = document.getElementById('hq-bulk-absence-acked-only').checked;
   const targets = sel === '__all__' ? schoolsArr.map(s => s.id) : [sel];
-  if (targets.length === 0){ statusEl.style.color = 'var(--danger)'; statusEl.textContent = '校舎がありません。'; return; }
-  const scopeLabel = sel === '__all__' ? 'すべての校舎' : schoolNameFor(sel);
+  if (targets.length === 0){ statusEl.style.color = 'var(--danger)'; statusEl.textContent = '所属校がありません。'; return; }
+  const scopeLabel = sel === '__all__' ? 'すべての所属校' : schoolNameFor(sel);
   const kindLabel = ackedOnly ? '確認済みの欠席連絡' : 'すべての欠席連絡(未確認を含む)';
   if (!confirm('【確認】' + scopeLabel + 'の「' + kindLabel + '」を完全に削除します。\n欠席履歴の集計からも消え、元に戻せません。よろしいですか？')) return;
   const btn = document.getElementById('hq-btn-bulk-delete-absence');
@@ -2348,7 +2348,7 @@ let companyEvents = [];
 function attachHQCalendarListeners(){
   detachHQCalendarListeners();
   if (schoolsArr.length === 0) return;
-  // 全校共通・校舎別の特別なお知らせ(Googleスプレッドシートの「スケジュール」タブから同期される)
+  // 全校共通・所属校別の特別なお知らせ(Googleスプレッドシートの「スケジュール」タブから同期される)
   unsubCompanyEvents = db.collection('companyEvents').onSnapshot(snap => {
     companyEvents = snap.docs.map(d => Object.assign({ id:d.id }, d.data()));
     renderHQCompanyNotices();
@@ -2406,7 +2406,7 @@ function renderHQEnrollmentList(){
   if (!el) return;
   const rows = (enrollmentApps || []).slice().sort((a, b) => (b.timestamp || '').localeCompare(a.timestamp || ''));
   if (rows.length === 0){ el.innerHTML = '<div class="empty">今のところ、申し込みはありません。</div>'; return; }
-  el.innerHTML = '<table class="mini-table"><thead><tr><th>校舎</th><th>種別</th><th>学年</th><th>氏名</th><th>所属・内容</th><th>状況</th></tr></thead><tbody>' +
+  el.innerHTML = '<table class="mini-table"><thead><tr><th>所属校</th><th>種別</th><th>学年</th><th>氏名</th><th>所属・内容</th><th>状況</th></tr></thead><tbody>' +
     rows.map(a => {
       // 体験以外(入塾・退塾・休塾)は反映できる
       const isEnrollment = /入塾|退塾|休塾/.test(a.kind || '');
@@ -2429,7 +2429,7 @@ function renderHQCompanyNotices(){
   const el = document.getElementById('hq-company-notices');
   if (!el) return;
   const todayStr = dateStrOf(new Date());
-  // ここには全校向け(academyIdなし)のお知らせだけを表示する。校舎別のお知らせは各校のschool.htmlに表示される。
+  // ここには全校向け(academyIdなし)のお知らせだけを表示する。所属校別のお知らせは各校のschool.htmlに表示される。
   const upcoming = (companyEvents || [])
     .filter(e => e.date && e.date >= todayStr && !e.academyId)
     .sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
@@ -2499,7 +2499,7 @@ document.getElementById('common-staff-list').addEventListener('click', async (e)
 });
 clearStatusOnInput(['new-common-staff'], 'common-staff-status');
 
-// ---- スタッフの出勤集計(全校舎) ----
+// ---- スタッフの出勤集計(全所属校) ----
 let hqWorkLogs = [];
 function hqWlMonth(){
   const el = document.getElementById('hq-wl-month');
@@ -2586,7 +2586,7 @@ document.getElementById('hq-expense-select-all').addEventListener('change', (e) 
 
 function renderHQWorkLogs(){
   const tbody = document.getElementById('hq-wl-tbody');
-  // スタッフ×校舎ごとに回数・時間を集計する(掛け持ちのスタッフも校舎ごとの内訳が完全に見えるように)
+  // スタッフ×所属校ごとに回数・時間を集計する(掛け持ちのスタッフも所属校ごとの内訳が完全に見えるように)
   const byStaff = {};
   hqWorkLogs.forEach(w => {
     const key = w.staffName || w.uid;
@@ -2625,11 +2625,11 @@ function exportHQWorkLogCsv(){
   const rows = [...hqWorkLogs].sort((a,b) =>
     (a.staffName||'').localeCompare(b.staffName||'','ja') || (a.date||'').localeCompare(b.date||''));
   const q = v => '"' + String(v == null ? '' : v).replace(/"/g,'""') + '"';
-  const lines = [['スタッフ','校舎','日付','開始','終了','時間(分)','種別'].map(q).join(',')];
+  const lines = [['スタッフ','所属校','日付','開始','終了','時間(分)','種別'].map(q).join(',')];
   rows.forEach(w => lines.push([w.staffName||'', schoolNameFor(w.academyId), w.date||'', w.startTime||'', w.endTime||'', w.minutes||0, w.type||''].map(q).join(',')));
   const blob = new Blob(['\uFEFF' + lines.join('\n')], { type:'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
-  const a = document.createElement('a'); a.href = url; a.download = '出勤記録_全校舎_' + ym + '.csv';
+  const a = document.createElement('a'); a.href = url; a.download = '出勤記録_全所属校_' + ym + '.csv';
   document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
 }
 
