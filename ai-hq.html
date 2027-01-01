@@ -1551,6 +1551,11 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none;box-sh
   body.cmd-open .cmdwrap{display:grid;position:fixed;left:0;right:0;margin:0 auto;max-width:720px;z-index:55;padding:10px;bottom:calc(142px + env(safe-area-inset-bottom,0px))}
   body.kb.cmd-open .cmdwrap{bottom:var(--kb,0px)}
   @media (min-width:720px){.fab{bottom:24px;right:24px}body.cmd-open .cmdwrap{bottom:92px}}
+  /* 本部画面へのリンクは簡素化後も常に出す */
+  .panel .tabs{position:relative}
+  .panel .tabs .tabs-hq{position:absolute;right:16px;top:50%;transform:translateY(-50%);padding:7px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+  .bar a.chip.bar-hq{display:inline-flex!important;margin-left:auto;min-height:36px;padding:6px 14px;font-size:13px;font-weight:600;background:var(--accent-soft);border-color:transparent;color:var(--accent-ink)}
+  @media (max-width:719px){body:has(.d-dash) .bar a.chip.bar-hq{display:none!important}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -1571,7 +1576,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none;box-sh
     <span class="chip"><i class="dot idle"></i>待機 <b id="n-idle">0</b></span>
     <span class="spacer"></span>
     <span class="chip">今日のAI費用 <b id="n-cost">0</b>円</span>
-    <a class="chip" href="hq.html">本部画面</a>
+    <a class="chip bar-hq" href="hq.html">本部画面 ›</a>
     <button class="chip" id="btn-panel" type="button">サマリ</button>
     <button class="chip" id="theme-btn" type="button">表示: 自動</button>
     <span class="chip num" id="clock">--:--</span>
@@ -1594,6 +1599,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none;box-sh
         <button type="button" role="tab" data-pgroup="players" aria-selected="false">塾生</button>
         <button type="button" role="tab" data-pgroup="work" aria-selected="false">その他 <span class="n" id="g-work-n" hidden>0</span></button>
         <button type="button" class="close" id="panel-close">オフィス</button>
+        <a class="tabs-hq" href="hq.html">本部画面 ›</a>
       </div>
       <div class="pbody" id="pbody"></div>
     </aside>
