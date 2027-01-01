@@ -136,7 +136,7 @@
     <p style="font-size:13px;color:var(--ink-soft);margin:0 0 16px;">確認のため、お子さまの情報を入力してください(この端末で初回のみ)。</p>
     <div id="gate-form">
       <div style="margin-bottom:16px;">
-        <label for="gate-school">お子さまの校舎</label>
+        <label for="gate-school">お子さまの所属校</label>
         <select id="gate-school"><option value="">読み込み中…</option></select>
         <p class="notice">※「福井校(エリート)」は「坂井・福井校(エリート)」に統合されました。福井校(エリート)の選手の方は「坂井・福井校(エリート)」をお選びください。</p>
       </div>
@@ -157,7 +157,7 @@
 
   <div id="main-content" style="display:none;">
   <div class="card">
-    <label for="school-select">校舎を選択</label>
+    <label for="school-select">所属校を選択</label>
     <select id="school-select"><option value="">読み込み中…</option></select>
     <p class="notice">※「福井校(エリート)」は「坂井・福井校(エリート)」に統合されました。福井校(エリート)の選手の方は「坂井・福井校(エリート)」をお選びください。</p>
   </div>
@@ -167,7 +167,7 @@
       <button class="vt-btn" id="btn-view-cal">カレンダー</button>
     </div>
     <div id="list-view">
-      <div id="content"><div class="status">上で校舎を選択してください。</div></div>
+      <div id="content"><div class="status">上で所属校を選択してください。</div></div>
     </div>
     <div id="cal-view" style="display:none;">
       <div class="pcal-nav">
@@ -389,7 +389,7 @@ async function loadSchoolOptions(){
   try {
     const snap = await schoolsRef.orderBy('name').get();
     if (snap.empty){
-      sel.innerHTML = '<option value="">校舎が登録されていません</option>';
+      sel.innerHTML = '<option value="">所属校が登録されていません</option>';
       return;
     }
     sel.innerHTML = '<option value="">選択してください</option>' + snap.docs.filter(d => !d.data().hiddenFromParents).map(d => `<option value="${d.id}">${escAttr(d.data().name || d.id)}</option>`).join('');
@@ -406,7 +406,7 @@ async function loadSchoolOptions(){
 
 document.getElementById('school-select').addEventListener('change', (e) => {
   if (e.target.value) loadSchool(e.target.value);
-  else { detachSchoolListeners(); document.getElementById('content').innerHTML = '<div class="status">上で校舎を選択してください。</div>'; }
+  else { detachSchoolListeners(); document.getElementById('content').innerHTML = '<div class="status">上で所属校を選択してください。</div>'; }
 });
 
 // ---- 塾生名簿との照合による関門(塾生家庭以外の閲覧を防ぐ) ----
@@ -495,7 +495,7 @@ document.getElementById('gate-submit').addEventListener('click', async () => {
   const statusEl = document.getElementById('gate-status');
   const schoolId = document.getElementById('gate-school').value;
   const name = document.getElementById('gate-name').value.trim();
-  if (!schoolId){ statusEl.style.color = 'var(--danger)'; statusEl.textContent = '校舎を選択してください。'; return; }
+  if (!schoolId){ statusEl.style.color = 'var(--danger)'; statusEl.textContent = '所属校を選択してください。'; return; }
   if (!name){ statusEl.style.color = 'var(--danger)'; statusEl.textContent = '塾生のお名前を入力してください。'; return; }
   statusEl.style.color = 'var(--ink-soft)';
   statusEl.textContent = '確認しています…';
