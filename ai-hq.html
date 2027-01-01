@@ -3382,7 +3382,10 @@ function rfDetail(r) {
   return `<tr class="rf-open"><td colspan="99"><div><div class="rf-why">${esc(follow ? r.why || '理由の記入はありません' : [r.team, r.school].filter(Boolean).join(' ・ '))}</div>${r.warn ? `<div class="ea-warn">${esc(r.status)}</div>` : ''}${task}</div></td></tr>`;
 }
 function rfTableHTML(f) {
-  const all = [...f.rows].sort(rfNewest);
+  // 同じ名前の行は上下に並べる(その人の一番新しい申請の位置に集める)
+  const same = new Map();
+  for (const r of [...f.rows].sort(rfNewest)) { const k = String(r.name || '').replace(/\s/g, '') || 'row' + r.row; if (!same.has(k)) same.set(k, []); same.get(k).push(r); }
+  const all = [...same.values()].flat();
   const todo = r => !rfClosed(r) && rfWaiting(r);
   const pick = v => !v ? all : v === 'todo' ? all.filter(todo) : all.filter(r => r.type === v);
   const chips = [['', '全部'], ['todo', '要対応'], ...RF_COLS.map(t => [t, t])].map(([v, label]) => `<button type="button" data-rft="${v}" aria-pressed="${rfTab === v}">${label} ${pick(v).length}</button>`).join('');
