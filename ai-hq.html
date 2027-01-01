@@ -750,6 +750,23 @@
   .rf-sheet tr.rf-open td>div{display:grid;gap:8px;max-width:min(640px,calc(100vw - 60px));position:sticky;left:12px}
   .rf-sheet .rf-form input,.rf-sheet .rf-form select{font-size:16px;padding:6px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);min-width:0}.rf-sheet .rf-form input[type=text]{grid-column:1/-1}
   .rf-fold h4{margin:0}
+  #pbody .rf-sheet td.act .btn.rf-line{background:#06C755;border-color:#06C755;color:#fff;font-weight:700}
+  .rf-sp{display:none}
+  .rf-sheet-m .btn{flex:none;min-height:46px}
+  #rf-chat{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+  .rf-sheet-m{background:var(--surface);color:var(--ink);width:min(520px,100%);max-height:92dvh;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;box-sizing:border-box}
+  .rf-sheet-m header{display:flex;align-items:baseline;gap:8px}.rf-sheet-m header span{font-size:12px;color:var(--ink-3)}.rf-sheet-m header button{margin-left:auto;border:0;background:none;color:var(--ink);font-size:24px;line-height:1}
+  .rf-sheet-m label{font-size:12px;color:var(--ink-2);display:flex;gap:6px;align-items:center}.rf-sheet-m select{flex:1;min-width:0;font-size:16px}
+  .rf-log{flex:1;min-height:120px;overflow:auto;display:flex;flex-direction:column;gap:6px;background:var(--surface-2);border-radius:10px;padding:10px}
+  .rf-log>div{max-width:85%;border-radius:12px;padding:7px 10px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+  .rf-log .in{align-self:flex-start;background:var(--surface)}.rf-log .out{align-self:flex-end;background:#06C755;color:#fff}.rf-log time{display:block;font-size:10px;opacity:.65}
+  .rf-sheet-m textarea{font-size:16px;padding:8px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);box-sizing:border-box;width:100%}
+  @media (max-width:760px){
+    #rf-chat{align-items:flex-end}.rf-sheet-m{border-radius:16px 16px 0 0;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+    #pbody .rf-schools{flex-wrap:wrap;overflow:visible;white-space:normal}.rf-pc{display:none}.rf-sp{display:inline}
+    #pbody .rf-sheet .nm{max-width:none;overflow:visible}#pbody .rf-sheet td.tx{max-width:none;overflow:visible}
+    #pbody .rf-sheet td.act select{min-width:8em}#pbody .rf-fold .ro-tbl th,#pbody .rf-fold .ro-tbl td{padding:4px 4px;font-size:11px}
+  }
   #pbody .rf-sheet th,#pbody .rf-sheet td{vertical-align:middle}
   #pbody .rf-main{padding:3px;border-radius:11px}#pbody .rf-main button{padding:6px 0;font-size:13.5px;border-radius:9px;min-height:0}
   #pbody .rf-schools button{padding:4px 10px;font-size:12px;min-height:0}#pbody .rf-filter,#pbody .rf-bar{gap:5px}
@@ -3311,13 +3328,47 @@ function rfSide(r) {
 }
 const rfOne = v => String(v || '').replace(/\s+/g, ' ');
 const rfDay = iso => { const d = new Date(Date.parse(iso) + 9 * 3600e3); return d.getUTCFullYear() + '/' + (d.getUTCMonth() + 1) + '/' + d.getUTCDate(); };
+/* 申し込みの人に、LINEで返す。宛先は、本体LINEのID → 塾生の名前が結びついた保護者、の順に探す */
+const rfNm = v => String(v || '').normalize('NFKC').replace(/\s/g, '');
+function rfParents(r) {
+  const byId = r.lineId && paList.filter(p => p.id === r.lineId);
+  return byId && byId.length ? byId : paList.filter(p => (p.children || []).some(c => rfNm(c && c.name) === rfNm(r.name)));
+}
+function rfChat(row) {
+  const r = (roF.rows || []).find(x => x.row === row), list = r ? rfParents(r) : []; if (!list.length) return;
+  document.getElementById('rf-chat')?.remove();
+  const who = p => `${p.lineName || p.name || '名前未設定'}${plKids(p) ? `(${plKids(p)})` : ''}`;
+  const box = document.createElement('div'); box.id = 'rf-chat';
+  box.innerHTML = `<div class="rf-sheet-m" role="dialog" aria-label="LINEでやり取り"><header><b>${esc(r.name)}</b><span>${esc(r.type)} ・ ${esc(r.school)}</span><button type="button" data-rfc="x" aria-label="閉じる">×</button></header>
+    <label>宛先 <select>${list.map(p => `<option value="${esc(p.id)}">${esc(who(p))}</option>`).join('')}</select></label><div class="rf-log"></div>
+    <textarea rows="4" maxlength="1000" placeholder="LINEで送る文章"></textarea><button type="button" class="btn primary" data-rfc="send">LINEで送る</button></div>`;
+  document.body.appendChild(box);
+  const sel = box.querySelector('select'), log = box.querySelector('.rf-log'), ta = box.querySelector('textarea');
+  const show = () => {
+    const p = paList.find(x => x.id === sel.value); if (!p) return;
+    const all = ((p.thread && p.thread.length) ? p.thread : (p.recent || []).map(m => ({ at: m.at, k: 'in', t: m.text }))).filter(e => e.k !== 'act').sort((a, b) => paMs(a.at) - paMs(b.at)).slice(-30);
+    log.innerHTML = all.map(e => `<div class="${e.k === 'out' ? 'out' : 'in'}">${esc(e.t)}<time>${esc(paDayLabel(paDayKey(paMs(e.at))))} ${esc(paHm(e.at))}</time></div>`).join('') || '<p class="pk">やり取りはまだありません</p>';
+    log.scrollTop = log.scrollHeight;
+  };
+  sel.addEventListener('change', show); show();
+  box.addEventListener('click', async e => {
+    const a = e.target === box ? 'x' : e.target.dataset.rfc; if (!a) return;
+    if (a === 'x') { box.remove(); return; }
+    const text = ta.value.trim(), p = paList.find(x => x.id === sel.value); if (!p || !text) { toast('送る文章を入れてください'); return; }
+    if (!confirm(`${who(p)} さんに、LINEで送ります。よろしいですか？\n\n${text}`)) return;
+    e.target.disabled = true;
+    try { await call('aiParentSend')({ uid: p.id, text }); toast('✓ 送りました'); box.remove(); }
+    catch (err) { toast('送れませんでした: ' + (err.message || err)); e.target.disabled = false; }
+  });
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-rfline]'); if (b) rfChat(Number(b.dataset.rfline)); });
 function rfDetail(r) {
   const follow = r.type === '退塾' || r.type === '休塾', done = follow && tkTasks.find(t => String(t.text || '').startsWith(rfTag(r)));
   const task = !follow ? '' : done ? `<span class="rf-ok">✓ やることに登録済み${done.owner ? '(' + esc(done.owner) + ')' : ''}</span>`
     : `<div class="rf-form"><input type="text" maxlength="120" data-rff="text" value="${esc(rfForm.text)}" placeholder="何をするか(例: 保護者に電話する)">
       <select data-rff="owner"><option value="">担当未定</option>${TD_MEMBERS.map(m => `<option${rfForm.owner === m ? ' selected' : ''}>${esc(m)}</option>`).join('')}</select><input type="date" data-rff="due" value="${esc(rfForm.due)}">
       <button type="button" class="btn primary" data-rfgo="${r.row}">やることに登録</button></div>`;
-  return `<tr class="rf-open"><td colspan="9"><div><div class="rf-why">${esc(follow ? r.why || '理由の記入はありません' : [r.team, r.school].filter(Boolean).join(' ・ '))}</div>${r.warn ? `<div class="ea-warn">${esc(r.status)}</div>` : ''}${task}</div></td></tr>`;
+  return `<tr class="rf-open"><td colspan="10"><div><div class="rf-why">${esc(follow ? r.why || '理由の記入はありません' : [r.team, r.school].filter(Boolean).join(' ・ '))}</div>${r.warn ? `<div class="ea-warn">${esc(r.status)}</div>` : ''}${task}</div></td></tr>`;
 }
 function rfTableHTML(f) {
   const all = [...f.rows].sort(rfNewest);
@@ -3325,10 +3376,10 @@ function rfTableHTML(f) {
   const pick = v => !v ? all : v === 'todo' ? all.filter(todo) : all.filter(r => r.type === v);
   const chips = [['', '全部'], ['todo', '要対応'], ...RF_COLS.map(t => [t, t])].map(([v, label]) => `<button type="button" data-rft="${v}" aria-pressed="${rfTab === v}">${label} ${pick(v).length}</button>`).join('');
   const rows = pick(rfTab).map(r => { const why = rfOne(r.why), span = r.type === '退塾' ? r.last : r.type === '休塾' ? r.pause : '';
-    return `<tr class="${rfClosed(r) ? 'off' : todo(r) ? 'todo' : ''}" data-rfrow="${r.row}" style="--c:var(--${rfColor(r.type)})"><td class="nm">${esc(r.name)}</td><td>${rfBadge(r.type)}</td><td class="act">${rfSide(r)}</td><td>${esc(rfDay(r.at))}</td><td>${esc(r.grade)}</td><td>${esc(rfOne(r.team))}</td><td>${esc(r.school)}</td><td>${esc(rfOne(span))}</td><td class="tx">${why && r.cls ? `<b>${esc(r.cls)}</b> ` : ''}${esc(why)}</td></tr>${rfForm && rfForm.row === r.row ? rfDetail(r) : ''}`; }).join('');
+    return `<tr class="${rfClosed(r) ? 'off' : todo(r) ? 'todo' : ''}" data-rfrow="${r.row}" style="--c:var(--${rfColor(r.type)})"><td class="nm">${esc(r.name)}</td><td class="act">${rfParents(r).length ? `<button type="button" class="btn rf-line" data-rfline="${r.row}">LINE</button>` : '<span class="rf-ok">未連携</span>'}</td><td>${rfBadge(r.type)}</td><td class="act">${rfSide(r)}</td><td><span class="rf-pc">${esc(rfDay(r.at))}</span><span class="rf-sp">${esc(rfMd(r.at))}</span></td><td>${esc(r.grade)}</td><td>${esc(rfOne(r.team))}</td><td>${esc(r.school)}</td><td>${esc(rfOne(span))}</td><td class="tx">${why && r.cls ? `<b>${esc(r.cls)}</b> ` : ''}${esc(why)}</td></tr>${rfForm && rfForm.row === r.row ? rfDetail(r) : ''}`; }).join('');
   const ago = roF.loadedAt ? Math.max(0, Math.round((Date.now() - roF.loadedAt) / 1000)) : null;
   return `<div class="rf-bar"><div class="rf-schools">${chips}</div><span class="ea-sync">${roF.busy ? '更新中…' : ago === null ? '' : (ago < 60 ? 'たった今' : Math.round(ago / 60) + '分前') + 'に更新'}</span></div>
-    <div class="rf-sheet"><table><thead><tr><th class="nm">名前</th><th>種別</th><th>状況</th><th>申請日</th><th>学年</th><th>所属チーム</th><th>校舎</th><th>最終在籍月・休塾期間</th><th>理由</th></tr></thead><tbody>${rows || '<tr><td colspan="9">ありません</td></tr>'}</tbody></table></div>
+    <div class="rf-sheet"><table><thead><tr><th class="nm">名前</th><th>連絡</th><th>種別</th><th>状況</th><th>申請日</th><th>学年</th><th>所属チーム</th><th>校舎</th><th>最終在籍月・休塾期間</th><th>理由</th></tr></thead><tbody>${rows || '<tr><td colspan="10">ありません</td></tr>'}</tbody></table></div>
     <p class="pk tip">表は横にスクロールできます。行を押すと、理由の全文が開きます。退塾・休塾は、そこから「やること」に登録できます。</p>`;
 }
 async function eaAct(btn) {
