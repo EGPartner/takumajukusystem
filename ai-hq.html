@@ -732,7 +732,7 @@
   .rf-row.why{grid-template-columns:auto minmax(0,1fr);align-items:start}.rf-row.why .rf-who{gap:6px;justify-items:start}.rf-row.why .rf-who>span{white-space:normal}
   .rf-why{font-size:14px;line-height:1.6;white-space:pre-wrap;color:var(--ink);overflow-wrap:anywhere}.rf-row.why .btn{padding:6px 14px;font-size:12.5px}
   .rf-sheet,.rf-main,.rf-filter,.rf-bar,.rf-fold,.rf-sheet+.tip{max-width:1500px!important}
-  .rf-sheet{width:100%;overflow:auto;max-height:72vh;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;justify-self:center}
+  .rf-sheet{width:100%;overflow:auto;max-height:80vh;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;justify-self:center}
   .rf-sheet table{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
   .rf-sheet th,.rf-sheet td{padding:0 12px;height:46px;white-space:nowrap;text-align:left;border-bottom:1px solid var(--line);border-right:1px solid var(--line);color:var(--ink);background:var(--surface)}
   .rf-sheet th{height:36px;font-size:12px;font-weight:700;color:var(--ink-2);position:sticky;top:0;z-index:2;background:var(--surface-2)}
@@ -750,6 +750,17 @@
   .rf-sheet tr.rf-open td>div{display:grid;gap:8px;max-width:min(640px,calc(100vw - 60px));position:sticky;left:12px}
   .rf-sheet .rf-form input,.rf-sheet .rf-form select{font-size:16px;padding:6px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);min-width:0}.rf-sheet .rf-form input[type=text]{grid-column:1/-1}
   .rf-fold h4{margin:0}
+  #pbody .rf-sheet th,#pbody .rf-sheet td{vertical-align:middle}
+  #pbody .rf-main{padding:3px;border-radius:11px}#pbody .rf-main button{padding:6px 0;font-size:13.5px;border-radius:9px;min-height:0}
+  #pbody .rf-schools button{padding:4px 10px;font-size:12px;min-height:0}#pbody .rf-filter,#pbody .rf-bar{gap:5px}
+  #pbody .rf-sheet table{font-size:12.5px;line-height:1.25}
+  #pbody .rf-sheet th,#pbody .rf-sheet td{height:28px;padding:0 8px}#pbody .rf-sheet th{height:26px;font-size:11px}
+  #pbody .rf-sheet .nm{font-size:13px}#pbody .rf-sheet .rf-type{padding:1px 6px;font-size:11px;border-radius:5px}
+  #pbody .rf-sheet td.act .btn{height:22px;min-height:0;padding:0 10px;font-size:11.5px;line-height:20px;border-radius:6px}#pbody .rf-sheet td.act .btn.rf-sub{padding:0 4px}
+  #pbody .rf-sheet td.act select{height:22px;min-height:0;padding:0 2px;font-size:12px;border-radius:6px}
+  #pbody .rf-sheet td.act .rf-ok{font-size:11.5px}
+  #pbody .rf-sheet tr.rf-open td{padding:8px 12px}
+  @media (max-width:760px){#pbody .rf-sheet th,#pbody .rf-sheet td{height:30px;padding:0 6px}#pbody .rf-sheet .nm{font-size:12.5px}}
   #pbody .ro-card.rf-fold{width:100%;min-width:0;justify-self:stretch;overflow:hidden}
   .rf-sheet,.rf-bar,.rf-filter,.rf-main,.rf-fold{min-width:0}:has(>.rf-sheet){grid-template-columns:minmax(0,1fr)}
   .rf-filter .rf-schools,.rf-bar .rf-schools{margin:0;width:auto;max-width:100%;justify-self:start;min-width:0}
