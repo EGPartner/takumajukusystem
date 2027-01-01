@@ -236,7 +236,7 @@
     </div>
   </header>
 
-  <p class="readonly-banner">閲覧専用のアカウントでログインしています。データの確認はできますが、登録・変更はできません。変更が必要な場合は校舎の代表者にご依頼ください。</p>
+  <p class="readonly-banner">閲覧専用のアカウントでログインしています。データの確認はできますが、登録・変更はできません。変更が必要な場合は所属校の代表者にご依頼ください。</p>
   <p class="note" id="preview-banner" style="display:none;background:#FFF4E0;border:1px solid #E0A83A;border-radius:10px;padding:11px 14px;margin-bottom:14px;color:#8A6A1F;font-weight:600;">🔍 プレビュー中: スタッフ(閲覧のみ)の画面を確認しています。実際のデータ操作はできません(管理者アカウントの権限は変わっていません)。</p>
 
   <div class="fy-nav">
@@ -476,7 +476,7 @@
           <button class="ghost" id="wl-month-next" style="padding:6px 10px;font-size:13px;" aria-label="翌月">▶</button>
         </div>
       </div>
-      <p class="note" style="margin-top:0;">練習に出たら「出勤を記録」を押すだけです。日付・時間・校舎は予定から自動で入ります。押し忘れた日は、上の「◀」で前の月に戻れば、過去の月でも後からいつでも記録できます。</p>
+      <p class="note" style="margin-top:0;">練習に出たら「出勤を記録」を押すだけです。日付・時間・所属校は予定から自動で入ります。押し忘れた日は、上の「◀」で前の月に戻れば、過去の月でも後からいつでも記録できます。</p>
       <div class="row" style="margin-top:10px;">
         <div class="field" style="margin:0;"><label>今月の出勤</label><div id="wl-my-count" style="font-size:22px;font-weight:700;">-</div></div>
         <div class="field" style="margin:0;"><label>合計時間</label><div id="wl-my-hours" style="font-size:22px;font-weight:700;">-</div></div>
@@ -496,7 +496,7 @@
 
     <div class="card admin-only-tab" id="wl-summary-card">
       <div class="btn-row" style="justify-content:space-between;align-items:center;margin-bottom:4px;">
-        <h2 style="margin:0;">スタッフ別の集計(この校舎)</h2>
+        <h2 style="margin:0;">スタッフ別の集計(この所属校)</h2>
         <button class="ghost" id="btn-wl-csv">CSVで書き出す</button>
       </div>
       <p class="note" style="margin-top:0;">選択中の月の出勤状況です。給与計算にお使いください。</p>
@@ -510,7 +510,7 @@
 
     <div class="card admin-only-tab" id="wl-expense-summary-card">
       <div class="btn-row" style="justify-content:space-between;align-items:center;margin-bottom:4px;">
-        <h2 style="margin:0;">立て替え経費の精算(この校舎)</h2>
+        <h2 style="margin:0;">立て替え経費の精算(この所属校)</h2>
       </div>
       <p class="note" style="margin-top:0;">スタッフが出勤記録時に申告した経費の立て替えです。実際に支払ったら「精算済みにする」を押してください。</p>
       <div class="kpi-grid" style="margin-bottom:14px;">
@@ -639,9 +639,9 @@
     </div>
     <div id="settings-content-wrapper">
     <div class="card">
-      <h2 style="margin:0 0 4px;">校舎名の変更</h2>
-      <p class="note" style="margin-top:0;">画面の見出しや本部の校舎一覧、保護者の欠席フォームの校舎選択などに表示される名前です。校舎ID(URL)は変わりません。</p>
-      <div class="field" style="max-width:360px;"><label for="school-name-input">校舎名</label><input type="text" id="school-name-input" placeholder="例: タクマ塾岩国校"></div>
+      <h2 style="margin:0 0 4px;">所属校名の変更</h2>
+      <p class="note" style="margin-top:0;">画面の見出しや本部の所属校一覧、保護者の欠席フォームの所属校選択などに表示される名前です。所属校ID(URL)は変わりません。</p>
+      <div class="field" style="max-width:360px;"><label for="school-name-input">所属校名</label><input type="text" id="school-name-input" placeholder="例: タクマ塾岩国校"></div>
       <div class="btn-row"><button class="primary" id="btn-save-school-name" style="width:auto;">保存する</button></div>
       <p class="status" id="school-name-status"></p>
     </div>
@@ -723,7 +723,7 @@
     </div>
     <div class="card">
       <h2>保護者用URL(全校共通)</h2>
-      <p class="note" style="margin-top:0;">保護者への案内は<b>「保護者メニュー」のURL1本でOK</b>です。メニューから欠席連絡・活動カレンダーに進めます。どの校の保護者にも同じURLを共有でき、ページ内で校舎を選んでいただく仕組みです。</p>
+      <p class="note" style="margin-top:0;">保護者への案内は<b>「保護者メニュー」のURL1本でOK</b>です。メニューから欠席連絡・活動カレンダーに進めます。どの校の保護者にも同じURLを共有でき、ページ内で所属校を選んでいただく仕組みです。</p>
       <div class="field"><label>保護者メニュー(これを案内する)</label><input type="text" id="url-menu" readonly onclick="this.select()"></div>
       <div class="field"><label>欠席連絡フォーム(直接リンク・補助用)</label><input type="text" id="url-absence" readonly onclick="this.select()"></div>
       <div class="field"><label>活動カレンダー(直接リンク・補助用)</label><input type="text" id="url-calendar" readonly onclick="this.select()"></div>
@@ -969,7 +969,7 @@ const staffRef = academyRef.collection('staff');
 const absenceRef = academyRef.collection('absenceReports');
 const patternsRef = academyRef.collection('schedulePatterns');
 const eventsRef = academyRef.collection('scheduleEvents');
-// 全校共通・校舎別の特別なお知らせ(Googleスプレッドシートの「スケジュール」タブから同期される)
+// 全校共通・所属校別の特別なお知らせ(Googleスプレッドシートの「スケジュール」タブから同期される)
 const companyEventsRef = db.collection('companyEvents');
 
 let unsubStudents = null, unsubSettings = null;
@@ -1026,7 +1026,7 @@ function defaultSettings(){
 }
 
 async function resolveRole(uid){
-  // 本部(運用管理者・システム管理者)は全校舎を管理できるため、各校の画面でも代表者と同じ権限で扱う
+  // 本部(運用管理者・システム管理者)は全所属校を管理できるため、各校の画面でも代表者と同じ権限で扱う
   isHQUser = false;
   try {
     const [sysDoc, hqDoc] = await Promise.all([
@@ -1051,7 +1051,7 @@ async function resolveRole(uid){
   realIsAdmin = isAdmin;
   realIsHQUser = isHQUser;
   applyPreviewMode();
-  const roleLabel = isHQUser ? '(本部)' : (isAdmin ? '(校舎代表者)' : '(スタッフ・閲覧のみ)');
+  const roleLabel = isHQUser ? '(本部)' : (isAdmin ? '(所属校代表者)' : '(スタッフ・閲覧のみ)');
   document.getElementById('current-user-email').textContent = currentUser.email + roleLabel + (previewAsStaff && realIsAdmin ? ' ・プレビュー中' : '');
   updateAdminUI();
   // 役割別の初期画面: スタッフは日常業務の「欠席・出欠」、管理者は「ダッシュボード」に着地する(ログイン直後の1回のみ)
@@ -1087,7 +1087,7 @@ function setPreviewAsStaff(on){
   previewAsStaff = on;
   try { sessionStorage.setItem('previewAsStaff', on ? '1' : '0'); } catch(e){}
   applyPreviewMode();
-  const roleLabel = realIsHQUser ? '(本部)' : (realIsAdmin ? '(校舎代表者)' : '(スタッフ・閲覧のみ)');
+  const roleLabel = realIsHQUser ? '(本部)' : (realIsAdmin ? '(所属校代表者)' : '(スタッフ・閲覧のみ)');
   document.getElementById('current-user-email').textContent = currentUser.email + roleLabel + (previewAsStaff ? ' ・プレビュー中' : '');
   updateAdminUI();
   attachListeners();
@@ -1147,7 +1147,7 @@ function attachListeners(){
     populateLocationSelects();
     renderPatternsTable();
   }, err => console.error(err));
-  // 出勤記録: スタッフは自分の分のみ、管理者はその校舎の全員分を読む
+  // 出勤記録: スタッフは自分の分のみ、管理者はその所属校の全員分を読む
   const wlQuery = isAdmin ? workLogsRef : workLogsRef.where('uid', '==', currentUser.uid);
   unsubWorkLogs = wlQuery.onSnapshot(snap => {
     workLogs = snap.docs.map(d => Object.assign({ id:d.id }, d.data()));
@@ -1587,7 +1587,7 @@ function exportWorkLogCsv(){
   const ym = wlMonth();
   const rows = workLogs.filter(w => (w.date||'').slice(0,7) === ym)
     .sort((a,b) => (a.staffName||'').localeCompare(b.staffName||'','ja') || (a.date||'').localeCompare(b.date||''));
-  const lines = [['校舎','スタッフ','日付','開始','終了','時間(分)','種別'].map(csvField).join(',')];
+  const lines = [['所属校','スタッフ','日付','開始','終了','時間(分)','種別'].map(csvField).join(',')];
   rows.forEach(w => lines.push([currentBranchName, w.staffName||'', w.date||'', w.startTime||'', w.endTime||'', w.minutes||0, w.type||''].map(csvField).join(',')));
   const blob = new Blob(['\uFEFF' + lines.join('\n')], { type:'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
@@ -1596,7 +1596,7 @@ function exportWorkLogCsv(){
 }
 
 // ---- 担当スタッフ(複数人可) ----
-// 候補は「この校舎のスタッフ氏名」＋「全校共通の担当者」。候補になくても手入力できる。
+// 候補は「この所属校のスタッフ氏名」＋「全校共通の担当者」。候補になくても手入力できる。
 // 保存形式は今までどおり1つの文字列で、複数人は「・」で区切る。
 const STAFF_SEP = '・';
 let commonStaffNames = [];
@@ -2029,7 +2029,7 @@ function staffIssuedLabel(s){
   return (s.createdBy ? s.createdBy + ' ' : '') + ymd;
 }
 
-// 校舎の管理者が0人になると、設定・収支を触れる人がいなくなり本部依頼でしか復旧できないため防ぐ
+// 所属校の管理者が0人になると、設定・収支を触れる人がいなくなり本部依頼でしか復旧できないため防ぐ
 function isLastAdmin(id){
   const admins = staffList.filter(s => s.role === 'admin');
   return admins.length <= 1 && admins.some(s => s.id === id);
@@ -2051,7 +2051,7 @@ async function handleStaffChange(e){
     return;
   }
   if (e.target.value !== 'admin' && isLastAdmin(id)){
-    alert('この校舎で最後の管理者のため、スタッフに変更できません。先に別の方を管理者にしてください。');
+    alert('この所属校で最後の管理者のため、スタッフに変更できません。先に別の方を管理者にしてください。');
     renderStaffTable();
     return;
   }
@@ -2066,13 +2066,13 @@ async function handleStaffClick(e){
     return;
   }
   if (isLastAdmin(id)){
-    alert('この校舎で最後の管理者のため、削除できません。先に別の方を管理者にしてください。');
+    alert('この所属校で最後の管理者のため、削除できません。先に別の方を管理者にしてください。');
     return;
   }
   if (!confirm('このアカウントのアクセス権を削除しますか？(ログインアカウント自体は残ります)')) return;
   try {
     await staffRef.doc(id).delete();
-    // 目印も消す(ほかの校舎にも所属している人は、次のログインで自動で作り直される)
+    // 目印も消す(ほかの所属校にも所属している人は、次のログインで自動で作り直される)
     db.collection('staffIndex').doc(id).delete().catch(e => console.error(e));
   }
   catch(err){ console.error(err); alert('削除に失敗しました: ' + err.message); }
@@ -3062,8 +3062,8 @@ async function loadBranchName(){
     if (appleTitleTag) appleTitleTag.setAttribute('content', currentBranchName);
     if (!doc.exists){
       document.getElementById('login-error').textContent = ACADEMY_ID === '_unspecified'
-        ? '校舎が指定されていません。入口の画面からログインし直してください。'
-        : 'この校舎(' + ACADEMY_ID + ')は登録されていません。URLをご確認ください。';
+        ? '所属校が指定されていません。入口の画面からログインし直してください。'
+        : 'この所属校(' + ACADEMY_ID + ')は登録されていません。URLをご確認ください。';
     }
   } catch(e){ console.error(e); }
 }
@@ -3181,7 +3181,7 @@ function initUI(){
     }
   });
 
-  // 校舎名の変更(設定タブ・管理者のみ。ルール側でも管理者以外の書き込みは拒否される)
+  // 所属校名の変更(設定タブ・管理者のみ。ルール側でも管理者以外の書き込みは拒否される)
   ['occ-staff','new-occ-staff'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.addEventListener('input', () => renderStaffChips(id));
@@ -3191,7 +3191,7 @@ function initUI(){
     const name = document.getElementById('school-name-input').value.trim();
     if (!name){
       statusEl.style.color = 'var(--danger)';
-      statusEl.textContent = '校舎名を入力してください。';
+      statusEl.textContent = '所属校名を入力してください。';
       return;
     }
     statusEl.style.color = 'var(--text-secondary)';
@@ -3200,12 +3200,12 @@ function initUI(){
       await schoolsRef.doc(ACADEMY_ID).set({ name }, { merge:true });
       await loadBranchName();
       statusEl.style.color = 'var(--accent-dark)';
-      statusEl.textContent = '✓ 校舎名を「' + name + '」に変更しました。';
+      statusEl.textContent = '✓ 所属校名を「' + name + '」に変更しました。';
     } catch(err){
       console.error(err);
       statusEl.style.color = 'var(--danger)';
       statusEl.textContent = err && err.code === 'permission-denied'
-        ? '保存できませんでした。校舎名の変更は管理者権限のアカウントのみ行えます。'
+        ? '保存できませんでした。所属校名の変更は管理者権限のアカウントのみ行えます。'
         : '保存に失敗しました: ' + (err && err.message ? err.message : String(err));
     }
   });
