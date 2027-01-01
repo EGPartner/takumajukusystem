@@ -731,20 +731,26 @@
   .rf-ok{font-size:12px;color:var(--ink-3);white-space:nowrap}
   .rf-row.why{grid-template-columns:auto minmax(0,1fr);align-items:start}.rf-row.why .rf-who{gap:6px;justify-items:start}.rf-row.why .rf-who>span{white-space:normal}
   .rf-why{font-size:14px;line-height:1.6;white-space:pre-wrap;color:var(--ink);overflow-wrap:anywhere}.rf-row.why .btn{padding:6px 14px;font-size:12.5px}
-  .rf-sheet,.rf-main,.rf-filter,.rf-bar,.rf-fold,.rf-sheet+.tip{max-width:1100px!important}
-  .rf-sheet{width:100%;overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;justify-self:center}
-  .rf-sheet table{width:100%;border-collapse:collapse;font-size:13px}
-  .rf-sheet th,.rf-sheet td{padding:0 8px;height:40px;white-space:nowrap;text-align:left;border-bottom:1px solid var(--line);border-right:1px solid var(--line);color:var(--ink)}
-  .rf-sheet th{height:32px;font-size:11.5px;color:var(--ink-3);background:var(--line)}
-  .rf-sheet tr>*:last-child{border-right:0}.rf-sheet tr[data-rfrow]{cursor:pointer}.rf-sheet tr.off td{opacity:.45}
-  .rf-sheet td.nm{font-weight:700}.rf-sheet td.tx{width:100%;max-width:0;min-width:220px;overflow:hidden;text-overflow:ellipsis;color:var(--ink-2)}
-  .rf-sheet td.act .btn{padding:4px 10px;font-size:12px;min-height:30px}.rf-sheet td.act .btn.rf-sub{border:0;background:none;color:var(--ink-3);padding:4px}
-  .rf-sheet td.act select{font-size:12px;padding:4px;border-radius:7px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink)}
-  .rf-sheet .rf-type{padding:2px 6px}
+  .rf-sheet,.rf-main,.rf-filter,.rf-bar,.rf-fold,.rf-sheet+.tip{max-width:1500px!important}
+  .rf-sheet{width:100%;overflow:auto;max-height:72vh;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;justify-self:center}
+  .rf-sheet table{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+  .rf-sheet th,.rf-sheet td{padding:0 12px;height:46px;white-space:nowrap;text-align:left;border-bottom:1px solid var(--line);border-right:1px solid var(--line);color:var(--ink);background:var(--surface)}
+  .rf-sheet th{height:36px;font-size:12px;font-weight:700;color:var(--ink-2);position:sticky;top:0;z-index:2;background:var(--surface-2)}
+  .rf-sheet tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ink) 4%,var(--surface))}
+  .rf-sheet .nm{position:sticky;left:0;z-index:1;font-weight:700;font-size:15px}.rf-sheet th.nm{z-index:3;font-size:12px}
+  .rf-sheet td.nm{box-shadow:inset 4px 0 0 var(--c)}
+  .rf-sheet tr.todo td.nm{background:color-mix(in srgb,var(--c) 16%,var(--surface))}
+  .rf-sheet tr>*:last-child{border-right:0}.rf-sheet tr[data-rfrow]{cursor:pointer}.rf-sheet tr.off td{color:var(--ink-3)}
+  .rf-sheet td.tx{max-width:520px;min-width:260px;overflow:hidden;text-overflow:ellipsis}.rf-sheet td.tx b{color:var(--c);margin-right:6px}
+  .rf-sheet td.act .btn{padding:5px 14px;font-size:13px;min-height:32px}.rf-sheet td.act .btn.rf-sub{border:0;background:none;color:var(--ink-3);padding:4px 6px}
+  .rf-sheet td.act select{font-size:13px;padding:5px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink)}
+  .rf-sheet .rf-type{padding:3px 8px;font-size:12.5px}
+  @media (max-width:760px){.rf-sheet{max-height:none}.rf-sheet table{font-size:13.5px}.rf-sheet th,.rf-sheet td{padding:0 8px}.rf-sheet .nm{font-size:14px;max-width:8.5em;overflow:hidden;text-overflow:ellipsis}}
   .rf-sheet tr.rf-open td{white-space:normal;padding:10px 12px;max-width:0;background:color-mix(in srgb,var(--accent) 7%,transparent)}
   .rf-sheet tr.rf-open td>div{display:grid;gap:8px;max-width:min(640px,calc(100vw - 60px));position:sticky;left:12px}
   .rf-sheet .rf-form input,.rf-sheet .rf-form select{font-size:16px;padding:6px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);min-width:0}.rf-sheet .rf-form input[type=text]{grid-column:1/-1}
   .rf-fold h4{margin:0}
+  #pbody .ro-card.rf-fold{width:100%;min-width:0;justify-self:stretch;overflow:hidden}
   .rf-sheet,.rf-bar,.rf-filter,.rf-main,.rf-fold{min-width:0}:has(>.rf-sheet){grid-template-columns:minmax(0,1fr)}
   .rf-filter .rf-schools,.rf-bar .rf-schools{margin:0;width:auto;max-width:100%;justify-self:start;min-width:0}
   .rf-fold summary{cursor:pointer;font-size:14px;color:var(--ink-2);font-weight:600}.rf-fold .rf-rows{box-shadow:none}.rf-fold .rf-row{padding-left:0;padding-right:0}
@@ -3292,25 +3298,27 @@ function rfSide(r) {
   if (r.wantsReflect) return ok(r.warn ? '反映できません' : '反映中') + btn('unreflect', '取消', '', ' rf-sub');
   return btn('reflect', '反映', '', ' primary') + btn('status', '見送り', '見送り', ' rf-sub');
 }
-const rfText = r => (r.type === '退塾' ? [r.cls, r.last, r.why] : r.type === '休塾' ? [r.cls, r.pause, r.why] : [r.team]).filter(Boolean).join(' ・ ').replace(/\s+/g, ' ');
+const rfOne = v => String(v || '').replace(/\s+/g, ' ');
+const rfDay = iso => { const d = new Date(Date.parse(iso) + 9 * 3600e3); return d.getUTCFullYear() + '/' + (d.getUTCMonth() + 1) + '/' + d.getUTCDate(); };
 function rfDetail(r) {
   const follow = r.type === '退塾' || r.type === '休塾', done = follow && tkTasks.find(t => String(t.text || '').startsWith(rfTag(r)));
   const task = !follow ? '' : done ? `<span class="rf-ok">✓ やることに登録済み${done.owner ? '(' + esc(done.owner) + ')' : ''}</span>`
     : `<div class="rf-form"><input type="text" maxlength="120" data-rff="text" value="${esc(rfForm.text)}" placeholder="何をするか(例: 保護者に電話する)">
       <select data-rff="owner"><option value="">担当未定</option>${TD_MEMBERS.map(m => `<option${rfForm.owner === m ? ' selected' : ''}>${esc(m)}</option>`).join('')}</select><input type="date" data-rff="due" value="${esc(rfForm.due)}">
       <button type="button" class="btn primary" data-rfgo="${r.row}">やることに登録</button></div>`;
-  return `<tr class="rf-open"><td colspan="7"><div><div class="rf-why">${esc(follow ? r.why || '理由の記入はありません' : [r.team, r.school].filter(Boolean).join(' ・ '))}</div>${r.warn ? `<div class="ea-warn">${esc(r.status)}</div>` : ''}${task}</div></td></tr>`;
+  return `<tr class="rf-open"><td colspan="9"><div><div class="rf-why">${esc(follow ? r.why || '理由の記入はありません' : [r.team, r.school].filter(Boolean).join(' ・ '))}</div>${r.warn ? `<div class="ea-warn">${esc(r.status)}</div>` : ''}${task}</div></td></tr>`;
 }
 function rfTableHTML(f) {
   const all = [...f.rows].sort(rfNewest);
   const todo = r => !rfClosed(r) && rfWaiting(r);
   const pick = v => !v ? all : v === 'todo' ? all.filter(todo) : all.filter(r => r.type === v);
   const chips = [['', '全部'], ['todo', '要対応'], ...RF_COLS.map(t => [t, t])].map(([v, label]) => `<button type="button" data-rft="${v}" aria-pressed="${rfTab === v}">${label} ${pick(v).length}</button>`).join('');
-  const rows = pick(rfTab).map(r => `<tr class="${rfClosed(r) ? 'off' : ''}" data-rfrow="${r.row}"><td>${esc(rfMd(r.at))}</td><td>${rfBadge(r.type)}</td><td class="nm">${esc(r.name)}</td><td class="act">${rfSide(r)}</td><td>${esc(r.school)}</td><td>${esc(r.grade)}</td><td class="tx">${esc(rfText(r))}</td></tr>${rfForm && rfForm.row === r.row ? rfDetail(r) : ''}`).join('');
+  const rows = pick(rfTab).map(r => { const why = rfOne(r.why), span = r.type === '退塾' ? r.last : r.type === '休塾' ? r.pause : '';
+    return `<tr class="${rfClosed(r) ? 'off' : todo(r) ? 'todo' : ''}" data-rfrow="${r.row}" style="--c:var(--${rfColor(r.type)})"><td class="nm">${esc(r.name)}</td><td>${rfBadge(r.type)}</td><td class="act">${rfSide(r)}</td><td>${esc(rfDay(r.at))}</td><td>${esc(r.grade)}</td><td>${esc(rfOne(r.team))}</td><td>${esc(r.school)}</td><td>${esc(rfOne(span))}</td><td class="tx">${why && r.cls ? `<b>${esc(r.cls)}</b> ` : ''}${esc(why)}</td></tr>${rfForm && rfForm.row === r.row ? rfDetail(r) : ''}`; }).join('');
   const ago = roF.loadedAt ? Math.max(0, Math.round((Date.now() - roF.loadedAt) / 1000)) : null;
   return `<div class="rf-bar"><div class="rf-schools">${chips}</div><span class="ea-sync">${roF.busy ? '更新中…' : ago === null ? '' : (ago < 60 ? 'たった今' : Math.round(ago / 60) + '分前') + 'に更新'}</span></div>
-    <div class="rf-sheet"><table><thead><tr><th>日付</th><th>種別</th><th class="nm">名前</th><th>状況</th><th>校舎</th><th>学年</th><th>内容・理由</th></tr></thead><tbody>${rows || '<tr><td colspan="7">ありません</td></tr>'}</tbody></table></div>
-    <p class="pk tip">行を押すと、全文が開きます。退塾・休塾は、そこから「やること」に登録できます。</p>`;
+    <div class="rf-sheet"><table><thead><tr><th class="nm">名前</th><th>種別</th><th>状況</th><th>申請日</th><th>学年</th><th>所属チーム</th><th>校舎</th><th>最終在籍月・休塾期間</th><th>理由</th></tr></thead><tbody>${rows || '<tr><td colspan="9">ありません</td></tr>'}</tbody></table></div>
+    <p class="pk tip">表は横にスクロールできます。行を押すと、理由の全文が開きます。退塾・休塾は、そこから「やること」に登録できます。</p>`;
 }
 async function eaAct(btn) {
   const row = Number(btn.dataset.row), r = (roF.rows || []).find(x => x.row === row); if (!r || EA_BUSY.has(row)) return;
